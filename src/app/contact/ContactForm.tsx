@@ -79,6 +79,7 @@ export default function ContactForm() {
         >
           {/* Form */}
           <div
+            className="contact-form-card"
             style={{
               background: "var(--bg-card)",
               border: "1px solid var(--border)",
@@ -98,7 +99,7 @@ export default function ContactForm() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 20 }} noValidate>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="contact-fields" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                   <div>
                     <label htmlFor="name" style={labelStyle}>Full Name <span style={{ color: "#e05252" }}>*</span></label>
                     <input id="name" name="name" type="text" value={form.name} onChange={handleChange} placeholder="Your full name"
@@ -118,7 +119,7 @@ export default function ContactForm() {
                   </div>
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="contact-fields" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                   <div>
                     <label htmlFor="email" style={labelStyle}>Email Address <span style={{ color: "#e05252" }}>*</span></label>
                     <input id="email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="you@company.com"

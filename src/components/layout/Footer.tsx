@@ -61,7 +61,7 @@ export default function Footer() {
       </div>
 
       {/* Footer body */}
-      <div className="site-container" style={{ padding: "52px 40px 32px" }}>
+      <div className="site-container footer-content" style={{ padding: "52px 40px 32px" }}>
         <div className="footer-grid" style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1fr", gap: 40, marginBottom: 40 }}>
           {/* Brand */}
           <div>
@@ -144,7 +144,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div style={{ borderTop: "1px solid var(--border)", paddingTop: 24, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div className="footer-bottom" style={{ borderTop: "1px solid var(--border)", paddingTop: 24, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <p style={{ fontSize: "0.8125rem", color: "var(--text-3)" }}>
             © 2025 AINMEX. All rights reserved.
           </p>

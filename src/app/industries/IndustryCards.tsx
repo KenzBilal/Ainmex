@@ -51,6 +51,7 @@ export default function IndustryCards({ industries }: { industries: Industry[] }
 
               {/* Left — icon + name */}
               <div
+                className="industry-summary"
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -92,7 +93,7 @@ export default function IndustryCards({ industries }: { industries: Industry[] }
               </div>
 
               {/* Right — details + categories */}
-              <div style={{ padding: "32px 36px" }}>
+              <div className="industry-details" style={{ padding: "32px 36px" }}>
                 <p style={{ fontSize: "0.875rem", color: "var(--text-2)", lineHeight: 1.7, marginBottom: 24 }}>
                   {industry.details}
                 </p>

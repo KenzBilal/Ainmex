@@ -46,6 +46,7 @@ export default function AboutPage() {
       <section style={{ padding: "72px 0", background: "var(--bg)" }}>
         <div className="site-container">
           <div
+            className="about-intro-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",

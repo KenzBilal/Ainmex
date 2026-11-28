@@ -69,6 +69,7 @@ export default function ProductCategoriesSection() {
 
         {/* Grid */}
         <div
+          className="category-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))",
@@ -88,6 +89,7 @@ export default function ProductCategoriesSection() {
               >
                 {/* Image area */}
                 <div
+                  className="category-card-image"
                   style={{
                     position: "relative",
                     height: 140,

@@ -92,7 +92,7 @@ export default function ServicesPage() {
 
           {/* CTA block with BorderBeam */}
           <BlurFade inView delay={0.4} duration={0.5}>
-            <div style={{ position: "relative", padding: "48px 40px", borderRadius: 20, background: "var(--brand-dark)", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 16, overflow: "hidden" }}>
+            <div className="services-cta" style={{ position: "relative", padding: "48px 40px", borderRadius: 20, background: "var(--brand-dark)", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 16, overflow: "hidden" }}>
               <BorderBeam size={120} duration={10} colorFrom="#2b6fd4" colorTo="#ffffff" borderWidth={1.5} />
               {/* Grid texture */}
               <div style={{

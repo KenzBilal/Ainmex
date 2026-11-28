@@ -256,7 +256,7 @@ export default function ProductCatalogue({
                     {/* Category badge */}
                     <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 10 }}>
                       <Tag size={10} style={{ color: "var(--brand)" }} />
-                      <span style={{ fontSize: "0.6875rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--brand)" }}>
+                      <span className="product-card-category" style={{ fontSize: "0.6875rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--brand)" }}>
                         {catName}
                       </span>
                     </div>
@@ -280,7 +280,7 @@ export default function ProductCatalogue({
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 36 }}>
+            <div className="catalogue-pagination" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 36 }}>
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}

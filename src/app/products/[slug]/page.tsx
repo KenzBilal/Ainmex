@@ -36,7 +36,7 @@ export default async function ProductDetailPage({ params }: Props) {
         }}
       >
         <div
-          className="site-container"
+          className="site-container product-breadcrumb"
           style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.8125rem", color: "var(--text-3)" }}
         >
           <Link href="/products" style={{ display: "flex", alignItems: "center", gap: 5, color: "var(--text-3)", textDecoration: "none" }}>
@@ -129,6 +129,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 {Object.entries(product.specs).map(([key, value], i) => (
                   <div
                     key={key}
+                    className="product-spec-row"
                     style={{
                       display: "grid",
                       gridTemplateColumns: "180px 1fr",

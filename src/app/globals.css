@@ -242,66 +242,98 @@ body {
 
 img { display: block; max-width: 100%; }
 
-/* ── Mobile Responsive ───────────────────────────────────── */
+/* ── Responsive layouts ──────────────────────────────────── */
 @media (max-width: 1024px) {
-  /* Footer 4-col → 2-col */
-  .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 32px !important; }
+  .footer-grid > :first-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 768px) {
-  /* Page hero */
-  .page-hero-inner { padding: 48px 24px !important; }
-  .page-hero-inner h1 { font-size: 1.75rem !important; }
+  html, body { max-width: 100%; overflow-x: clip; }
+  .site-container { padding-left: 20px; padding-right: 20px; }
 
-  /* About + Industries 2-col → 1-col */
-  .about-industries-grid { grid-template-columns: 1fr !important; }
+  .page-hero { padding: 48px 0 40px !important; }
+  .page-hero-inner { padding-left: 20px !important; padding-right: 20px !important; }
+  .page-hero-inner h1 { font-size: clamp(1.75rem, 7vw, 2.25rem) !important; }
 
-  /* Industries page cards */
-  .industries-grid { grid-template-columns: 1fr !important; }
+  .about-industries-grid,
+  .about-intro-grid,
+  .industries-grid,
+  .contact-grid,
+  .product-detail-grid,
+  .catalogue-grid,
+  .services-grid,
+  .values-grid { grid-template-columns: minmax(0, 1fr) !important; }
 
-  /* Contact 2-col → 1-col */
-  .contact-grid { grid-template-columns: 1fr !important; }
+  .about-intro-grid { gap: 28px !important; }
+  .industries-grid { min-width: 0; }
+  .industry-summary { padding: 24px 20px !important; border-right: 0 !important; border-bottom: 1px solid var(--border); }
+  .industry-details { padding: 24px 20px !important; }
+
+  .contact-grid { gap: 24px !important; }
+  .contact-form-card { padding: 24px 20px !important; }
   .contact-sidebar { position: static !important; }
 
-  /* Product detail 2-col → 1-col */
-  .product-detail-grid { grid-template-columns: 1fr !important; }
+  .product-detail-grid { padding: 32px 20px !important; gap: 24px !important; }
   .product-sidebar { position: static !important; }
+  .product-spec-row { grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.2fr) !important; }
+  .product-spec-row > div { padding: 10px 12px !important; overflow-wrap: anywhere; }
+  .product-breadcrumb { flex-wrap: wrap; overflow-wrap: anywhere; }
 
-  /* Product catalogue sidebar → hidden / accordion */
-  .catalogue-grid { grid-template-columns: 1fr !important; }
-  .catalogue-sidebar { display: none !important; }
+  .catalogue-grid { padding: 24px 16px !important; gap: 20px !important; }
+  .catalogue-sidebar {
+    display: block !important;
+    position: static !important;
+    padding: 12px !important;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .catalogue-sidebar ul {
+    flex-direction: row !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    padding-bottom: 4px !important;
+  }
+  .catalogue-sidebar li { flex: 0 0 auto; }
+  .catalogue-sidebar button { width: auto !important; white-space: nowrap; }
 
-  /* Footer → single column */
-  .footer-grid { grid-template-columns: 1fr !important; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  .category-card-image { height: 120px !important; }
+  .home-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .services-grid { gap: 14px !important; }
+  .services-grid .card { padding: 24px 20px !important; }
+  .services-cta { padding: 32px 20px !important; }
 
-  /* Category grid 2-col on mobile */
-  .category-grid { grid-template-columns: repeat(2, 1fr) !important; }
-
-  /* General 2-col grids collapse */
-  .two-col-grid { grid-template-columns: 1fr !important; }
-
-  /* Services page cards */
-  .services-grid { grid-template-columns: 1fr !important; }
-
-  /* Btn group wrap */
-  .btn-group { flex-wrap: wrap; }
-
-  /* Section padding reduction */
-  .section-pad-mobile { padding: 40px 0 !important; }
-
-  /* Stats grid */
-  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
-
-  /* Values grid */
-  .values-grid { grid-template-columns: 1fr !important; }
-
-  /* Brands strip scroll on mobile */
+  .footer-content { padding: 36px 20px 24px !important; }
+  .footer-bottom { align-items: flex-start !important; flex-direction: column; gap: 8px; padding-top: 18px !important; }
+  .footer-bottom p { margin: 0; }
   .brands-strip { overflow-x: auto; flex-wrap: nowrap !important; padding-bottom: 8px; }
+  .section-pad-mobile { padding: 40px 0 !important; }
 }
 
-@media (max-width: 480px) {
-  .stats-grid { grid-template-columns: 1fr 1fr !important; }
-  .category-grid { grid-template-columns: 1fr !important; }
-  .btn-blue, .btn-outline-white { width: 100%; justify-content: center; }
+@media (max-width: 520px) {
+  .site-container { padding-left: 16px; padding-right: 16px; }
+  .page-hero-inner { padding-left: 16px !important; padding-right: 16px !important; }
+  .contact-fields { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .category-card-image { height: 100px !important; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
+  .footer-grid > :first-child { grid-column: auto; }
+  .footer-content { padding-left: 16px !important; padding-right: 16px !important; }
+  .catalogue-grid { padding-left: 12px !important; padding-right: 12px !important; }
+  .catalogue-grid > div:last-child > div:first-child { align-items: flex-start !important; flex-direction: column; gap: 8px; }
+  .catalogue-pagination { flex-wrap: wrap; }
+  .product-card-category { overflow-wrap: anywhere; }
+  .btn-blue, .btn-outline-white { justify-content: center; }
+}
+
+@media (max-width: 360px) {
+  .category-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .category-card-image { height: 150px !important; }
+  .product-spec-row { grid-template-columns: minmax(0, 1fr) !important; }
+  .product-spec-row > div:first-child { border-right: 0 !important; padding-bottom: 2px !important; font-weight: 700 !important; }
+  .product-spec-row > div:last-child { padding-top: 2px !important; }
 }
 

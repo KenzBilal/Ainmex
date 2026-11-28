@@ -9,12 +9,13 @@ export default function PageHero({
 }) {
   return (
     <section
+      className="page-hero"
       style={{
         padding: "72px 0 60px",
         background: "var(--brand-dark)",
       }}
     >
-      <div className="site-container">
+      <div className="site-container page-hero-inner">
         {eyebrow && (
           <p
             style={{

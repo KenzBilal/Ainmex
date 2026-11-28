@@ -184,6 +184,7 @@ export default function AboutIndustriesSection() {
 
           {/* Industry icons grid */}
           <div
+            className="home-stats-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(4, 1fr)",
