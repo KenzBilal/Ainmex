@@ -211,6 +211,21 @@ export default function Hero() {
               />
             </motion.div>
           </AnimatePresence>
+          <div className="hero-floating-gallery" aria-hidden="true">
+            <div className="hero-floating-card hero-floating-card-one">
+              <Image src="/cat-electrical.jpg" alt="" fill sizes="(max-width: 768px) 0px, 28vw" />
+              <span>Power &amp; protection</span>
+            </div>
+            <div className="hero-floating-card hero-floating-card-two">
+              <Image src="/cat-automation.jpg" alt="" fill sizes="(max-width: 768px) 0px, 30vw" />
+              <span>Industrial automation</span>
+            </div>
+            <div className="hero-floating-card hero-floating-card-three">
+              <Image src="/cat-sensors.jpg" alt="" fill sizes="(max-width: 768px) 0px, 22vw" />
+              <span>Sensors &amp; instrumentation</span>
+            </div>
+            <div className="hero-gallery-stamp"><strong>19+</strong><span>global manufacturers</span></div>
+          </div>
         </div>
       </div>
 
