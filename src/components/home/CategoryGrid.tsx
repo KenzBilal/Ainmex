@@ -77,14 +77,12 @@ export default function ProductCategoriesSection() {
           }}
         >
           {catData.map((cat, i) => (
-            <BlurFade key={cat.slug} className="category-gallery-item" style={{ height: "100%" }} inView delay={i * 0.07} duration={0.4} direction="up">
+            <BlurFade key={cat.slug} inView delay={i * 0.07} duration={0.4} direction="up">
               <Link
                 href={`/products?category=${cat.slug}`}
-                className="card category-gallery-card"
+                className="card"
                 style={{
                   display: "block",
-                  height: "100%",
-                  position: "relative",
                   textDecoration: "none",
                   overflow: "hidden",
                 }}
@@ -93,8 +91,8 @@ export default function ProductCategoriesSection() {
                 <div
                   className="category-card-image"
                   style={{
-                    position: "absolute",
-                    inset: 0,
+                    position: "relative",
+                    height: 140,
                     background: "var(--bg-2)",
                     overflow: "hidden",
                   }}
@@ -111,7 +109,6 @@ export default function ProductCategoriesSection() {
 
                 {/* Label + arrow */}
                 <div
-                  className="category-card-label"
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -125,14 +122,14 @@ export default function ProductCategoriesSection() {
                       fontFamily: "Manrope, system-ui, sans-serif",
                       fontWeight: 700,
                       fontSize: "0.8125rem",
-                      color: "white",
+                      color: "var(--text-1)",
                       whiteSpace: "pre-line",
                       lineHeight: 1.3,
                     }}
                   >
                     {cat.label}
                   </span>
-                  <ArrowRight size={16} style={{ color: "white", flexShrink: 0 }} />
+                  <ArrowRight size={16} style={{ color: "var(--brand)", flexShrink: 0 }} />
                 </div>
               </Link>
             </BlurFade>
