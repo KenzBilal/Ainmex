@@ -1,0 +1,307 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+/* ── MagicUI Marquee keyframes ───────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100% - var(--gap, 1rem))); }
+}
+@keyframes marquee-vertical {
+  from { transform: translateY(0); }
+  to   { transform: translateY(calc(-100% - var(--gap, 1rem))); }
+}
+.animate-marquee { animation: marquee var(--duration, 40s) linear infinite; }
+.animate-marquee-vertical { animation: marquee-vertical var(--duration, 40s) linear infinite; }
+
+
+/* ── CSS Variables ───────────────────────────────────────── */
+:root {
+  /* Light theme */
+  --bg: #ffffff;
+  --bg-2: #f5f7fa;
+  --bg-3: #eef1f6;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8faff;
+
+  --text-1: #0a0f1e;
+  --text-2: #374151;
+  --text-3: #6b7280;
+
+  --border: #e5e9f0;
+  --border-2: #d1d9e6;
+
+  --brand: #064384;
+  --brand-dark: #001d5e;
+  --brand-mid: #074f9a;
+  --brand-light: #e8f0fb;
+  --brand-lighter: #f0f5ff;
+
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --nav-border: rgba(229, 233, 240, 0.8);
+
+  --shadow-sm: 0 1px 4px rgba(6, 67, 132, 0.06);
+  --shadow-md: 0 4px 20px rgba(6, 67, 132, 0.09);
+  --shadow-lg: 0 8px 40px rgba(6, 67, 132, 0.12);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 6px 28px rgba(6, 67, 132, 0.14);
+}
+
+.dark {
+  --bg: #0b0f1a;
+  --bg-2: #111827;
+  --bg-3: #161d2e;
+  --bg-card: #131929;
+  --bg-card-hover: #1a2235;
+
+  --text-1: #f1f5ff;
+  --text-2: #9ca8c0;
+  --text-3: #5a6882;
+
+  --border: #1e2a40;
+  --border-2: #243050;
+
+  --brand: #2b6fd4;
+  --brand-dark: #1a4fa0;
+  --brand-mid: #3a7de0;
+  --brand-light: #0d1f3c;
+  --brand-lighter: #0a1628;
+
+  --nav-bg: rgba(11, 15, 26, 0.96);
+  --nav-border: rgba(30, 42, 64, 0.8);
+
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 6px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Reset & Base ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-1);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* ── View Transitions — fluid circular theme wipe ────────── */
+
+/* Suppress the default cross-fade so our clip-path runs clean */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Going TO dark: new dark layer grows from click point */
+[data-vt-dark="1"]::view-transition-new(root) {
+  animation: vt-circle-in 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Going TO light: old dark layer shrinks away from click point */
+[data-vt-dark="0"]::view-transition-old(root) {
+  animation: vt-circle-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes vt-circle-in {
+  from { clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to   { clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+
+@keyframes vt-circle-out {
+  from { clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to   { clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* ── Selection ───────────────────────────────────────────── */
+::selection { background: var(--brand); color: white; }
+
+/* ── Layout helpers ──────────────────────────────────────── */
+.site-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 1024px) {
+  .site-container { padding: 0 40px; }
+}
+
+/* ── Typography ──────────────────────────────────────────── */
+.font-heading { font-family: "Manrope", "Inter", system-ui, sans-serif; }
+
+.section-title {
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-3);
+  margin-top: 4px;
+}
+
+/* Blue accent line before section titles (like the design) */
+.section-accent {
+  display: block;
+  width: 32px;
+  height: 3px;
+  background: var(--brand);
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: var(--brand);
+  color: white;
+  font-family: "Manrope", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.btn-blue:hover {
+  background: var(--brand-mid);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(6, 67, 132, 0.35);
+}
+
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: transparent;
+  color: var(--text-1);
+  font-family: "Manrope", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-2);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.btn-outline-white:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-lighter);
+}
+
+/* ── Cards ───────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-2);
+  transform: translateY(-2px);
+}
+
+/* ── Misc ────────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--border);
+}
+
+img { display: block; max-width: 100%; }
+
+/* ── Mobile Responsive ───────────────────────────────────── */
+@media (max-width: 1024px) {
+  /* Footer 4-col → 2-col */
+  .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
+}
+
+@media (max-width: 768px) {
+  /* Page hero */
+  .page-hero-inner { padding: 48px 24px !important; }
+  .page-hero-inner h1 { font-size: 1.75rem !important; }
+
+  /* About + Industries 2-col → 1-col */
+  .about-industries-grid { grid-template-columns: 1fr !important; }
+
+  /* Industries page cards */
+  .industries-grid { grid-template-columns: 1fr !important; }
+
+  /* Contact 2-col → 1-col */
+  .contact-grid { grid-template-columns: 1fr !important; }
+  .contact-sidebar { position: static !important; }
+
+  /* Product detail 2-col → 1-col */
+  .product-detail-grid { grid-template-columns: 1fr !important; }
+  .product-sidebar { position: static !important; }
+
+  /* Product catalogue sidebar → hidden / accordion */
+  .catalogue-grid { grid-template-columns: 1fr !important; }
+  .catalogue-sidebar { display: none !important; }
+
+  /* Footer → single column */
+  .footer-grid { grid-template-columns: 1fr !important; }
+
+  /* Category grid 2-col on mobile */
+  .category-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* General 2-col grids collapse */
+  .two-col-grid { grid-template-columns: 1fr !important; }
+
+  /* Services page cards */
+  .services-grid { grid-template-columns: 1fr !important; }
+
+  /* Btn group wrap */
+  .btn-group { flex-wrap: wrap; }
+
+  /* Section padding reduction */
+  .section-pad-mobile { padding: 40px 0 !important; }
+
+  /* Stats grid */
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Values grid */
+  .values-grid { grid-template-columns: 1fr !important; }
+
+  /* Brands strip scroll on mobile */
+  .brands-strip { overflow-x: auto; flex-wrap: nowrap !important; padding-bottom: 8px; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr !important; }
+  .category-grid { grid-template-columns: 1fr !important; }
+  .btn-blue, .btn-outline-white { width: 100%; justify-content: center; }
+}
+
