@@ -77,7 +77,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav style={{ display: "flex", alignItems: "center", gap: 2, marginLeft: 8, flex: 1 }} className="hidden lg:flex">
+          <nav style={{ alignItems: "center", gap: 2, marginLeft: 8, flex: 1 }} className="hidden lg:flex">
             {navItems.map((item) => (
               <div
                 key={item.href}
@@ -249,7 +249,7 @@ export default function Navbar() {
 
             {/* Mobile burger */}
             <button
-              className="lg:hidden"
+              className="flex lg:hidden"
               onClick={() => setMobileOpen(true)}
               style={{
                 padding: 8,
@@ -258,7 +258,6 @@ export default function Navbar() {
                 background: "var(--bg-2)",
                 color: "var(--text-1)",
                 cursor: "pointer",
-                display: "flex",
                 alignItems: "center",
               }}
             >
