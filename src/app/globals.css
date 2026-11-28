@@ -145,6 +145,12 @@ body {
   .site-container { padding: 0 40px; }
 }
 
+.navbar-container {
+  max-width: none;
+  padding-left: clamp(24px, 3.5vw, 64px);
+  padding-right: clamp(24px, 3.5vw, 64px);
+}
+
 /* ── Typography ──────────────────────────────────────────── */
 .font-heading { font-family: "Manrope", "Inter", system-ui, sans-serif; }
 

@@ -56,7 +56,7 @@ export default function Navbar() {
           transition: "box-shadow 0.25s ease",
         }}
       >
-        <div className="site-container" style={{ height: "100%", display: "flex", alignItems: "center", gap: 20 }}>
+        <div className="site-container navbar-container" style={{ height: "100%", display: "flex", alignItems: "center", gap: 20 }}>
 
           {/* Logo — single transparent PNG for both themes */}
           <Link href="/" style={{ flexShrink: 0, display: "flex", alignItems: "center" }}>
