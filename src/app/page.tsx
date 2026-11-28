@@ -3,6 +3,12 @@ import Hero from "@/components/home/Hero";
 import CategoryGrid from "@/components/home/CategoryGrid";
 import AboutIndustries from "@/components/home/AboutIndustries";
 import BrandsStrip from "@/components/home/BrandsStrip";
+import {
+  CustomerFeedbackSection,
+  DocumentationSection,
+  LocationSection,
+  SourcingProcess,
+} from "@/components/home/TrustSections";
 
 export const metadata: Metadata = {
   title: "AINMEX | Connecting Industries Without Limits",
@@ -17,6 +23,10 @@ export default function HomePage() {
       <CategoryGrid />
       <AboutIndustries />
       <BrandsStrip />
+      <SourcingProcess />
+      <DocumentationSection />
+      <CustomerFeedbackSection />
+      <LocationSection />
     </>
   );
 }

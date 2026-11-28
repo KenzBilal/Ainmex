@@ -31,7 +31,7 @@ export default function BrandsStrip() {
               marginBottom: 8,
             }}
           >
-            Authorised Brands
+            Trusted Global Brands
           </p>
           <h2
             style={{
@@ -42,7 +42,7 @@ export default function BrandsStrip() {
               letterSpacing: "-0.02em",
             }}
           >
-            19+ Global Manufacturers
+            Sourcing from 19+ Manufacturers
           </h2>
           <p style={{ color: "var(--text-3)", fontSize: "0.875rem", marginTop: 6 }}>
             Genuine components sourced directly from world-leading brands
