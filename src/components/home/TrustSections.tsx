@@ -4,10 +4,10 @@ import {
   ArrowUpRight,
   ClipboardList,
   FileCheck2,
-  MapPin,
   SearchCheck,
   Send,
 } from "lucide-react";
+import LocationSectionClient from "@/components/home/LocationSectionClient";
 
 const sourcingSteps = [
   {
@@ -52,10 +52,6 @@ const reviewPlaceholders = [
     className: "review-card review-card-three",
   },
 ];
-
-const mapQuery = encodeURIComponent("Union Co-op, Al Twar 1, Dubai, UAE");
-const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
-const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
 export function SourcingProcess() {
   return (
@@ -161,40 +157,5 @@ export function CustomerFeedbackSection() {
 }
 
 export function LocationSection() {
-  return (
-    <section className="home-location-section">
-      <div className="site-container">
-        <div className="home-section-heading location-heading">
-          <span className="section-accent" />
-          <p className="home-section-eyebrow">Our Dubai location</p>
-          <h2 className="section-title">Find AINMEX in Al Twar</h2>
-          <p className="section-subtitle">Use the map to find Union Co-op, Al Twar 1, Dubai.</p>
-        </div>
-
-        <div className="location-card">
-          <div className="location-details">
-            <span className="location-pin"><MapPin size={20} /></span>
-            <p className="home-section-eyebrow">AINMEX · Dubai, UAE</p>
-            <h3>Visit or get directions</h3>
-            <address>
-              FZ LLC, Union Co-op — 1st Floor<br />
-              Al Twar 1, Dubai, UAE
-            </address>
-            <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="btn-blue">
-              Open directions <ArrowUpRight size={15} />
-            </a>
-          </div>
-          <div className="location-map-wrap">
-            <iframe
-              src={mapEmbedUrl}
-              title="Map showing Union Co-op in Al Twar 1, Dubai"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <LocationSectionClient />;
 }
