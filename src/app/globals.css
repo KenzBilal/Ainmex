@@ -398,7 +398,6 @@ img { display: block; max-width: 100%; }
 .feedback-columns::before,
 .feedback-columns::after {
   position: absolute;
-  z-index: 2;
   right: 0;
   left: 0;
   height: 230px;
@@ -406,15 +405,19 @@ img { display: block; max-width: 100%; }
   content: "";
 }
 .feedback-columns::before {
+  z-index: 2;
   top: 0;
   background: linear-gradient(to bottom, var(--feedback-edge), transparent);
 }
 .feedback-columns::after {
+  z-index: 0;
   bottom: 0;
   height: 366px;
   background: linear-gradient(to top, var(--feedback-edge), transparent);
 }
 .feedback-track {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-width: 0;
   flex-direction: column;
