@@ -1,12 +1,12 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   ClipboardList,
   FileCheck2,
   SearchCheck,
   Send,
 } from "lucide-react";
+import CustomerFeedbackSectionClient from "@/components/home/CustomerFeedbackSectionClient";
 import LocationSectionClient from "@/components/home/LocationSectionClient";
 
 const sourcingSteps = [
@@ -31,27 +31,6 @@ const sourcingSteps = [
 ];
 
 const certificates = ["Company certificate", "Product certificate", "Compliance document"];
-
-const reviewPlaceholders = [
-  {
-    quote: "Add a verified customer quote about product sourcing and communication.",
-    name: "Customer name",
-    detail: "Company or industry",
-    className: "review-card review-card-one",
-  },
-  {
-    quote: "Replace this sample with approved feedback from an AINMEX customer.",
-    name: "Customer name",
-    detail: "Company or industry",
-    className: "review-card review-card-two",
-  },
-  {
-    quote: "Use a real customer comment here, with permission to publish it.",
-    name: "Customer name",
-    detail: "Company or industry",
-    className: "review-card review-card-three",
-  },
-];
 
 export function SourcingProcess() {
   return (
@@ -123,37 +102,7 @@ export function DocumentationSection() {
 }
 
 export function CustomerFeedbackSection() {
-  return (
-    <section className="home-feedback-section">
-      <div className="site-container feedback-layout">
-        <div className="feedback-intro">
-          <span className="section-accent" />
-          <p className="home-section-eyebrow">Customer feedback</p>
-          <h2 className="section-title">The experience matters as much as the product.</h2>
-          <p className="section-subtitle">
-            These cards are sample placeholders. Replace them with approved customer feedback
-            before publishing testimonials.
-          </p>
-          <a className="feedback-link" href="mailto:info@ainmex.com?subject=AINMEX%20Website%20Feedback">
-            Share feedback <ArrowUpRight size={15} />
-          </a>
-        </div>
-
-        <div className="floating-review-gallery">
-          {reviewPlaceholders.map((review) => (
-            <article className={review.className} key={review.name + review.quote}>
-              <span className="review-placeholder-label">Sample review · replace before launch</span>
-              <p className="review-quote">“{review.quote}”</p>
-              <div className="review-person">
-                <span className="review-avatar" aria-hidden="true">?</span>
-                <span><strong>{review.name}</strong><small>{review.detail}</small></span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <CustomerFeedbackSectionClient />;
 }
 
 export function LocationSection() {

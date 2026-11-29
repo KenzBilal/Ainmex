@@ -25,8 +25,8 @@ export default function HomePage() {
       <BrandsStrip />
       <SourcingProcess />
       <DocumentationSection />
-      <CustomerFeedbackSection />
       <LocationSection />
+      <CustomerFeedbackSection />
     </>
   );
 }
