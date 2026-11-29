@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "framer-motion";
-import { ArrowUpRight, Quote } from "lucide-react";
+import { Heart } from "lucide-react";
 import { useRef } from "react";
 
 const reviewColumns = [
@@ -20,6 +20,13 @@ const reviewColumns = [
       name: "L. George",
       detail: "Operations coordinator · Utilities",
     },
+    {
+      quote:
+        "We had a short shutdown window and several part numbers to verify. The team kept the conversation clear and helped us plan the next steps with confidence.",
+      initials: "NH",
+      name: "N. Hassan",
+      detail: "Maintenance planner · Process industry",
+    },
   ],
   [
     {
@@ -36,6 +43,13 @@ const reviewColumns = [
       name: "D. Mathew",
       detail: "Controls engineer · Automation",
     },
+    {
+      quote:
+        "Their follow-up made a complicated sourcing request feel manageable. We could review compatible options and lead times before making a decision.",
+      initials: "RS",
+      name: "R. Shah",
+      detail: "Project buyer · Industrial systems",
+    },
   ],
   [
     {
@@ -51,6 +65,13 @@ const reviewColumns = [
       initials: "FA",
       name: "F. Ahmed",
       detail: "Purchasing manager · MEP",
+    },
+    {
+      quote:
+        "From the first enquiry to dispatch, we knew who was handling our request and what information was still needed. That made coordination much easier.",
+      initials: "ZA",
+      name: "Z. Ali",
+      detail: "Supply chain lead · Facilities",
     },
   ],
 ] as const;
@@ -69,11 +90,11 @@ const introVariants: Variants = {
 };
 
 const introItemVariants: Variants = {
-  hidden: { opacity: 0, y: 8 },
+  hidden: { opacity: 0, y: 40 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: [0.22, 0.65, 0.25, 1] },
+    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
@@ -91,11 +112,14 @@ const trackVariants: Variants = {
 };
 
 const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 7 },
+  hidden: { opacity: 0, y: 120, rotateX: -10, rotateY: 5, filter: "blur(3px)" },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.42, ease: [0.22, 0.65, 0.25, 1] },
+    rotateX: 0,
+    rotateY: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
@@ -131,10 +155,6 @@ export default function CustomerFeedbackSectionClient() {
     >
       <div className="site-container feedback-content">
         <motion.header className="feedback-heading" variants={introVariants}>
-          <motion.span className="section-accent" variants={introItemVariants} aria-hidden="true" />
-          <motion.p className="home-section-eyebrow" variants={introItemVariants}>
-            Customer feedback
-          </motion.p>
           <motion.h2 className="section-title" id="customer-feedback-title" variants={introItemVariants}>
             The experience matters as much as the product.
           </motion.h2>
@@ -142,13 +162,6 @@ export default function CustomerFeedbackSectionClient() {
             Clear communication, careful specification checks, and responsive support from enquiry
             through delivery.
           </motion.p>
-          <motion.a
-            className="feedback-link"
-            href="mailto:info@ainmex.com?subject=AINMEX%20Website%20Feedback"
-            variants={introItemVariants}
-          >
-            Share your feedback <ArrowUpRight size={15} aria-hidden="true" />
-          </motion.a>
         </motion.header>
 
         <motion.div className="feedback-columns" variants={columnsVariants}>
@@ -164,22 +177,21 @@ export default function CustomerFeedbackSectionClient() {
                   className="feedback-card"
                   key={review.name}
                   variants={cardVariants}
+                  style={{ transformPerspective: 1200 }}
+                  whileHover={reduceMotion ? undefined : { y: -3 }}
                 >
-                  <div className="feedback-card-topline">
-                    <span className="feedback-sample-label">
-                      <span className="feedback-sample-dot" aria-hidden="true" />
-                      Sample review
-                    </span>
-                    <span className="feedback-card-mark" aria-hidden="true">
-                      <Quote size={17} strokeWidth={1.8} />
-                    </span>
-                  </div>
-                  <blockquote className="feedback-quote">“{review.quote}”</blockquote>
-                  <footer className="feedback-person">
+                  <div className="feedback-person">
                     <span className="feedback-avatar" aria-hidden="true">{review.initials}</span>
                     <span className="feedback-person-copy">
                       <strong>{review.name}</strong>
                       <small>{review.detail}</small>
+                    </span>
+                  </div>
+                  <blockquote className="feedback-quote">{review.quote}</blockquote>
+                  <footer className="feedback-sample-footer">
+                    <span className="feedback-sample-label">
+                      <Heart size={18} strokeWidth={1.7} aria-hidden="true" />
+                      Sample review
                     </span>
                   </footer>
                 </motion.article>
