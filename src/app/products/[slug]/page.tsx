@@ -199,7 +199,7 @@ export default async function ProductDetailPage({ params }: Props) {
               Request pricing, availability, or technical details.
             </p>
             <Link
-              href={`/contact?subject=${encodeURIComponent(`Product Enquiry: ${product.name}`)}`}
+              href={`/contact?product=${encodeURIComponent(product.slug)}`}
               style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "11px", background: "white", color: "var(--brand-dark)", borderRadius: 8, fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 700, fontSize: "0.875rem", textDecoration: "none" }}
             >
               Send Enquiry →
