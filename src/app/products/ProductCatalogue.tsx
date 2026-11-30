@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useMemo, useTransition } from "react";
-import Link from "next/link";
-import { Search, X, Tag, ArrowRight } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { products, searchProducts, PRODUCTS_PER_PAGE } from "@/data/products";
 import { categories } from "@/data/categories";
 import PageHero from "@/components/layout/PageHero";
+import ProductCard from "./ProductCard";
 
 export default function ProductCatalogue({
   initialCategory = "all",
@@ -41,14 +41,15 @@ export default function ProductCatalogue({
     <div>
       <PageHero
         eyebrow="Product catalogue"
-        title="Industrial Equipment Catalogue"
-        description="Browse genuine automation and electrical components from 19+ global manufacturers across 11 product categories."
+        title="Find the right component for your application"
+        description="Explore automation and electrical components by manufacturer, category, or part number. Compare key specifications before you enquire."
       />
 
       {/* Search bar below hero */}
       <div style={{ background: "var(--brand-dark)", paddingBottom: 28 }}>
         <div className="site-container">
-          <div style={{ position: "relative", maxWidth: 520 }}>
+          <div className="catalogue-search-wrap" style={{ position: "relative", maxWidth: 640 }}>
+            <label className="sr-only" htmlFor="product-search">Search by product, manufacturer, or part number</label>
             <Search
               size={16}
               style={{
@@ -114,6 +115,7 @@ export default function ProductCatalogue({
             <li>
               <button
                 onClick={() => handleCategoryChange("all")}
+                aria-pressed={activeCategory === "all"}
                 style={{
                   width: "100%",
                   textAlign: "left",
@@ -141,6 +143,7 @@ export default function ProductCatalogue({
                 <li key={cat.slug}>
                   <button
                     onClick={() => handleCategoryChange(cat.slug)}
+                    aria-pressed={isActive}
                     style={{
                       width: "100%",
                       textAlign: "left",
@@ -180,7 +183,7 @@ export default function ProductCatalogue({
             }}
           >
             <p style={{ fontSize: "0.875rem", color: "var(--text-3)" }}>
-              <strong style={{ color: "var(--text-1)" }}>{filtered.length}</strong> product{filtered.length !== 1 ? "s" : ""} found
+              <strong style={{ color: "var(--text-1)" }}>{filtered.length}</strong> matching component{filtered.length !== 1 ? "s" : ""}
               {query && <> for &ldquo;<strong style={{ color: "var(--text-1)" }}>{query}</strong>&rdquo;</>}
             </p>
             {(query || activeCategory !== "all") && (
@@ -233,48 +236,17 @@ export default function ProductCatalogue({
             </div>
           ) : (
             <div
+              className="catalogue-products"
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-                gap: 16,
+                gap: 18,
               }}
             >
-              {paginated.map((product) => {
-                const catName = categories.find((c) => c.slug === product.categorySlug)?.name ?? "";
-                return (
-                  <Link
-                    key={product.id}
-                    href={`/products/${product.slug}`}
-                    className="card"
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      padding: "20px",
-                      textDecoration: "none",
-                    }}
-                  >
-                    {/* Category badge */}
-                    <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 10 }}>
-                      <Tag size={10} style={{ color: "var(--brand)" }} />
-                      <span className="product-card-category" style={{ fontSize: "0.6875rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--brand)" }}>
-                        {catName}
-                      </span>
-                    </div>
-                    <h3 style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 700, color: "var(--text-1)", lineHeight: 1.3, marginBottom: 6 }}>
-                      {product.name}
-                    </h3>
-                    <p style={{ fontSize: "0.75rem", color: "var(--text-3)", marginBottom: 10 }}>
-                      {product.brand}{product.partNumber && <span> · {product.partNumber}</span>}
-                    </p>
-                    <p style={{ fontSize: "0.8125rem", color: "var(--text-2)", lineHeight: 1.6, flex: 1, marginBottom: 16, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-                      {product.description}
-                    </p>
-                    <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: "0.8125rem", fontWeight: 600, color: "var(--brand)", marginTop: "auto" }}>
-                      View details <ArrowRight size={13} />
-                    </div>
-                  </Link>
-                );
-              })}
+                {paginated.map((product) => {
+                  const catName = categories.find((category) => category.slug === product.categorySlug)?.name ?? "Industrial components";
+                  return <ProductCard key={product.id} product={product} categoryName={catName} />;
+                })}
             </div>
           )}
 

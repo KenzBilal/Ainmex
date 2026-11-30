@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, Tag, Package } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Tag, Package, FileCheck2 } from "lucide-react";
 import { getProductBySlug, products } from "@/data/products";
 import { getCategoryBySlug } from "@/data/categories";
 
@@ -107,24 +107,31 @@ export default async function ProductDetailPage({ params }: Props) {
             </div>
           </div>
 
+          {Object.entries(product.specs ?? {}).length > 0 && (
+            <div className="product-detail-key-specs" role="group" aria-label="Key product specifications">
+              {Object.entries(product.specs).slice(0, 3).map(([label, value]) => (
+                <div className="product-detail-key-spec" key={label}>
+                  <span>{label}</span>
+                  <strong>{value}</strong>
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Description */}
-          <div>
+          <section className="product-detail-section">
             <span className="section-accent" />
-            <h2 style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "1rem", fontWeight: 800, color: "var(--text-1)", marginBottom: 12 }}>
-              Description
-            </h2>
-            <p style={{ fontSize: "0.9375rem", color: "var(--text-2)", lineHeight: 1.75 }}>
+            <h2 className="product-detail-section-title">Product overview</h2>
+            <p style={{ fontSize: "0.9375rem", color: "var(--text-2)", lineHeight: 1.8, maxWidth: 760 }}>
               {product.description}
             </p>
-          </div>
+          </section>
 
           {/* Specs */}
           {product.specs && Object.keys(product.specs).length > 0 && (
-            <div>
+            <section className="product-detail-section">
               <span className="section-accent" />
-              <h2 style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "1rem", fontWeight: 800, color: "var(--text-1)", marginBottom: 16 }}>
-                Technical Specifications
-              </h2>
+              <h2 className="product-detail-section-title">Technical specifications</h2>
               <div style={{ border: "1px solid var(--border)", borderRadius: 10, overflow: "hidden" }}>
                 {Object.entries(product.specs).map(([key, value], i) => (
                   <div
@@ -146,16 +153,14 @@ export default async function ProductDetailPage({ params }: Props) {
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           )}
 
           {/* Applications */}
           {product.applications && product.applications.length > 0 && (
-            <div>
+            <section className="product-detail-section">
               <span className="section-accent" />
-              <h2 style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "1rem", fontWeight: 800, color: "var(--text-1)", marginBottom: 14 }}>
-                Typical Applications
-              </h2>
+              <h2 className="product-detail-section-title">Typical applications</h2>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {product.applications.map((app) => (
                   <span
@@ -174,7 +179,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   </span>
                 ))}
               </div>
-            </div>
+            </section>
           )}
         </div>
 
@@ -189,24 +194,25 @@ export default async function ProductDetailPage({ params }: Props) {
               textAlign: "center",
             }}
           >
-            <p style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.45)", marginBottom: 10 }}>
+            <p style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.82)", marginBottom: 10 }}>
               Enquire About This Product
             </p>
             <h3 style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "1rem", fontWeight: 800, color: "white", marginBottom: 8, lineHeight: 1.3 }}>
               {product.name}
             </h3>
-            <p style={{ fontSize: "0.8125rem", color: "rgba(255,255,255,0.55)", marginBottom: 20, lineHeight: 1.5 }}>
-              Request pricing, availability, or technical details.
+            <p style={{ fontSize: "0.8125rem", color: "rgba(255,255,255,0.68)", marginBottom: 20, lineHeight: 1.65 }}>
+              Ask about pricing, availability, or technical details for this exact model.
             </p>
             <Link
               href={`/contact?subject=${encodeURIComponent(`Product Enquiry: ${product.name}`)}`}
-              style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "11px", background: "white", color: "var(--brand-dark)", borderRadius: 8, fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 700, fontSize: "0.875rem", textDecoration: "none" }}
+              className="product-enquiry-button"
             >
-              Send Enquiry →
+              Request a quote <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
+            <p className="product-enquiry-part">Part number: <strong>{product.partNumber ?? "Not listed"}</strong></p>
           </div>
 
-          {/* Response time */}
+          {/* Enquiry guidance */}
           <div
             style={{
               borderRadius: 12,
@@ -215,11 +221,11 @@ export default async function ProductDetailPage({ params }: Props) {
               border: "1px solid var(--border)",
             }}
           >
-            <h4 style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 800, color: "var(--brand)", marginBottom: 8 }}>
-              Response Time
+            <h4 style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "Manrope, system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 800, color: "var(--text-1)", marginBottom: 8 }}>
+              <FileCheck2 size={16} aria-hidden="true" /> Need help confirming fit?
             </h4>
-            <p style={{ fontSize: "0.8125rem", color: "var(--brand)", lineHeight: 1.6 }}>
-              Enquiries are reviewed within <strong>1 business day</strong>. For urgent requirements, note it in your message.
+            <p style={{ fontSize: "0.8125rem", color: "var(--text-2)", lineHeight: 1.65 }}>
+              Include your application or existing part number in the enquiry for a more useful response.
             </p>
           </div>
 
