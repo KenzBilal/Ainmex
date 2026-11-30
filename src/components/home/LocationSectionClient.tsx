@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { useRef } from "react";
+import { TextAnimate } from "@/registry/magicui/text-animate";
 
 const mapQuery = encodeURIComponent("Union Co-op, Al Twar 1, Dubai, UAE");
 const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
@@ -111,10 +112,10 @@ export default function LocationSectionClient() {
                 Our Dubai location
               </motion.p>
               <motion.h2 id="location-section-title" variants={copyItemVariants}>
-                Find AINMEX in Al Twar
+                <TextAnimate by="character">Find AINMEX in Al Twar</TextAnimate>
               </motion.h2>
               <motion.p className="location-intro-copy" variants={copyItemVariants}>
-                Use the map to find Union Co-op in Al Twar 1, Dubai.
+                <TextAnimate by="word">Use the map to find Union Co-op in Al Twar 1, Dubai.</TextAnimate>
               </motion.p>
             </motion.div>
 

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BlurFade } from "@/components/magicui/blur-fade";
+import { TextAnimate } from "@/registry/magicui/text-animate";
 import { ArrowRight } from "lucide-react";
 
 const catData = [
@@ -46,8 +47,12 @@ export default function ProductCategoriesSection() {
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 32 }}>
           <div>
             <span className="section-accent" />
-            <h2 className="section-title">Our Product Categories</h2>
-            <p className="section-subtitle">Explore our comprehensive range of industrial products</p>
+            <h2 className="section-title">
+              <TextAnimate by="character">Our Product Categories</TextAnimate>
+            </h2>
+            <p className="section-subtitle">
+              <TextAnimate by="word">Explore our comprehensive range of industrial products</TextAnimate>
+            </p>
           </div>
           <Link
             href="/products"

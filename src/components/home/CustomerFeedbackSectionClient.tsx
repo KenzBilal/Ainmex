@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "framer-motion";
 import { useRef } from "react";
+import { TextAnimate } from "@/registry/magicui/text-animate";
 
 type Testimonial = {
   id: string;
@@ -76,11 +77,16 @@ export default function CustomerFeedbackSectionClient() {
           viewport={{ once: true, amount: 0.4 }}
         >
           <h2 className="section-title" id="customer-feedback-title">
-            Trusted Through <span className="feedback-title-accent">Experience.</span>
+            <TextAnimate by="character">Trusted Through </TextAnimate>
+            <span className="feedback-title-accent">
+              <TextAnimate by="character">Experience.</TextAnimate>
+            </span>
           </h2>
           <p className="section-subtitle">
-            Strong partnerships are built on trust, collaboration, and results. Discover what
-            working with AINMEX means.
+            <TextAnimate by="word">
+              Strong partnerships are built on trust, collaboration, and results. Discover what
+              working with AINMEX means.
+            </TextAnimate>
           </p>
         </motion.header>
 

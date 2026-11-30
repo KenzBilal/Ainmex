@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { TextAnimate } from "@/registry/magicui/text-animate";
 import { ArrowRight, Factory, Flame, Zap, HardHat, Stethoscope, Anchor, Droplets, UtensilsCrossed } from "lucide-react";
 
 const industryItems = [
@@ -84,7 +85,7 @@ export default function AboutIndustriesSection() {
                 marginBottom: 10,
               }}
             >
-              About AINMEX
+              <TextAnimate by="character">About AINMEX</TextAnimate>
             </p>
             <h2
               style={{
@@ -97,7 +98,8 @@ export default function AboutIndustriesSection() {
                 marginBottom: 12,
               }}
             >
-              Driving Industrial<br />Innovation
+              <TextAnimate by="character">Driving Industrial</TextAnimate><br />
+              <TextAnimate by="character">Innovation</TextAnimate>
             </h2>
             <p
               style={{
@@ -108,7 +110,7 @@ export default function AboutIndustriesSection() {
                 maxWidth: 300,
               }}
             >
-              We provide high-quality industrial products and solutions to help businesses achieve more.
+              <TextAnimate by="word">We provide high-quality industrial products and solutions to help businesses achieve more.</TextAnimate>
             </p>
             <Link
               href="/about"
@@ -158,10 +160,10 @@ export default function AboutIndustriesSection() {
                   letterSpacing: "-0.02em",
                 }}
               >
-                Industries We Serve
+                <TextAnimate by="character">Industries We Serve</TextAnimate>
               </h2>
               <p style={{ fontSize: "0.8125rem", color: "var(--text-3)", marginTop: 4 }}>
-                Supporting diverse industries with reliable solutions
+                <TextAnimate by="word">Supporting diverse industries with reliable solutions</TextAnimate>
               </p>
             </div>
             <Link

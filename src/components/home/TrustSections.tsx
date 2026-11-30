@@ -7,6 +7,7 @@ import {
   Send,
 } from "lucide-react";
 import CustomerFeedbackSectionClient from "@/components/home/CustomerFeedbackSectionClient";
+import { TextAnimate } from "@/registry/magicui/text-animate";
 import LocationSectionClient from "@/components/home/LocationSectionClient";
 
 const sourcingSteps = [
@@ -39,9 +40,11 @@ export function SourcingProcess() {
         <div className="home-section-heading">
           <span className="section-accent" />
           <p className="home-section-eyebrow">A clear process</p>
-          <h2 className="section-title">From enquiry to sourcing support</h2>
+          <h2 className="section-title">
+            <TextAnimate by="character">From enquiry to sourcing support</TextAnimate>
+          </h2>
           <p className="section-subtitle">
-            A simple way to get help with industrial parts and equipment.
+            <TextAnimate by="word">A simple way to get help with industrial parts and equipment.</TextAnimate>
           </p>
         </div>
 
@@ -52,8 +55,8 @@ export function SourcingProcess() {
                 <span className="sourcing-step-icon"><Icon size={20} /></span>
                 <span className="sourcing-step-number">{number}</span>
               </div>
-              <h3>{title}</h3>
-              <p>{description}</p>
+              <h3><TextAnimate by="character">{title}</TextAnimate></h3>
+              <p><TextAnimate by="word">{description}</TextAnimate></p>
             </article>
           ))}
         </div>
@@ -76,10 +79,12 @@ export function DocumentationSection() {
         <div className="documentation-copy">
           <span className="documentation-icon"><FileCheck2 size={22} /></span>
           <p className="home-section-eyebrow">Product documentation</p>
-          <h2>Certificates and compliance documents</h2>
+          <h2><TextAnimate by="character">Certificates and compliance documents</TextAnimate></h2>
           <p>
-            Need paperwork for a specific product? Send us the brand and part number, and we’ll
-            check which manufacturer documents are available for your requirement.
+            <TextAnimate by="word">
+              Need paperwork for a specific product? Send us the brand and part number, and we’ll
+              check which manufacturer documents are available for your requirement.
+            </TextAnimate>
           </p>
           <Link href="/contact" className="documentation-link">
             Ask about product documents <ArrowRight size={15} />
