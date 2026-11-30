@@ -151,11 +151,12 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <AboutStats />
             </div>
           </div>
         </div>
       </section>
+
+      <AboutStats />
 
       {/* Values */}
       <section style={{ padding: "64px 0", background: "var(--bg-2)", borderTop: "1px solid var(--border)" }}>
