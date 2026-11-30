@@ -124,6 +124,25 @@ body {
   to   { clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%)); }
 }
 
+.animated-theme-toggler {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border-2);
+  border-radius: 50%;
+  background: var(--bg-2);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.animated-theme-toggler:hover:not(:disabled) { transform: scale(1.1); }
+.animated-theme-toggler:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.animated-theme-toggler:disabled { cursor: default; }
+
 /* ── Scrollbar ───────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: var(--bg-2); }

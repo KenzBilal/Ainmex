@@ -6,7 +6,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useState, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { Search, ChevronDown, Menu, X } from "lucide-react";
-import ThemeToggle from "@/components/ui/ThemeToggle";
+import { AnimatedThemeToggler } from "@/registry/magicui/animated-theme-toggler";
 import { categories } from "@/data/categories";
 
 const NAV_H = 68;
@@ -21,7 +21,7 @@ const navItems = [
 ];
 
 export default function Navbar() {
-  const { setTheme, resolvedTheme } = useTheme();
+  const { resolvedTheme } = useTheme();
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -221,7 +221,7 @@ export default function Navbar() {
             </div>
 
             {/* Animated theme toggle */}
-            <ThemeToggle />
+            <AnimatedThemeToggler />
 
             {/* Enquire Now */}
             <Link
