@@ -13,7 +13,18 @@ type Testimonial = {
 };
 
 // Add only approved testimonials with portraits supplied by the customer.
-const testimonials: Testimonial[] = [];
+// TEMPORARY: fake test testimonials to preview the layout. Remove before launch.
+const testimonials: Testimonial[] = [
+  { id: "test-1", name: "Test Customer 1", role: "Plant Manager, Test Co", quote: "Fast response, reliable parts, and a team that understood our process from day one.", portraitSrc: "/brand/symbol-circle.png" },
+  { id: "test-2", name: "Test Customer 2", role: "Operations Lead, Sample Ltd", quote: "The commissioning support saved us days of downtime during our line upgrade.", portraitSrc: "/brand/symbol-circle.png" },
+  { id: "test-3", name: "Test Customer 3", role: "Maintenance Engineer, Demo Works", quote: "Clear documentation and honest advice made every project easier to manage.", portraitSrc: "/brand/symbol-circle.png" },
+  { id: "test-4", name: "Test Customer 4", role: "Procurement Manager, Example Inc", quote: "We rely on AINMEX for consistent quality and on-time delivery across every order.", portraitSrc: "/brand/symbol-circle.png" },
+  { id: "test-5", name: "Test Customer 5", role: "Electrical Supervisor, Mock Group", quote: "Their automation team reduced our panel build time without compromising safety.", portraitSrc: "/brand/symbol-circle.png" },
+  { id: "test-6", name: "Test Customer 6", role: "Project Director, Sample Energy", quote: "Strong partnership from design through installation. We would work with them again.", portraitSrc: "/brand/symbol-circle.png" },
+  { id: "test-7", name: "Test Customer 7", role: "Site Engineer, Test Marine", quote: "Responsive support at any hour and parts that matched the spec exactly.", portraitSrc: "/brand/symbol-circle.png" },
+  { id: "test-8", name: "Test Customer 8", role: "Facilities Head, Demo Foods", quote: "They guided us through sensor selection and integration with a minimum of fuss.", portraitSrc: "/brand/symbol-circle.png" },
+  { id: "test-9", name: "Test Customer 9", role: "CEO, Example Mining", quote: "Trust built over many projects. AINMEX delivers results and keeps its promises.", portraitSrc: "/brand/symbol-circle.png" },
+];
 
 const testimonialColumns = [0, 1, 2].map((columnIndex) =>
   testimonials.filter((_, testimonialIndex) => testimonialIndex % 3 === columnIndex),
