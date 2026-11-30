@@ -3,6 +3,7 @@
 import { brands } from "@/data/brands";
 import { Marquee } from "@/components/magicui/marquee";
 import { BlurFade } from "@/components/magicui/blur-fade";
+import { TextAnimate } from "@/registry/magicui/text-animate";
 
 export default function BrandsStrip() {
   const half = Math.ceil(brands.length / 2);
@@ -31,7 +32,7 @@ export default function BrandsStrip() {
               marginBottom: 8,
             }}
           >
-            Trusted Global Brands
+            <TextAnimate by="character">Trusted Global Brands</TextAnimate>
           </p>
           <h2
             style={{
@@ -42,10 +43,10 @@ export default function BrandsStrip() {
               letterSpacing: "-0.02em",
             }}
           >
-            Sourcing from 19+ Manufacturers
+            <TextAnimate by="character">Sourcing from 19+ Manufacturers</TextAnimate>
           </h2>
           <p style={{ color: "var(--text-3)", fontSize: "0.875rem", marginTop: 6 }}>
-            Genuine components sourced directly from world-leading brands
+            <TextAnimate by="word">Genuine components sourced directly from world-leading brands</TextAnimate>
           </p>
         </div>
       </BlurFade>

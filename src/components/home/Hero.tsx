@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { TextAnimate } from "@/registry/magicui/text-animate";
 import { useState, useEffect } from "react";
 
 const slides = [
@@ -117,7 +118,7 @@ export default function Hero() {
                 color: "var(--brand)",
                 marginBottom: 10,
               }}>
-                {slide.eyebrow}
+                <TextAnimate key={`eyebrow-${slide.id}`} by="character">{slide.eyebrow}</TextAnimate>
               </p>
 
               <h1
@@ -131,9 +132,11 @@ export default function Hero() {
                   marginBottom: 4,
                 }}
               >
-                {slide.title}
+                <TextAnimate key={`title-${slide.id}`} by="character">{slide.title}</TextAnimate>
                 <br />
-                <span style={{ color: "var(--brand)" }}>{slide.titleBlue}</span>
+                <span style={{ color: "var(--brand)" }}>
+                  <TextAnimate key={`title-blue-${slide.id}`} by="character">{slide.titleBlue}</TextAnimate>
+                </span>
               </h1>
 
               <p
@@ -145,7 +148,7 @@ export default function Hero() {
                   maxWidth: 340,
                 }}
               >
-                {slide.subtitle}
+                <TextAnimate key={`subtitle-${slide.id}`} by="word">{slide.subtitle}</TextAnimate>
               </p>
 
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
