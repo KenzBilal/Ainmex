@@ -66,10 +66,8 @@ export default function Navbar() {
               alt="AINMEX"
               width={148}
               height={40}
+              className="navbar-logo"
               style={{
-                height: 36,
-                width: "auto",
-                objectFit: "contain",
                 filter: mounted && isDark ? "brightness(0) invert(1)" : "none",
                 transition: "filter 0.2s",
               }}
@@ -215,17 +213,8 @@ export default function Navbar() {
 
             {/* Mobile burger */}
             <button
-              className="flex lg:hidden"
+              className="navbar-menu-button flex items-center justify-center lg:hidden"
               onClick={() => setMobileOpen(true)}
-              style={{
-                padding: 8,
-                borderRadius: 8,
-                border: "1.5px solid var(--border)",
-                background: "var(--bg-2)",
-                color: "var(--text-1)",
-                cursor: "pointer",
-                alignItems: "center",
-              }}
             >
               <Menu size={20} />
             </button>

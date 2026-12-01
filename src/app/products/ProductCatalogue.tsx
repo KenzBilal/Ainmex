@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Cog, Cpu, Droplets, HardHat, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Cog, Cpu, Droplets, HardHat, ShieldCheck, Zap } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
 import { categories } from "@/data/categories";
 
@@ -24,16 +24,6 @@ export default function ProductCatalogue() {
             </div>
             <p className="catalog-overview-copy">Select a category to see the range of solutions we can help you source.</p>
           </div>
-
-          <nav className="catalog-jump-links" aria-label="Jump to a catalog category">
-            {categories.map((category, index) => (
-              <a key={category.slug} href={`#${category.slug}`}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {category.name}
-                <ArrowDown size={14} aria-hidden="true" />
-              </a>
-            ))}
-          </nav>
 
           <div className="catalog-section-grid">
             {categories.map((category, index) => {

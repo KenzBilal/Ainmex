@@ -40,6 +40,12 @@ const testimonials = [
   },
 ];
 
+function getCardVariant(index: number, total: number) {
+  if (index === 0) return "testimonial-card--featured";
+  if (index === total - 1) return "testimonial-card--wide";
+  return "";
+}
+
 export default function CustomerFeedbackSectionClient() {
   return (
     <section className="home-feedback-section testimonials-section bg-[var(--bg-2)]" aria-labelledby="customer-feedback-title">
@@ -58,10 +64,10 @@ export default function CustomerFeedbackSectionClient() {
 
         <div className="testimonials-grid grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map(({ handle, quote }, index) => (
-            <article className="testimonial-card flex min-w-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 shadow-sm transition-shadow hover:shadow-md" key={handle}>
+            <article className={`testimonial-card flex min-w-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 shadow-sm transition-shadow hover:shadow-md ${getCardVariant(index, testimonials.length)}`} key={handle}>
               <div className="testimonial-card-topline flex items-center justify-between text-[var(--brand)]">
                 <Quote size={20} aria-hidden="true" />
-                <span>0{index + 1}</span>
+                <span>{String(index + 1).padStart(2, "0")}</span>
               </div>
               <blockquote className="m-0 mt-4 flex-1 text-[0.92rem] leading-[1.7] text-[var(--text-1)]">{quote}</blockquote>
               <footer className="mt-4 flex items-center gap-2 border-t border-[var(--border)] pt-3">
