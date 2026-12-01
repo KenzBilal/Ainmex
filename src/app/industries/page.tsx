@@ -60,7 +60,7 @@ export default function IndustriesPage() {
                 Tell us what you need. We&apos;ll help you source the right components.
               </p>
               <div style={{ position: "relative", zIndex: 1, display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
-                <Link href="/products" className="btn-blue">Browse Products <ArrowRight size={15} /></Link>
+                <Link href="/products" className="btn-blue">Browse Catalog <ArrowRight size={15} /></Link>
                 <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 20px", background: "rgba(255,255,255,0.1)", color: "white", borderRadius: 8, fontWeight: 700, fontSize: "0.875rem", textDecoration: "none", border: "1.5px solid rgba(255,255,255,0.2)" }}>
                   Contact Us
                 </Link>

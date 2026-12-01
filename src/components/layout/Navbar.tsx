@@ -4,8 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { Search, ChevronDown, Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatedThemeToggler as ThemeToggle } from "@/registry/magicui/animated-theme-toggler";
 import { categories } from "@/data/categories";
 
@@ -14,7 +14,7 @@ const NAV_H = 68;
 const navItems = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about", hasDropdown: true },
-  { label: "Products", href: "/products", hasDropdown: true },
+  { label: "Catalog", href: "/products", hasDropdown: true },
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
   { label: "Contact", href: "/contact" },
@@ -23,7 +23,6 @@ const navItems = [
 export default function Navbar() {
   const { resolvedTheme } = useTheme();
   const pathname = usePathname();
-  const router = useRouter();
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -32,7 +31,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -114,8 +112,8 @@ export default function Navbar() {
                   {item.hasDropdown && <ChevronDown size={13} style={{ opacity: 0.6 }} />}
                 </Link>
 
-                {/* Products dropdown */}
-                {item.label === "Products" && openDropdown === "Products" && (
+                {/* Catalog dropdown */}
+                {item.label === "Catalog" && openDropdown === "Catalog" && (
                   <div
                     style={{
                       position: "absolute",
@@ -136,7 +134,7 @@ export default function Navbar() {
                     {categories.map((cat) => (
                       <Link
                         key={cat.slug}
-                        href={`/products?category=${cat.slug}`}
+                        href={`/products#${cat.slug}`}
                         style={{
                           padding: "10px 12px",
                           borderRadius: 8,
@@ -177,7 +175,7 @@ export default function Navbar() {
                         textDecoration: "none",
                       }}
                     >
-                      View Full Product Catalogue →
+                      Browse full catalog →
                     </Link>
                   </div>
                 )}
@@ -187,41 +185,6 @@ export default function Navbar() {
 
           {/* Right side — Search + Toggle + CTA */}
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginLeft: "auto" }}>
-
-            {/* Search bar */}
-            <div
-              className="hidden md:flex"
-              style={{
-                alignItems: "center",
-                gap: 8,
-                background: "var(--bg-2)",
-                border: "1px solid var(--border)",
-                borderRadius: 8,
-                padding: "7px 12px",
-                width: 190,
-              }}
-            >
-              <Search size={14} style={{ color: "var(--text-3)", flexShrink: 0 }} />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Search products..."
-                style={{
-                  background: "none",
-                  border: "none",
-                  outline: "none",
-                  fontSize: "0.8125rem",
-                  color: "var(--text-1)",
-                  width: "100%",
-                }}
-                onKeyDown={e => {
-                  if (e.key === "Enter" && searchQuery.trim()) {
-                    router.push(`/products?q=${encodeURIComponent(searchQuery.trim())}`);
-                  }
-                }}
-              />
-            </div>
 
             {/* Animated theme toggle */}
             <ThemeToggle />

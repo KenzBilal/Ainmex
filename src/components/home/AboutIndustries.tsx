@@ -110,7 +110,7 @@ export default function AboutIndustriesSection() {
                 maxWidth: 300,
               }}
             >
-              <TextAnimate by="word">We provide high-quality industrial products and solutions to help businesses achieve more.</TextAnimate>
+              <TextAnimate by="word">We connect businesses with dependable industrial supply and sourcing solutions.</TextAnimate>
             </p>
             <Link
               href="/about"

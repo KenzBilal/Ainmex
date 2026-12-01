@@ -101,13 +101,13 @@ export default function IndustryCards({ industries }: { industries: Industry[] }
                 {relatedCats.length > 0 && (
                   <div>
                     <p style={{ fontSize: "0.6875rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-3)", marginBottom: 10 }}>
-                      Related Product Categories
+                      Related Catalog Sections
                     </p>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                       {relatedCats.map((cat) => cat && (
                         <Link
                           key={cat.slug}
-                          href={`/products?category=${cat.slug}`}
+                          href={`/products#${cat.slug}`}
                           style={{
                             display: "inline-flex",
                             alignItems: "center",

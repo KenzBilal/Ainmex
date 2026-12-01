@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "AINMEX | Connecting Industries Without Limits",
   description:
-    "AINMEX supplies genuine industrial automation and electrical components — VFDs, PLCs, switchgear, sensors and more — from 19+ global manufacturers.",
+    "AINMEX helps businesses source electrical solutions, mechanical components, automation and control systems, construction supplies, oil and gas essentials, and fire safety equipment."
 };
 
 export default function HomePage() {

@@ -14,7 +14,7 @@ const values = [
   {
     icon: Shield,
     title: "Reliability",
-    body: "We deliver what we commit to — the right product, the right quality, on time.",
+    body: "We deliver what we commit to — the right solution, the right quality, on time.",
   },
   {
     icon: Star,
@@ -72,7 +72,7 @@ export default function AboutPage() {
               </h2>
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 <p style={{ fontSize: "0.9375rem", color: "var(--text-2)", lineHeight: 1.7 }}>
-                  AINMEX operates as a focused industrial supply partner, sourcing and delivering genuine components across the full spectrum of automation and electrical requirements. Our catalogue spans VFDs, PLCs, circuit breakers, sensors, motors, cabling, and networking — products that power industrial operations across multiple sectors.
+                  AINMEX operates as a focused industrial supply partner, helping teams source the equipment and supplies their operations rely on. Our catalog is organized around six areas: electrical solutions, mechanical components, automation and control, construction, oil and gas, and fire and safety.
                 </p>
                 <p style={{ fontSize: "0.9375rem", color: "var(--text-2)", lineHeight: 1.7 }}>
                   We work with leading global manufacturers including Schneider Electric, ABB, Siemens, Allen-Bradley, Omron, Danfoss, SICK, Pepperl+Fuchs, and more — ensuring every component is authentic, traceable, and fit for demanding environments.
@@ -231,7 +231,7 @@ export default function AboutPage() {
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
               <Link href="/contact" className="btn-blue">Send an Enquiry <ArrowRight size={15} /></Link>
               <Link href="/products" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 20px", background: "rgba(255,255,255,0.1)", color: "white", borderRadius: 8, fontWeight: 700, fontSize: "0.875rem", textDecoration: "none", border: "1.5px solid rgba(255,255,255,0.2)" }}>
-                Browse Products
+                Explore Catalog
               </Link>
             </div>
           </div>

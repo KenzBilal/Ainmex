@@ -13,7 +13,7 @@ const slides = [
     eyebrow: "Industrial Equipment Supplier",
     title: "Connecting Industries",
     titleBlue: "Without Limits.",
-    subtitle: "Your trusted partner for industrial products and innovative solutions. Based in Dubai, UAE.",
+    subtitle: "Your trusted partner for dependable industrial sourcing and practical solutions. Based in Dubai, UAE.",
     image: "/hero-refinery.jpg",
     position: "center",
   },
@@ -22,16 +22,16 @@ const slides = [
     eyebrow: "Global Sourcing Network",
     title: "Genuine Components,",
     titleBlue: "Delivered Globally.",
-    subtitle: "19+ leading manufacturers. VFDs, PLCs, switchgear and more for every industrial requirement.",
+    subtitle: "A global sourcing network for electrical, mechanical, automation, and safety requirements.",
     image: "/hero-control-room.jpg",
     position: "center left",
   },
   {
     id: 2,
-    eyebrow: "11 Product Categories",
-    title: "Every Component",
+    eyebrow: "6 Catalog Categories",
+    title: "The Supply Areas",
     titleBlue: "Your Operation Needs.",
-    subtitle: "From automation to instrumentation — the full spectrum of industrial components, in stock.",
+    subtitle: "Explore electrical, mechanical, automation, construction, oil and gas, and fire safety categories.",
     image: "/hero-port.jpg",
     position: "center",
   },
@@ -153,7 +153,7 @@ export default function Hero() {
 
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <Link href="/products" className="btn-blue">
-                  Browse Products <ArrowRight size={15} />
+                  Explore Catalog <ArrowRight size={15} />
                 </Link>
                 <Link href="/contact" className="btn-outline-white">
                   Enquire Now <ArrowRight size={15} />

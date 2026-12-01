@@ -1,112 +1,56 @@
 export interface Category {
-  id: string;
   slug: string;
   name: string;
   description: string;
   icon: string;
-  productCount: number;
-  featured?: boolean;
+  items: string[];
 }
 
 export const categories: Category[] = [
   {
-    id: "cat-01",
-    slug: "vfd-drives",
-    name: "VFD & Inverters",
-    description: "Variable Frequency Drives for precise motor speed control and energy efficiency across industrial applications.",
-    icon: "Gauge",
-    productCount: 18,
-    featured: true,
-  },
-  {
-    id: "cat-02",
-    slug: "plc-hmi-scada",
-    name: "PLC, HMI & SCADA",
-    description: "Programmable Logic Controllers, Human-Machine Interfaces, and industrial automation control systems.",
-    icon: "Cpu",
-    productCount: 22,
-    featured: true,
-  },
-  {
-    id: "cat-03",
-    slug: "lv-switchgear",
-    name: "Low Voltage Switchgear",
-    description: "MCBs, MCCBs, contactors, and motor protection switches from leading global manufacturers.",
+    slug: "electrical-solutions",
+    name: "Electrical Solutions",
+    description: "Reliable electrical equipment for distribution, protection, and infrastructure projects.",
     icon: "Zap",
-    productCount: 24,
-    featured: true,
+    items: ["Circuit breakers", "Switchgears", "Panels"],
   },
   {
-    id: "cat-04",
-    slug: "air-circuit-breakers",
-    name: "Air Circuit Breakers",
-    description: "High-capacity ACBs for power distribution, panel protection, and industrial electrical systems.",
+    slug: "mechanical-components",
+    name: "Mechanical Components",
+    description: "Core mechanical equipment for fluid handling and motion control across industrial operations.",
+    icon: "Cog",
+    items: ["Valves", "Pumps", "Gearboxes", "Actuators"],
+  },
+  {
+    slug: "automation-control",
+    name: "Automation & Control",
+    description: "Control and monitoring systems that help teams automate processes and manage equipment.",
+    icon: "Cpu",
+    items: ["PLCs", "VFDs", "HMIs", "SCADA systems"],
+  },
+  {
+    slug: "construction",
+    name: "Construction",
+    description: "Practical equipment and tools for construction sites and demanding project environments.",
+    icon: "HardHat",
+    items: ["Heavy equipment parts", "Tools"],
+  },
+  {
+    slug: "oil-gas",
+    name: "Oil & Gas",
+    description: "Essential maintenance and process supplies for oil and gas operations.",
+    icon: "Droplets",
+    items: ["Lubricants", "Greases", "Filters"],
+  },
+  {
+    slug: "fire-safety",
+    name: "Fire & Safety",
+    description: "Safety equipment that supports detection, response, and personal protection.",
     icon: "ShieldCheck",
-    productCount: 10,
-    featured: true,
-  },
-  {
-    id: "cat-05",
-    slug: "sensors",
-    name: "Sensors & Temperature Controllers",
-    description: "Proximity sensors, photoelectric sensors, temperature transmitters, and process measurement instruments.",
-    icon: "Radio",
-    productCount: 20,
-    featured: true,
-  },
-  {
-    id: "cat-06",
-    slug: "relays",
-    name: "Relays & Protection",
-    description: "Electromechanical and solid-state relays, overload relays, timing relays, and protective relay modules.",
-    icon: "GitBranch",
-    productCount: 14,
-  },
-  {
-    id: "cat-07",
-    slug: "motors-servo",
-    name: "Motors & Servo Motors",
-    description: "Three-phase induction motors, servo motors, stepper motors, and motor accessories for automation.",
-    icon: "Settings2",
-    productCount: 12,
-    featured: true,
-  },
-  {
-    id: "cat-08",
-    slug: "cables-wires",
-    name: "Cables & Wires",
-    description: "Industrial control cables, power cables, instrumentation cables, and flexible wiring solutions.",
-    icon: "Cable",
-    productCount: 16,
-  },
-  {
-    id: "cat-09",
-    slug: "wiring-accessories",
-    name: "Wiring Accessories",
-    description: "Terminal blocks, cable trays, conduits, cable ties, and wiring management products.",
-    icon: "Plug",
-    productCount: 18,
-  },
-  {
-    id: "cat-10",
-    slug: "industrial-sockets",
-    name: "Industrial Sockets",
-    description: "IP-rated industrial plugs and sockets, CEE-form connectors, and power distribution units.",
-    icon: "PlugZap",
-    productCount: 10,
-  },
-  {
-    id: "cat-11",
-    slug: "networking-communication",
-    name: "Networking & Communication",
-    description: "Industrial Ethernet switches, Profibus/Profinet modules, fieldbus communication, and IO-Link devices.",
-    icon: "Network",
-    productCount: 12,
+    items: ["Detectors", "Extinguishers", "PPE"],
   },
 ];
 
 export function getCategoryBySlug(slug: string): Category | undefined {
-  return categories.find((c) => c.slug === slug);
+  return categories.find((category) => category.slug === slug);
 }
-
-export const featuredCategories = categories.filter((c) => c.featured);

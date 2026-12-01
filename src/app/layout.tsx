@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | AINMEX",
   },
   description:
-    "AINMEX — Connecting Industries Without Limits. Industrial equipment supplier of automation components, electrical systems, VFDs, PLCs, switchgear and more from 19+ global manufacturers. Based in Dubai, UAE.",
+    "AINMEX — Connecting Industries Without Limits. Industrial sourcing across electrical solutions, mechanical components, automation and control, construction, oil and gas, and fire and safety. Based in Dubai, UAE.",
   keywords: [
     "industrial equipment supplier Dubai",
     "VFD drives UAE",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     siteName: "AINMEX",
     url: SITE_URL,
     title: "AINMEX | Industrial Equipment Supplier — Dubai, UAE",
-    description: "Connecting Industries Without Limits. Genuine industrial automation and electrical components from 19+ global brands. VFDs, PLCs, switchgear, sensors and more.",
+    description: "Connecting Industries Without Limits. Industrial sourcing across electrical, mechanical, automation, construction, oil and gas, and fire and safety categories.",
     images: [
       {
         url: "/og-image.png",

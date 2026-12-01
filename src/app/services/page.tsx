@@ -4,12 +4,11 @@ import Link from "next/link";
 import { ArrowRight, PackageSearch, Globe, Headphones, FileSearch } from "lucide-react";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { BorderBeam } from "@/components/magicui/border-beam";
-import type { Metadata } from "next";
 
 const services = [
   {
     icon: PackageSearch,
-    title: "Product Sourcing",
+    title: "Industrial Sourcing",
     body: "We source genuine industrial components from authorised distribution channels across 19+ global manufacturers. Submit a part number or description and our team will locate it.",
   },
   {
@@ -20,7 +19,7 @@ const services = [
   {
     icon: FileSearch,
     title: "Technical Consultation",
-    body: "Our team provides product selection guidance, compatibility checks, and technical alternatives when your exact requirement is unavailable or discontinued.",
+    body: "Our team provides category guidance, compatibility checks, and technical alternatives for your specific operational requirements.",
   },
   {
     icon: Headphones,
@@ -113,7 +112,7 @@ export default function ServicesPage() {
               <div style={{ position: "relative", zIndex: 1, display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center", marginTop: 8 }}>
                 <Link href="/contact" className="btn-blue">Send an Enquiry <ArrowRight size={15} /></Link>
                 <Link href="/products" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 20px", background: "rgba(255,255,255,0.1)", color: "white", borderRadius: 8, fontWeight: 700, fontSize: "0.875rem", textDecoration: "none", border: "1.5px solid rgba(255,255,255,0.2)", transition: "background 0.2s" }}>
-                  Browse Products
+                  Browse Catalog
                 </Link>
               </div>
             </div>

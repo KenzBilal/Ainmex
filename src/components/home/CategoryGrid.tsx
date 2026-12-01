@@ -1,144 +1,49 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Cog, Cpu, Droplets, HardHat, ShieldCheck, Zap } from "lucide-react";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { TextAnimate } from "@/registry/magicui/text-animate";
-import { ArrowRight } from "lucide-react";
+import { categories } from "@/data/categories";
 
-const catData = [
-  {
-    slug: "lv-switchgear",
-    label: "Electrical\nComponents",
-    image: "/cat-electrical.jpg",
-  },
-  {
-    slug: "vfd-drives",
-    label: "Industrial\nAutomation",
-    image: "/cat-automation.jpg",
-  },
-  {
-    slug: "sensors",
-    label: "Sensors &\nInstrumentation",
-    image: "/cat-sensors.jpg",
-  },
-  {
-    slug: "relays",
-    label: "Mechanical\nComponents",
-    image: "/cat-mechanical.jpg",
-  },
-  {
-    slug: "plc-hmi-scada",
-    label: "Enclosures &\nPanels",
-    image: "/cat-enclosures.jpg",
-  },
-  {
-    slug: "networking-communication",
-    label: "Power\nSupplies",
-    image: "/cat-electrical.jpg",
-  },
-];
+const categoryIcons = { Zap, Cog, Cpu, HardHat, Droplets, ShieldCheck };
 
-export default function ProductCategoriesSection() {
+export default function CatalogCategoriesSection() {
   return (
-    <section style={{ padding: "56px 0 60px", background: "var(--bg)" }}>
+    <section className="home-catalog-section">
       <div className="site-container">
-        {/* Header */}
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 32 }}>
+        <div className="home-catalog-heading">
           <div>
             <span className="section-accent" />
             <h2 className="section-title">
-              <TextAnimate by="character">Our Product Categories</TextAnimate>
+              <TextAnimate by="character">Our Catalog</TextAnimate>
             </h2>
             <p className="section-subtitle">
-              <TextAnimate by="word">Explore our comprehensive range of industrial products</TextAnimate>
+              <TextAnimate by="word">Six focused categories for industrial sourcing.</TextAnimate>
             </p>
           </div>
-          <Link
-            href="/products"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              fontSize: "0.875rem",
-              fontWeight: 600,
-              color: "var(--brand)",
-              textDecoration: "none",
-              whiteSpace: "nowrap",
-              marginBottom: 4,
-            }}
-          >
-            View All Products <ArrowRight size={15} />
+          <Link href="/products" className="home-catalog-link">
+            Explore the catalog <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
 
-        {/* Grid */}
-        <div
-          className="category-grid"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))",
-            gap: 16,
-          }}
-        >
-          {catData.map((cat, i) => (
-            <BlurFade key={cat.slug} inView delay={i * 0.07} duration={0.4} direction="up">
-              <Link
-                href={`/products?category=${cat.slug}`}
-                className="card"
-                style={{
-                  display: "block",
-                  textDecoration: "none",
-                  overflow: "hidden",
-                }}
-              >
-                {/* Image area */}
-                <div
-                  className="category-card-image"
-                  style={{
-                    position: "relative",
-                    height: 140,
-                    background: "var(--bg-2)",
-                    overflow: "hidden",
-                  }}
-                >
-                  <Image
-                    src={cat.image}
-                    alt={cat.label.replace("\n", " ")}
-                    fill
-                    style={{ objectFit: "cover", transition: "transform 0.35s ease" }}
-                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06)"; }}
-                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "scale(1)"; }}
-                  />
-                </div>
+        <div className="home-catalog-grid">
+          {categories.map((category, index) => {
+            const Icon = categoryIcons[category.icon as keyof typeof categoryIcons];
 
-                {/* Label + arrow */}
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "14px 16px",
-                    borderTop: "1px solid var(--border)",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "Manrope, system-ui, sans-serif",
-                      fontWeight: 700,
-                      fontSize: "0.8125rem",
-                      color: "var(--text-1)",
-                      whiteSpace: "pre-line",
-                      lineHeight: 1.3,
-                    }}
-                  >
-                    {cat.label}
+            return (
+              <BlurFade key={category.slug} inView delay={index * 0.06} duration={0.4} direction="up">
+                <Link href={`/products#${category.slug}`} className="home-catalog-card">
+                  <span className="home-catalog-icon" aria-hidden="true"><Icon size={22} /></span>
+                  <span className="home-catalog-card-copy">
+                    <strong>{category.name}</strong>
+                    <span>{category.description}</span>
                   </span>
-                  <ArrowRight size={16} style={{ color: "var(--brand)", flexShrink: 0 }} />
-                </div>
-              </Link>
-            </BlurFade>
-          ))}
+                  <ArrowRight className="home-catalog-card-arrow" size={17} aria-hidden="true" />
+                </Link>
+              </BlurFade>
+            );
+          })}
         </div>
       </div>
     </section>

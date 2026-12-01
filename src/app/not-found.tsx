@@ -47,7 +47,7 @@ export default function NotFound() {
           <ArrowLeft size={15} /> Back to Home
         </Link>
         <Link href="/products" className="btn-outline-white">
-          Browse Products
+          Explore Catalog
         </Link>
       </div>
     </div>

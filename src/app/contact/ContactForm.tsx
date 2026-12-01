@@ -64,7 +64,7 @@ export default function ContactForm() {
       <PageHero
         eyebrow="Get in touch"
         title="Contact AINMEX"
-        description="Send us an enquiry — product availability, pricing, or technical details. We respond within 1 business day."
+        description="Tell us what your operation needs — our team can help with sourcing, pricing, or technical details. We respond within 1 business day."
       />
 
       <section style={{ padding: "60px 0 72px", background: "var(--bg)" }}>
@@ -147,7 +147,7 @@ export default function ContactForm() {
                     onBlur={e => { e.currentTarget.style.borderColor = "var(--border)"; }}
                   >
                     <option value="">Select a subject…</option>
-                    <option value="Product Enquiry">Product Enquiry</option>
+                    <option value="Catalog Enquiry">Catalog Enquiry</option>
                     <option value="Request a Quote">Request a Quote</option>
                     <option value="Availability Check">Availability Check</option>
                     <option value="Technical Information">Technical Information</option>
@@ -158,7 +158,7 @@ export default function ContactForm() {
                 <div>
                   <label htmlFor="message" style={labelStyle}>Message <span style={{ color: "#e05252" }}>*</span></label>
                   <textarea id="message" name="message" rows={5} value={form.message} onChange={handleChange}
-                    placeholder="Describe your requirement, include product names or part numbers where possible…"
+                    placeholder="Describe the catalog category and operational requirement you need help with…"
                     style={{ ...inputStyle, resize: "vertical", borderColor: errors.message ? "#e05252" : "var(--border)" }}
                     onFocus={e => { e.currentTarget.style.borderColor = "var(--brand)"; }}
                     onBlur={e => { e.currentTarget.style.borderColor = errors.message ? "#e05252" : "var(--border)"; }}

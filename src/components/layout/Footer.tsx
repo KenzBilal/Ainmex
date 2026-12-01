@@ -5,21 +5,24 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { categories } from "@/data/categories";
 import { useTheme } from "next-themes";
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 
 const companyLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Products", href: "/products" },
+  { label: "Catalog", href: "/products" },
   { label: "Industries", href: "/industries" },
   { label: "Contact", href: "/contact" },
 ];
 
 export default function Footer() {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const isDark = mounted && resolvedTheme === "dark";
 
   return (
@@ -101,15 +104,15 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Products */}
+          {/* Catalog */}
           <div>
             <p style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "0.8125rem", fontWeight: 800, color: "var(--text-1)", marginBottom: 16, letterSpacing: "-0.01em" }}>
-              Products
+              Catalog
             </p>
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 10 }}>
-              {categories.slice(0, 7).map(cat => (
+              {categories.map(cat => (
                 <li key={cat.slug}>
-                  <Link href={`/products?category=${cat.slug}`} style={{ fontSize: "0.875rem", color: "var(--text-3)", textDecoration: "none", transition: "color 0.15s" }}
+                  <Link href={`/products#${cat.slug}`} style={{ fontSize: "0.875rem", color: "var(--text-3)", textDecoration: "none", transition: "color 0.15s" }}
                     onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "var(--brand)"; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--text-3)"; }}
                   >

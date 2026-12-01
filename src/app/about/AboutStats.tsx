@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Boxes, Factory, Layers3, PackageSearch } from "lucide-react";
+import { ArrowUpRight, Boxes, Clock, Factory, Layers3 } from "lucide-react";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { NumberTicker } from "@/components/magicui/number-ticker";
 
@@ -43,29 +43,29 @@ const stats = [
     suffix: "+",
     label: "Global brands",
     description: "Genuine components from leading manufacturers, including Schneider Electric, ABB, and Siemens.",
-    action: "Explore products",
+    action: "Explore the catalog",
     href: "/products",
     icon: Boxes,
     layout: "wide",
   },
   {
-    value: 11,
+    value: 6,
     suffix: "",
-    label: "Product categories",
-    description: "Automation, control, electrical, and networking essentials in one catalogue.",
-    action: "Browse categories",
+    label: "Catalog sections",
+    description: "Six focused categories covering the needs of industrial operations.",
+    action: "Browse the catalog",
     href: "/products",
     icon: Layers3,
     layout: "compact",
   },
   {
-    value: 46,
-    suffix: "+",
-    label: "Products listed",
-    description: "A growing range of components for day-to-day operations and project needs.",
-    action: "View the catalogue",
-    href: "/products",
-    icon: PackageSearch,
+    value: 1,
+    suffix: " day",
+    label: "Typical response",
+    description: "Our team responds to sourcing enquiries within one business day.",
+    action: "Start an enquiry",
+    href: "/contact",
+    icon: Clock,
     layout: "compact",
   },
   {
@@ -92,7 +92,7 @@ export default function AboutStats() {
             A supply network built for real operations
           </h2>
           <p className="section-subtitle">
-            The range, manufacturer access, and industry reach behind every sourcing request.
+            The category coverage and industry reach behind every sourcing request.
           </p>
         </div>
 

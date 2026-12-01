@@ -15,7 +15,7 @@ const sourcingSteps = [
     number: "01",
     icon: ClipboardList,
     title: "Tell us what you need",
-    description: "Share the product name, part number, brand, or application you are sourcing.",
+    description: "Tell us which catalog category and application best describe your requirement.",
   },
   {
     number: "02",
@@ -31,7 +31,7 @@ const sourcingSteps = [
   },
 ];
 
-const certificates = ["Company certificate", "Product certificate", "Compliance document"];
+const certificates = ["Company certificate", "Equipment conformity", "Compliance document"];
 
 export function SourcingProcess() {
   return (
@@ -62,7 +62,7 @@ export function SourcingProcess() {
         </div>
 
         <div className="sourcing-process-cta">
-          <p>Have a part number or project requirement?</p>
+          <p>Have a sourcing or project requirement?</p>
           <Link href="/contact" className="btn-blue">
             Send an enquiry <ArrowRight size={15} />
           </Link>
@@ -78,16 +78,16 @@ export function DocumentationSection() {
       <div className="site-container documentation-layout">
         <div className="documentation-copy">
           <span className="documentation-icon"><FileCheck2 size={22} /></span>
-          <p className="home-section-eyebrow">Product documentation</p>
+          <p className="home-section-eyebrow">Technical documentation</p>
           <h2><TextAnimate by="character">Certificates and compliance documents</TextAnimate></h2>
           <p>
             <TextAnimate by="word">
-              Need paperwork for a specific product? Send us the brand and part number, and we’ll
-              check which manufacturer documents are available for your requirement.
+              Need compliance paperwork for your project? Tell us the category and application, and we’ll
+              check which supporting documents are available for your requirement.
             </TextAnimate>
           </p>
           <Link href="/contact" className="documentation-link">
-            Ask about product documents <ArrowRight size={15} />
+            Ask about documents <ArrowRight size={15} />
           </Link>
         </div>
 
