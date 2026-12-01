@@ -58,8 +58,8 @@ export default function AboutIndustriesSection() {
             }}
           >
             <Image
-              src="/cat-enclosures.jpg"
-              alt="AINMEX facility"
+              src="/home/ainmex-building.jpg"
+              alt="AINMEX building exterior"
               fill
               style={{ objectFit: "cover", objectPosition: "center", opacity: 0.35 }}
             />
@@ -193,7 +193,7 @@ export default function AboutIndustriesSection() {
               gap: 12,
             }}
           >
-            {industryItems.map((ind, i) => (
+            {industryItems.map((ind) => (
               <Link
                 key={ind.label}
                 href="/industries"

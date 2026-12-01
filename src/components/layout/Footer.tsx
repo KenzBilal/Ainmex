@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { categories } from "@/data/categories";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
@@ -81,7 +81,7 @@ export default function Footer() {
               }}
             />
             <p style={{ marginTop: 16, fontSize: "0.875rem", color: "var(--text-3)", lineHeight: 1.65, maxWidth: 280 }}>
-              Connecting Industries Without Limits. Industrial equipment supplier serving global markets with genuine components.
+              Industrial sourcing support across electrical, mechanical, automation, construction, oil and gas, and safety categories.
             </p>
           </div>
 
@@ -129,15 +129,15 @@ export default function Footer() {
               Contact
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 20 }}>
-              <a href="tel:+971509232916" style={{ fontSize: "0.875rem", color: "var(--text-3)", textDecoration: "none" }}>
-                📞 +971 50 923 2916
+              <a href="tel:+971509232916" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.875rem", color: "var(--text-3)", textDecoration: "none" }}>
+                <Phone size={14} aria-hidden="true" /> +971 50 923 2916
               </a>
-              <a href="mailto:info@ainmex.com" style={{ fontSize: "0.875rem", color: "var(--text-3)", textDecoration: "none" }}>
-                ✉️ info@ainmex.com
+              <a href="mailto:info@ainmex.com" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.875rem", color: "var(--text-3)", textDecoration: "none" }}>
+                <Mail size={14} aria-hidden="true" /> info@ainmex.com
               </a>
-              <p style={{ fontSize: "0.8125rem", color: "var(--text-3)", lineHeight: 1.6, margin: 0 }}>
-                📍 FZ LLC, Union Co-op — 1st Floor<br />
-                Al Twar 1, Dubai, UAE
+              <p style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: "0.8125rem", color: "var(--text-3)", lineHeight: 1.6, margin: 0 }}>
+                <MapPin size={14} aria-hidden="true" />
+                <span>FZ LLC, Union Co-op — 1st Floor<br />Al Twar 1, Dubai, UAE</span>
               </p>
             </div>
             <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "9px 18px", background: "var(--brand)", color: "white", borderRadius: 8, fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 700, fontSize: "0.8125rem", textDecoration: "none" }}>
@@ -149,7 +149,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="footer-bottom" style={{ borderTop: "1px solid var(--border)", paddingTop: 24, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <p style={{ fontSize: "0.8125rem", color: "var(--text-3)" }}>
-            © 2025 AINMEX. All rights reserved.
+            © 2026 AINMEX. All rights reserved.
           </p>
           <p style={{ fontSize: "0.8125rem", color: "var(--text-3)" }}>
             Industrial Equipment Supplier

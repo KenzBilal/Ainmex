@@ -1,227 +1,47 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { TextAnimate } from "@/registry/magicui/text-animate";
-import { useState, useEffect } from "react";
-
-const slides = [
-  {
-    id: 0,
-    eyebrow: "Industrial Equipment Supplier",
-    title: "Connecting Industries",
-    titleBlue: "Without Limits.",
-    subtitle: "Your trusted partner for dependable industrial sourcing and practical solutions. Based in Dubai, UAE.",
-    image: "/hero-refinery.jpg",
-    position: "center",
-  },
-  {
-    id: 1,
-    eyebrow: "Global Sourcing Network",
-    title: "Genuine Components,",
-    titleBlue: "Delivered Globally.",
-    subtitle: "A global sourcing network for electrical, mechanical, automation, and safety requirements.",
-    image: "/hero-control-room.jpg",
-    position: "center left",
-  },
-  {
-    id: 2,
-    eyebrow: "6 Catalog Categories",
-    title: "The Supply Areas",
-    titleBlue: "Your Operation Needs.",
-    subtitle: "Explore electrical, mechanical, automation, construction, oil and gas, and fire safety categories.",
-    image: "/hero-port.jpg",
-    position: "center",
-  },
-];
+import { ArrowRight, Check } from "lucide-react";
 
 export default function Hero() {
-  const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent(c => (c + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const slide = slides[current];
-
   return (
-    <section
-      style={{
-        position: "relative",
-        width: "100%",
-        overflow: "hidden",
-        background: "var(--bg-2)",
-      }}
-    >
-      {/* Mobile: stacked layout */}
-      <style>{`
-        .hero-inner {
-          display: flex;
-          height: clamp(420px, 56vh, 600px);
-        }
-        .hero-left {
-          position: relative;
-          z-index: 2;
-          width: clamp(300px, 42%, 520px);
-          flex-shrink: 0;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          padding: 0 48px;
-          background: var(--bg);
-          clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
-        }
-        .hero-right {
-          position: relative;
-          flex: 1;
-          overflow: hidden;
-        }
-        @media (max-width: 768px) {
-          .hero-inner {
-            flex-direction: column;
-            height: auto;
-          }
-          .hero-left {
-            width: 100%;
-            clip-path: none;
-            padding: 36px 24px 32px;
-            order: 2;
-          }
-          .hero-right {
-            height: 220px;
-            order: 1;
-          }
-        }
-      `}</style>
-
-      <div className="hero-inner">
-        {/* Left content panel */}
-        <div className="hero-left">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={slide.id}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.4 }}
-            >
-              <p style={{
-                fontSize: "0.6875rem",
-                fontWeight: 700,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: "var(--brand)",
-                marginBottom: 10,
-              }}>
-                <TextAnimate key={`eyebrow-${slide.id}`} by="character">{slide.eyebrow}</TextAnimate>
-              </p>
-
-              <h1
-                style={{
-                  fontFamily: "Manrope, system-ui, sans-serif",
-                  fontSize: "clamp(1.625rem, 3.5vw, 2.75rem)",
-                  fontWeight: 800,
-                  lineHeight: 1.1,
-                  letterSpacing: "-0.025em",
-                  color: "var(--text-1)",
-                  marginBottom: 4,
-                }}
-              >
-                <TextAnimate key={`title-${slide.id}`} by="character">{slide.title}</TextAnimate>
-                <br />
-                <span style={{ color: "var(--brand)" }}>
-                  <TextAnimate key={`title-blue-${slide.id}`} by="character">{slide.titleBlue}</TextAnimate>
-                </span>
-              </h1>
-
-              <p
-                style={{
-                  fontSize: "0.9375rem",
-                  color: "var(--text-3)",
-                  lineHeight: 1.6,
-                  margin: "16px 0 28px",
-                  maxWidth: 340,
-                }}
-              >
-                <TextAnimate key={`subtitle-${slide.id}`} by="word">{slide.subtitle}</TextAnimate>
-              </p>
-
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                <Link href="/products" className="btn-blue">
-                  Explore Catalog <ArrowRight size={15} />
-                </Link>
-                <Link href="/contact" className="btn-outline-white">
-                  Enquire Now <ArrowRight size={15} />
-                </Link>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Slide dots */}
-          <div style={{ display: "flex", gap: 8, marginTop: 32 }}>
-            {slides.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                style={{
-                  width: i === current ? 24 : 8,
-                  height: 8,
-                  borderRadius: 4,
-                  background: i === current ? "var(--brand)" : "var(--border-2)",
-                  border: "none",
-                  cursor: "pointer",
-                  transition: "all 0.3s ease",
-                  padding: 0,
-                }}
-                aria-label={`Slide ${i + 1}`}
-              />
-            ))}
+    <section className="buyer-hero" aria-labelledby="buyer-hero-title">
+      <div className="site-container buyer-hero-inner">
+        <div className="buyer-hero-copy">
+          <p className="buyer-hero-eyebrow">Industrial supply · Dubai, UAE</p>
+          <h1 id="buyer-hero-title">
+            Source industrial equipment with <span>more clarity.</span>
+          </h1>
+          <p className="buyer-hero-description">
+            Find electrical, mechanical, automation, construction, oil and gas, and safety supplies through one straightforward enquiry.
+          </p>
+          <div className="buyer-hero-actions">
+            <Link href="/contact" className="btn-blue">
+              Request a quote <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link href="/products" className="buyer-hero-secondary">
+              Browse product categories
+            </Link>
+          </div>
+          <ul className="buyer-hero-points" aria-label="Enquiry information">
+            <li><Check size={15} aria-hidden="true" /> Share a part number or specification</li>
+            <li><Check size={15} aria-hidden="true" /> Tell us quantity and delivery location</li>
+          </ul>
+        </div>
+        <div className="buyer-hero-image">
+          <Image
+            src="/hero-refinery.jpg"
+            alt="Industrial refinery at dusk"
+            fill
+            priority
+            sizes="(max-width: 760px) 100vw, 52vw"
+            style={{ objectFit: "cover", objectPosition: "center" }}
+          />
+          <div className="buyer-hero-image-label">
+            <span>AINMEX</span>
+            <span>Industrial sourcing · UAE</span>
           </div>
         </div>
-
-        {/* Right image panel */}
-        <div className="hero-right">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={slide.id}
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6 }}
-              style={{ position: "absolute", inset: 0 }}
-            >
-              <Image
-                src={slide.image}
-                alt="Industrial facility"
-                fill
-                style={{ objectFit: "cover", objectPosition: slide.position }}
-                priority
-              />
-              {/* Dark mode overlay so image doesn't blast light at night */}
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  background: "rgba(0,0,0,0)",
-                  transition: "background 0.3s",
-                }}
-                className="hero-img-overlay"
-              />
-            </motion.div>
-          </AnimatePresence>
-        </div>
       </div>
-
-      <style>{`
-        .dark .hero-img-overlay {
-          background: rgba(0, 0, 0, 0.35) !important;
-        }
-      `}</style>
     </section>
   );
 }

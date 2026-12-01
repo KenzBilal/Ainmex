@@ -46,14 +46,14 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "AINMEX | Industrial Equipment Supplier",
-    description: "Genuine industrial automation and electrical components. 19+ global brands. Dubai, UAE.",
+    description: "Industrial equipment sourcing across six supply categories. Based in Dubai, UAE.",
     images: ["/og-image.png"],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <body>
         <ThemeProvider
           attribute="class"

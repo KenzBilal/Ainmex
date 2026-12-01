@@ -24,7 +24,7 @@ const services = [
   {
     icon: Headphones,
     title: "Responsive Support",
-    body: "Enquiries are reviewed and responded to within 1 business day. For urgent requirements, we prioritise sourcing and provide accurate lead time information.",
+    body: "Share your part number, quantity, delivery location, and priority date so our team can review the requirement and follow up with relevant sourcing options.",
   },
 ];
 
@@ -107,7 +107,7 @@ export default function ServicesPage() {
                 Ready to source?
               </h2>
               <p style={{ position: "relative", zIndex: 1, fontSize: "0.9375rem", color: "rgba(255,255,255,0.6)", maxWidth: 420 }}>
-                Send us your requirement and we&apos;ll respond within 1 business day.
+                Send us your requirement and our team will follow up using the contact details you provide.
               </p>
               <div style={{ position: "relative", zIndex: 1, display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center", marginTop: 8 }}>
                 <Link href="/contact" className="btn-blue">Send an Enquiry <ArrowRight size={15} /></Link>

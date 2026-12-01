@@ -32,7 +32,7 @@ export default function BrandsStrip() {
               marginBottom: 8,
             }}
           >
-            <TextAnimate by="character">Trusted Global Brands</TextAnimate>
+            <TextAnimate by="character">Product brands across industrial supply</TextAnimate>
           </p>
           <h2
             style={{
@@ -43,10 +43,10 @@ export default function BrandsStrip() {
               letterSpacing: "-0.02em",
             }}
           >
-            <TextAnimate by="character">Sourcing from 19+ Manufacturers</TextAnimate>
+            <TextAnimate by="character">Explore brands in our sourcing catalogue</TextAnimate>
           </h2>
           <p style={{ color: "var(--text-3)", fontSize: "0.875rem", marginTop: 6 }}>
-            <TextAnimate by="word">Genuine components sourced directly from world-leading brands</TextAnimate>
+            <TextAnimate by="word">Use a manufacturer or part number to tell us exactly what you need.</TextAnimate>
           </p>
         </div>
       </BlurFade>

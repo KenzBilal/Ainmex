@@ -10,9 +10,9 @@ import {
 } from "@/components/home/TrustSections";
 
 export const metadata: Metadata = {
-  title: "AINMEX | Connecting Industries Without Limits",
+  title: "Industrial Equipment & Parts Sourcing in Dubai | AINMEX",
   description:
-    "AINMEX helps businesses source electrical solutions, mechanical components, automation and control systems, construction supplies, oil and gas essentials, and fire safety equipment."
+    "Source electrical, mechanical, automation, construction, oil and gas, and safety equipment through AINMEX in Dubai, UAE. Share your specification to request a quote.",
 };
 
 export default function HomePage() {

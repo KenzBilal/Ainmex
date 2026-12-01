@@ -226,7 +226,7 @@ export default function AboutPage() {
               Ready to source?
             </h2>
             <p style={{ fontSize: "0.9375rem", color: "rgba(255,255,255,0.6)", maxWidth: 440 }}>
-              Send us your requirement and our team will respond within 1 business day with availability and pricing.
+              Send us your requirement to ask about product availability and pricing.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
               <Link href="/contact" className="btn-blue">Send an Enquiry <ArrowRight size={15} /></Link>

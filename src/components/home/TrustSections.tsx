@@ -26,7 +26,7 @@ const sourcingSteps = [
     number: "03",
     icon: Send,
     title: "Receive a response",
-    description: "We respond to enquiries within one business day with the next steps.",
+    description: "We follow up using the contact details you share and clarify the next step.",
   },
 ];
 
