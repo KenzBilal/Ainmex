@@ -5,7 +5,6 @@ import AboutIndustries from "@/components/home/AboutIndustries";
 import BrandsStrip from "@/components/home/BrandsStrip";
 import {
   CustomerFeedbackSection,
-  DocumentationSection,
   LocationSection,
   SourcingProcess,
 } from "@/components/home/TrustSections";
@@ -24,7 +23,6 @@ export default function HomePage() {
       <AboutIndustries />
       <BrandsStrip />
       <SourcingProcess />
-      <DocumentationSection />
       <LocationSection />
       <CustomerFeedbackSection />
     </>

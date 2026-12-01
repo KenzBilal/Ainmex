@@ -308,7 +308,7 @@ img { display: block; max-width: 100%; }
 }
 .sourcing-step-card:hover { border-color: var(--border-2); box-shadow: var(--shadow-md); transform: translateY(-3px); }
 .sourcing-step-topline { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-.sourcing-step-icon, .documentation-icon, .location-pin {
+.sourcing-step-icon, .location-pin {
   width: 44px;
   height: 44px;
   display: inline-flex;
@@ -336,44 +336,6 @@ img { display: block; max-width: 100%; }
   padding-top: 24px;
 }
 .sourcing-process-cta p { color: var(--text-2); font-weight: 600; margin: 0; }
-.home-documentation-section { background: var(--brand-dark); padding: clamp(64px, 7vw, 92px) 0; }
-.documentation-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(32px, 6vw, 80px); }
-.documentation-copy { max-width: 500px; }
-.documentation-copy .home-section-eyebrow { color: #8bb8ff; margin-top: 18px; }
-.documentation-copy h2 { color: white; font: 800 clamp(1.75rem, 3.2vw, 2.5rem)/1.12 Manrope, system-ui, sans-serif; letter-spacing: -0.035em; margin: 0 0 16px; }
-.documentation-copy > p:not(.home-section-eyebrow) { color: rgba(255,255,255,0.66); font-size: 0.9375rem; line-height: 1.7; margin: 0; }
-.documentation-icon { background: rgba(255,255,255,0.1); color: #a6c9ff; }
-.documentation-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: white; font-size: 0.875rem; font-weight: 700; text-decoration: none; }
-.documentation-link:hover { color: #a6c9ff; }
-.certificate-placeholder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.certificate-placeholder {
-  min-height: 170px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 10px;
-  border: 1px dashed rgba(255,255,255,0.27);
-  border-radius: 14px;
-  background: rgba(255,255,255,0.045);
-  color: rgba(255,255,255,0.72);
-}
-.certificate-placeholder-3 { grid-column: 1 / -1; min-height: 128px; }
-.placeholder-badge {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  padding: 5px 9px;
-  background: rgba(255,255,255,0.1);
-  color: #c5dcff;
-  font-size: 0.625rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.certificate-placeholder strong { color: white; font: 700 0.875rem Manrope, system-ui, sans-serif; }
-.certificate-placeholder > span:last-child { color: rgba(255,255,255,0.52); font-size: 0.75rem; line-height: 1.5; }
 .feedback-content { position: relative; z-index: 1; }
 .feedback-heading {
   display: flex;
@@ -667,8 +629,6 @@ img { display: block; max-width: 100%; }
   .section-pad-mobile { padding: 40px 0 !important; }
 
   .sourcing-steps-grid { grid-template-columns: minmax(0, 1fr); }
-  .documentation-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .documentation-copy { max-width: 620px; }
 }
 
 @media (max-width: 900px) {
@@ -735,8 +695,6 @@ img { display: block; max-width: 100%; }
   .footer-grid > :first-child { grid-column: auto; }
   .footer-content { padding-left: 16px !important; padding-right: 16px !important; }
   .btn-blue, .btn-outline-white { justify-content: center; }
-  .certificate-placeholder-grid { grid-template-columns: minmax(0, 1fr); }
-  .certificate-placeholder-3 { grid-column: auto; }
   .sourcing-process-cta { align-items: stretch; flex-direction: column; }
 }
 

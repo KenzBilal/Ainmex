@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ClipboardList,
-  FileCheck2,
   SearchCheck,
   Send,
 } from "lucide-react";
@@ -30,8 +29,6 @@ const sourcingSteps = [
     description: "We respond to enquiries within one business day with the next steps.",
   },
 ];
-
-const certificates = ["Company certificate", "Equipment conformity", "Compliance document"];
 
 export function SourcingProcess() {
   return (
@@ -66,40 +63,6 @@ export function SourcingProcess() {
           <Link href="/contact" className="btn-blue">
             Send an enquiry <ArrowRight size={15} />
           </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function DocumentationSection() {
-  return (
-    <section className="home-documentation-section">
-      <div className="site-container documentation-layout">
-        <div className="documentation-copy">
-          <span className="documentation-icon"><FileCheck2 size={22} /></span>
-          <p className="home-section-eyebrow">Technical documentation</p>
-          <h2><TextAnimate by="character">Certificates and compliance documents</TextAnimate></h2>
-          <p>
-            <TextAnimate by="word">
-              Need compliance paperwork for your project? Tell us the category and application, and we’ll
-              check which supporting documents are available for your requirement.
-            </TextAnimate>
-          </p>
-          <Link href="/contact" className="documentation-link">
-            Ask about documents <ArrowRight size={15} />
-          </Link>
-        </div>
-
-        <div className="certificate-placeholder-grid" aria-label="Certificate placeholders">
-          {certificates.map((certificate, index) => (
-            <div className={`certificate-placeholder certificate-placeholder-${index + 1}`} key={certificate}>
-              <span className="placeholder-badge">Placeholder</span>
-              <FileCheck2 size={22} aria-hidden="true" />
-              <strong>{certificate}</strong>
-              <span>Add approved certificate artwork and details</span>
-            </div>
-          ))}
         </div>
       </div>
     </section>
