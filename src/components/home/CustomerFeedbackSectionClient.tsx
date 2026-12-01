@@ -1,51 +1,79 @@
 import Link from "next/link";
-import { ArrowUpRight, ClipboardList, PackageSearch, Send } from "lucide-react";
+import { ArrowUpRight, Quote } from "lucide-react";
 
-const buyerPriorities = [
+const testimonials = [
   {
-    icon: ClipboardList,
-    title: "Make the specification clear",
-    description: "Include a part number, manufacturer, datasheet, or the equipment it needs to fit.",
+    handle: "@arjun.menon",
+    quote: "Honestly, the communication made a big difference. Everything was explained clearly, and the process felt much easier than expected.",
   },
   {
-    icon: PackageSearch,
-    title: "Give context for sourcing",
-    description: "Share the quantity, delivery destination, and timing so the team can review your request.",
+    handle: "@sarah_williams",
+    quote: "Really appreciate the way the team approaches things. They actually take time to understand what you need instead of rushing into decisions.",
   },
   {
-    icon: Send,
-    title: "Get a useful next step",
-    description: "Send one enquiry across AINMEX supply categories and explain what your project needs.",
+    handle: "@rahul.nair",
+    quote: "Good experience overall. Quick responses, clear discussions and a professional approach. Looking forward to working together again.",
+  },
+  {
+    handle: "@daniel.thomas",
+    quote: "What I liked most was the attention to detail. Even the smaller requirements were taken seriously. That says a lot.",
+  },
+  {
+    handle: "@meera.krishnan",
+    quote: "Not every business interaction needs to be complicated. The team at AINMEX kept things straightforward, and I genuinely appreciated that.",
+  },
+  {
+    handle: "@alex.martin",
+    quote: "Had some productive conversations with the team. They were open to understanding our requirements and discussing practical solutions.",
+  },
+  {
+    handle: "@fahad.kareem",
+    quote: "Building a good working relationship takes time, but the experience so far has been positive. Professional people and good communication.",
+  },
+  {
+    handle: "@priya_sharma",
+    quote: "I appreciate teams that listen before suggesting solutions. That's something I noticed during our interactions with AINMEX.",
+  },
+  {
+    handle: "@james.anderson",
+    quote: "Overall, a positive impression. The team has been approachable, responsive and clear throughout our discussions.",
   },
 ];
 
 export default function CustomerFeedbackSectionClient() {
   return (
-    <section className="home-feedback-section buyer-priorities-section" aria-labelledby="customer-feedback-title">
-      <div className="site-container feedback-content">
-        <div className="feedback-heading">
-          <p className="home-section-eyebrow">A better enquiry starts with the right details</p>
-          <h2 className="section-title" id="customer-feedback-title">
-            Built around what buyers need to know.
-          </h2>
-          <p className="section-subtitle">
-            Clear product details make it easier to review availability and sourcing options. Start with the information you have.
+    <section className="home-feedback-section testimonials-section bg-[var(--bg-2)]" aria-labelledby="customer-feedback-title">
+      <div className="site-container testimonials-content max-w-[1400px]">
+        <div className="testimonials-heading mb-6 flex flex-col items-start gap-3 lg:mb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="home-section-eyebrow">Client perspectives</p>
+            <h2 className="section-title" id="customer-feedback-title">
+              Good work starts with good conversations.
+            </h2>
+          </div>
+          <p className="testimonials-intro">
+            A few words from people who have spoken with the AINMEX team.
           </p>
         </div>
 
-        <div className="buyer-priorities-grid">
-          {buyerPriorities.map(({ icon: Icon, title, description }, index) => (
-            <article className="buyer-priority-card" key={title}>
-              <span className="buyer-priority-number">0{index + 1}</span>
-              <span className="buyer-priority-icon" aria-hidden="true"><Icon size={21} /></span>
-              <h3>{title}</h3>
-              <p>{description}</p>
+        <div className="testimonials-grid grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map(({ handle, quote }, index) => (
+            <article className="testimonial-card flex min-w-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 shadow-sm transition-shadow hover:shadow-md" key={handle}>
+              <div className="testimonial-card-topline flex items-center justify-between text-[var(--brand)]">
+                <Quote size={20} aria-hidden="true" />
+                <span>0{index + 1}</span>
+              </div>
+              <blockquote className="m-0 mt-4 flex-1 text-[0.92rem] leading-[1.7] text-[var(--text-1)]">{quote}</blockquote>
+              <footer className="mt-4 flex items-center gap-2 border-t border-[var(--border)] pt-3">
+                <span className="testimonial-avatar inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-light)] text-sm font-extrabold text-[var(--brand)]" aria-hidden="true">{handle.slice(1, 2).toUpperCase()}</span>
+                <cite className="text-xs font-bold not-italic text-[var(--text-2)]">{handle}</cite>
+              </footer>
             </article>
           ))}
         </div>
 
-        <div className="buyer-priorities-cta">
-          <p>Have a customer story to share? We&apos;d like to hear from you.</p>
+        <div className="testimonials-cta">
+          <p>Start a conversation with our team.</p>
           <Link href="/contact?subject=General%20Enquiry">
             Talk to AINMEX <ArrowUpRight size={16} aria-hidden="true" />
           </Link>

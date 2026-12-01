@@ -22,9 +22,9 @@ export default function HomePage() {
       <CategoryGrid />
       <AboutIndustries />
       <BrandsStrip />
+      <CustomerFeedbackSection />
       <SourcingProcess />
       <LocationSection />
-      <CustomerFeedbackSection />
     </>
   );
 }

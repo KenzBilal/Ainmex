@@ -817,27 +817,31 @@ img { display: block; max-width: 100%; }
 .buyer-hero-image-label { position: absolute; z-index: 1; right: 24px; bottom: 22px; left: 24px; display: flex; align-items: flex-start; flex-direction: column; gap: 4px; color: white; }
 .buyer-hero-image-label span:first-child { font: 800 1rem Manrope, system-ui, sans-serif; letter-spacing: 0.07em; }
 .buyer-hero-image-label span:last-child { font-size: 0.72rem; }
-.buyer-priorities-section { background: var(--bg); }
-.buyer-priorities-section .feedback-heading { align-items: flex-start; margin-bottom: 30px; text-align: left; }
-.buyer-priorities-section .feedback-heading .section-title { max-width: 680px; }
-.buyer-priorities-section .feedback-heading .section-subtitle { max-width: 620px; margin: 12px 0 0; }
-.buyer-priorities-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.buyer-priority-card { position: relative; min-height: 225px; padding: 25px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-2); }
-.buyer-priority-number { position: absolute; top: 24px; right: 24px; color: var(--text-3); font: 800 0.72rem Manrope, system-ui, sans-serif; letter-spacing: 0.1em; }
-.buyer-priority-icon { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; background: var(--brand-light); color: var(--brand); }
-.buyer-priority-card h3 { margin: 22px 0 9px; color: var(--text-1); font: 800 1.05rem/1.35 Manrope, system-ui, sans-serif; letter-spacing: -0.02em; }
-.buyer-priority-card p { margin: 0; color: var(--text-3); font-size: 0.875rem; line-height: 1.65; }
-.buyer-priorities-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
-.buyer-priorities-cta p { margin: 0; color: var(--text-2); font-size: 0.875rem; }
-.buyer-priorities-cta a { display: inline-flex; align-items: center; gap: 7px; color: var(--brand); font-size: 0.875rem; font-weight: 750; text-decoration: none; }
-.buyer-priorities-cta a:hover { text-decoration: underline; }
-.buyer-hero a:focus-visible, .buyer-priorities-cta a:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 4px; }
+.testimonials-section { background: var(--bg-2); }
+.testimonials-content { max-width: 1400px; }
+.testimonials-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin: 0 0 32px; }
+.testimonials-heading > div { max-width: 690px; }
+.testimonials-heading .section-title { margin: 0; font-size: clamp(1.75rem, 3.6vw, 2.7rem); }
+.testimonials-intro { max-width: 330px; margin: 0 0 4px; color: var(--text-2); font-size: 0.95rem; line-height: 1.7; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.testimonial-card { display: flex; min-width: 0; min-height: 238px; flex-direction: column; padding: 23px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-card); box-shadow: var(--shadow-sm); transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+.testimonial-card:hover { transform: translateY(-3px); border-color: var(--border-2); box-shadow: var(--shadow-md); }
+.testimonial-card-topline { display: flex; align-items: center; justify-content: space-between; color: var(--brand); }
+.testimonial-card-topline span { color: var(--text-3); font: 800 0.7rem Manrope, system-ui, sans-serif; letter-spacing: 0.1em; }
+.testimonial-card blockquote { flex: 1; margin: 20px 0 24px; color: var(--text-1); font: 500 0.96rem/1.7 Inter, system-ui, sans-serif; }
+.testimonial-card footer { display: flex; align-items: center; gap: 10px; padding-top: 15px; border-top: 1px solid var(--border); }
+.testimonial-avatar { display: inline-flex; width: 34px; height: 34px; flex: 0 0 34px; align-items: center; justify-content: center; border-radius: 50%; background: var(--brand-light); color: var(--brand); font: 800 0.8rem Manrope, system-ui, sans-serif; }
+.testimonial-card cite { color: var(--text-2); font-size: 0.8rem; font-style: normal; font-weight: 700; overflow-wrap: anywhere; }
+.testimonials-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border); }
+.testimonials-cta p { margin: 0; color: var(--text-2); font-size: 0.875rem; }
+.testimonials-cta a { display: inline-flex; align-items: center; gap: 7px; color: var(--brand); font-size: 0.875rem; font-weight: 750; text-decoration: none; }
+.testimonials-cta a:hover { text-decoration: underline; }
+.testimonials-cta a:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 4px; }
 
 @media (max-width: 900px) {
   .buyer-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 28px; }
   .buyer-hero h1 { font-size: clamp(2.25rem, 5.5vw, 3.4rem); }
-  .buyer-priorities-grid { grid-template-columns: 1fr; }
-  .buyer-priority-card { min-height: 0; }
+  .testimonials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
   .buyer-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 40px; padding-bottom: 36px; }
@@ -846,11 +850,14 @@ img { display: block; max-width: 100%; }
   .buyer-hero-description { margin: 17px 0 22px; }
   .buyer-hero-points { display: grid; gap: 9px; margin-top: 22px; }
   .buyer-hero-image { min-height: 265px; border-radius: 13px; }
-  .buyer-priorities-section .feedback-heading { margin-bottom: 22px; }
-  .buyer-priority-card { padding: 21px; }
-  .buyer-priority-card h3 { margin-top: 16px; }
-  .buyer-priorities-cta { align-items: flex-start; flex-direction: column; }
+  .testimonials-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .testimonials-heading .section-title { font-size: clamp(1.7rem, 8vw, 2.2rem); }
+  .testimonials-intro { font-size: 0.9rem; }
+  .testimonials-grid { grid-template-columns: 1fr; gap: 11px; }
+  .testimonial-card { min-height: 0; padding: 20px; }
+  .testimonial-card blockquote { margin: 15px 0 19px; font-size: 0.92rem; }
+  .testimonials-cta { align-items: flex-start; flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .buyer-hero a, .buyer-priorities-cta a { transition: none; }
+  .buyer-hero a, .testimonials-cta a, .testimonial-card { transition: none; }
 }
