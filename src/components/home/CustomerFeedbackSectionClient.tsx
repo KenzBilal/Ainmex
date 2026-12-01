@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Quote } from "lucide-react";
+import HorizontalScrollRegion from "@/components/ui/HorizontalScrollRegion";
 
 const testimonials = [
   {
@@ -62,7 +63,7 @@ export default function CustomerFeedbackSectionClient() {
           </p>
         </div>
 
-        <div className="testimonials-grid grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <HorizontalScrollRegion className="testimonials-grid grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3" label="Customer testimonials">
           {testimonials.map(({ handle, quote }, index) => (
             <article className={`testimonial-card flex min-w-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 shadow-sm transition-shadow hover:shadow-md ${getCardVariant(index, testimonials.length)}`} key={handle}>
               <div className="testimonial-card-topline flex items-center justify-between text-[var(--brand)]">
@@ -76,7 +77,7 @@ export default function CustomerFeedbackSectionClient() {
               </footer>
             </article>
           ))}
-        </div>
+        </HorizontalScrollRegion>
 
         <div className="testimonials-cta">
           <p>Start a conversation with our team.</p>

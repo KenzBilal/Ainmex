@@ -4,6 +4,7 @@ import PageHero from "@/components/layout/PageHero";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import AboutStats from "./AboutStats";
+import HorizontalScrollRegion from "@/components/ui/HorizontalScrollRegion";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -167,8 +168,9 @@ export default function AboutPage() {
             <p className="section-subtitle">Our values, applied to every enquiry and every delivery.</p>
           </div>
 
-          <div
+          <HorizontalScrollRegion
             className="values-grid"
+            label="AINMEX values"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
@@ -203,7 +205,7 @@ export default function AboutPage() {
                 </p>
               </div>
             ))}
-          </div>
+          </HorizontalScrollRegion>
         </div>
       </section>
 

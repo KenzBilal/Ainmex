@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
 import "./globals.css";
+import "./mobile-enhancements.css";
 
 const SITE_URL = "https://ainmex.com";
 

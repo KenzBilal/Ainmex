@@ -8,6 +8,7 @@ import {
 import CustomerFeedbackSectionClient from "@/components/home/CustomerFeedbackSectionClient";
 import { TextAnimate } from "@/registry/magicui/text-animate";
 import LocationSectionClient from "@/components/home/LocationSectionClient";
+import HorizontalScrollRegion from "@/components/ui/HorizontalScrollRegion";
 
 const sourcingSteps = [
   {
@@ -45,7 +46,7 @@ export function SourcingProcess() {
           </p>
         </div>
 
-        <div className="sourcing-steps-grid">
+        <HorizontalScrollRegion className="sourcing-steps-grid" label="Sourcing process steps">
           {sourcingSteps.map(({ number, icon: Icon, title, description }) => (
             <article className="sourcing-step-card" key={number}>
               <div className="sourcing-step-topline">
@@ -56,7 +57,7 @@ export function SourcingProcess() {
               <p><TextAnimate by="word">{description}</TextAnimate></p>
             </article>
           ))}
-        </div>
+        </HorizontalScrollRegion>
 
         <div className="sourcing-process-cta">
           <p>Have a sourcing or project requirement?</p>

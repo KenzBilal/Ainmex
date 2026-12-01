@@ -5,6 +5,7 @@ import { ArrowRight, Cog, Cpu, Droplets, HardHat, ShieldCheck, Zap } from "lucid
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { TextAnimate } from "@/registry/magicui/text-animate";
 import { categories } from "@/data/categories";
+import HorizontalScrollRegion from "@/components/ui/HorizontalScrollRegion";
 
 const categoryIcons = { Zap, Cog, Cpu, HardHat, Droplets, ShieldCheck };
 
@@ -27,7 +28,7 @@ export default function CatalogCategoriesSection() {
           </Link>
         </div>
 
-        <div className="home-catalog-grid">
+        <HorizontalScrollRegion className="home-catalog-grid" label="Browse product categories">
           {categories.map((category, index) => {
             const Icon = categoryIcons[category.icon as keyof typeof categoryIcons];
 
@@ -44,7 +45,7 @@ export default function CatalogCategoriesSection() {
               </BlurFade>
             );
           })}
-        </div>
+        </HorizontalScrollRegion>
       </div>
     </section>
   );

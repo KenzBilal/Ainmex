@@ -1,0 +1,150 @@
+@keyframes mobile-card-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .home-catalog-section,
+  .home-sourcing-section,
+  .home-feedback-section,
+  .catalog-overview,
+  .footer-content { padding-top: 36px !important; padding-bottom: 36px !important; }
+
+  .home-catalog-heading,
+  .catalog-overview-heading { gap: 8px; margin-bottom: 18px; }
+  .home-catalog-link { margin-top: 2px; }
+
+  .home-catalog-grid,
+  .catalog-section-grid,
+  .sourcing-steps-grid,
+  .testimonials-grid,
+  .services-grid,
+  .values-grid,
+  .industries-list {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: min(86vw, 360px) !important;
+    grid-template-columns: none !important;
+    gap: 12px !important;
+    margin-right: -16px !important;
+    padding: 2px 16px 12px 0 !important;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 0 16px;
+    scroll-snap-type: inline mandatory;
+    scrollbar-color: var(--border-2) transparent;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .home-catalog-grid > *,
+  .catalog-section-grid > *,
+  .sourcing-steps-grid > *,
+  .testimonials-grid > *,
+  .services-grid > *,
+  .values-grid > *,
+  .industries-list > * { min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+
+  .home-catalog-grid > * > .home-catalog-card { height: 100%; min-height: 154px; padding: 16px; }
+  .home-catalog-card-copy > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .catalog-section-card { height: 100%; min-height: 0; padding: 18px; }
+  .catalog-card-topline { margin-bottom: 12px; }
+  .catalog-card-description { margin-bottom: 12px; }
+  .catalog-section-card ul { gap: 6px; margin-bottom: 16px; }
+  .catalog-section-card li { padding: 5px 7px; font-size: 0.68rem; }
+
+  .sourcing-step-card { height: 100%; min-height: 220px; padding: 20px 18px; }
+  .sourcing-step-topline { margin-bottom: 16px; }
+  .sourcing-step-card h3 { font-size: 0.98rem; }
+  .sourcing-step-card p { font-size: 0.82rem; }
+  .sourcing-process-cta { align-items: flex-start; flex-direction: column; gap: 12px; margin-top: 20px; padding-top: 18px; }
+
+  .testimonials-heading { gap: 8px; margin-bottom: 18px; }
+  .testimonials-heading .section-title { font-size: clamp(1.55rem, 7.2vw, 1.95rem); }
+  .testimonials-grid { grid-auto-columns: min(88vw, 380px) !important; }
+  .testimonial-card,
+  .testimonial-card.testimonial-card--featured,
+  .testimonial-card.testimonial-card--wide { grid-column: auto; min-height: 230px; padding: 18px; animation: mobile-card-arrive 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .testimonial-card:nth-child(2) { animation-delay: 45ms; }
+  .testimonial-card:nth-child(3) { animation-delay: 90ms; }
+  .testimonial-card:nth-child(4) { animation-delay: 135ms; }
+  .testimonial-card:nth-child(5) { animation-delay: 180ms; }
+  .testimonial-card:nth-child(n + 6) { animation-delay: 225ms; }
+  .testimonial-card blockquote { margin: 14px 0 18px; font-size: 0.9rem; }
+  .testimonials-cta { align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 18px; padding-top: 16px; }
+
+  .services-grid > *, .values-grid > *, .industries-list > * { height: auto; }
+  .services-grid .card { min-height: 260px; padding: 22px 20px !important; }
+  .values-grid .card { min-height: 220px; padding: 20px !important; }
+  .industry-summary { min-height: 170px; }
+  .industry-details { padding: 20px !important; }
+
+  .footer-cta { padding: 34px 0 !important; }
+  .footer-cta h2 { margin-bottom: 15px !important; }
+  .footer-content { padding: 30px 16px 32px !important; }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start;
+    gap: 24px 16px !important;
+    margin-bottom: 26px !important;
+  }
+  .footer-grid > :first-child { grid-column: 1 / -1; }
+  .footer-brand-column img { height: 28px !important; }
+  .footer-brand-column p { max-width: 36ch !important; margin-top: 10px !important; font-size: 0.79rem !important; line-height: 1.55 !important; }
+  .footer-company-column,
+  .footer-catalog-column { min-width: 0; }
+  .footer-company-column > p,
+  .footer-catalog-column > p,
+  .footer-contact-column > p { margin-bottom: 10px !important; }
+  .footer-company-column ul,
+  .footer-catalog-column ul { gap: 7px !important; }
+  .footer-company-column li a,
+  .footer-catalog-column li a { display: inline-block; font-size: 0.78rem !important; line-height: 1.45; }
+  .footer-contact-column { grid-column: 1 / -1; }
+  .footer-contact-details {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 10px 12px !important;
+    margin-bottom: 14px !important;
+  }
+  .footer-contact-details > a { min-width: 0; overflow-wrap: anywhere; font-size: 0.78rem !important; }
+  .footer-contact-address { grid-column: 2; grid-row: 1 / span 2; font-size: 0.76rem !important; }
+  .footer-contact-column > a:last-child { min-height: 40px; padding: 8px 14px !important; }
+  .footer-bottom {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center !important;
+    gap: 8px 12px !important;
+    padding-top: 14px !important;
+    padding-right: 64px !important;
+  }
+  .footer-bottom p { max-width: 20ch; font-size: 0.67rem !important; line-height: 1.4; }
+  .footer-bottom p:last-child { max-width: none; white-space: nowrap; }
+
+  .home-catalog-grid,
+  .catalog-section-grid,
+  .sourcing-steps-grid,
+  .testimonials-grid,
+  .services-grid,
+  .values-grid,
+  .industries-list { scroll-behavior: smooth; }
+  .home-catalog-grid:focus-visible,
+  .catalog-section-grid:focus-visible,
+  .sourcing-steps-grid:focus-visible,
+  .testimonials-grid:focus-visible,
+  .services-grid:focus-visible,
+  .values-grid:focus-visible,
+  .industries-list:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card { animation: none !important; }
+  .home-catalog-grid,
+  .catalog-section-grid,
+  .sourcing-steps-grid,
+  .testimonials-grid,
+  .services-grid,
+  .values-grid,
+  .industries-list { scroll-behavior: auto !important; }
+}

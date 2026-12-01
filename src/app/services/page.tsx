@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import HorizontalScrollRegion from "@/components/ui/HorizontalScrollRegion";
 import { ArrowRight, PackageSearch, Globe, Headphones, FileSearch } from "lucide-react";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { BorderBeam } from "@/components/magicui/border-beam";
@@ -57,8 +58,9 @@ export default function ServicesPage() {
       {/* Service cards */}
       <section style={{ padding: "64px 0", background: "var(--bg)" }}>
         <div className="site-container">
-          <div
+          <HorizontalScrollRegion
             className="services-grid"
+            label="AINMEX services"
             style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 20, marginBottom: 48 }}
           >
             {services.map((svc, i) => (
@@ -87,7 +89,7 @@ export default function ServicesPage() {
                 </div>
               </BlurFade>
             ))}
-          </div>
+          </HorizontalScrollRegion>
 
           {/* CTA block with BorderBeam */}
           <BlurFade inView delay={0.4} duration={0.5}>

@@ -28,7 +28,7 @@ export default function Footer() {
   return (
     <footer style={{ background: "var(--bg-2)", borderTop: "1px solid var(--border)" }}>
       {/* CTA banner */}
-      <div style={{ background: "var(--brand-dark)", padding: "52px 0" }}>
+      <div className="footer-cta" style={{ background: "var(--brand-dark)", padding: "52px 0" }}>
         <div
           className="site-container"
           style={{ textAlign: "center" }}
@@ -67,7 +67,7 @@ export default function Footer() {
       <div className="site-container footer-content" style={{ padding: "52px 40px 32px" }}>
         <div className="footer-grid" style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1fr", gap: 40, marginBottom: 40 }}>
           {/* Brand */}
-          <div>
+          <div className="footer-brand-column">
             <Image
               src="/logo-light.png"
               alt="AINMEX"
@@ -86,7 +86,7 @@ export default function Footer() {
           </div>
 
           {/* Company */}
-          <div>
+          <div className="footer-company-column">
             <p style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "0.8125rem", fontWeight: 800, color: "var(--text-1)", marginBottom: 16, letterSpacing: "-0.01em" }}>
               Company
             </p>
@@ -105,7 +105,7 @@ export default function Footer() {
           </div>
 
           {/* Catalog */}
-          <div>
+          <div className="footer-catalog-column">
             <p style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "0.8125rem", fontWeight: 800, color: "var(--text-1)", marginBottom: 16, letterSpacing: "-0.01em" }}>
               Catalog
             </p>
@@ -124,18 +124,18 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="footer-contact-column">
             <p style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "0.8125rem", fontWeight: 800, color: "var(--text-1)", marginBottom: 16, letterSpacing: "-0.01em" }}>
               Contact
             </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 20 }}>
+            <div className="footer-contact-details" style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 20 }}>
               <a href="tel:+971509232916" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.875rem", color: "var(--text-3)", textDecoration: "none" }}>
                 <Phone size={14} aria-hidden="true" /> +971 50 923 2916
               </a>
               <a href="mailto:info@ainmex.com" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.875rem", color: "var(--text-3)", textDecoration: "none" }}>
                 <Mail size={14} aria-hidden="true" /> info@ainmex.com
               </a>
-              <p style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: "0.8125rem", color: "var(--text-3)", lineHeight: 1.6, margin: 0 }}>
+              <p className="footer-contact-address" style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: "0.8125rem", color: "var(--text-3)", lineHeight: 1.6, margin: 0 }}>
                 <MapPin size={14} aria-hidden="true" />
                 <span>FZ LLC, Union Co-op — 1st Floor<br />Al Twar 1, Dubai, UAE</span>
               </p>

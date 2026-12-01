@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Cog, Cpu, Droplets, HardHat, ShieldCheck, Zap } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
 import { categories } from "@/data/categories";
+import HorizontalScrollRegion from "@/components/ui/HorizontalScrollRegion";
 
 const categoryIcons = { Zap, Cog, Cpu, HardHat, Droplets, ShieldCheck };
 
@@ -25,7 +26,7 @@ export default function ProductCatalogue() {
             <p className="catalog-overview-copy">Select a category to see the range of solutions we can help you source.</p>
           </div>
 
-          <div className="catalog-section-grid">
+          <HorizontalScrollRegion className="catalog-section-grid" label="Catalog categories">
             {categories.map((category, index) => {
               const Icon = categoryIcons[category.icon as keyof typeof categoryIcons];
 
@@ -46,7 +47,7 @@ export default function ProductCatalogue() {
                 </article>
               );
             })}
-          </div>
+          </HorizontalScrollRegion>
         </div>
       </section>
     </div>

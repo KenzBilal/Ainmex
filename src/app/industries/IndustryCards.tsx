@@ -5,6 +5,7 @@ import { ArrowRight, Flame, Factory, Zap, Droplets, UtensilsCrossed, HardHat, An
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { categories } from "@/data/categories";
+import HorizontalScrollRegion from "@/components/ui/HorizontalScrollRegion";
 
 type Icon = React.ComponentType<{ size?: number; style?: React.CSSProperties }>;
 
@@ -23,7 +24,7 @@ type Industry = {
 
 export default function IndustryCards({ industries }: { industries: Industry[] }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+    <HorizontalScrollRegion className="industries-list" label="Industries we serve" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {industries.map((industry, i) => {
         const Icon = iconMap[industry.icon] ?? Factory;
         const relatedCats = industry.relatedCategories
@@ -142,6 +143,6 @@ export default function IndustryCards({ industries }: { industries: Industry[] }
           </BlurFade>
         );
       })}
-    </div>
+    </HorizontalScrollRegion>
   );
 }
