@@ -3,6 +3,7 @@ import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
+import SitePreloader from "@/components/layout/SitePreloader";
 import "./globals.css";
 import "./mobile-enhancements.css";
 
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           enableSystem
           disableTransitionOnChange={false}
         >
+          <SitePreloader />
           <Navbar />
           <main>{children}</main>
           <Footer />
