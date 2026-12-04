@@ -36,18 +36,24 @@ function validate(form: FormState): FormErrors {
 export function ContactFormShell({
   initialSubjectParam = "",
   initialCategoryParam = "",
+  initialSectorParam = "",
 }: {
   initialSubjectParam?: string;
   initialCategoryParam?: string;
+  initialSectorParam?: string;
 }) {
   const initialSubject = ALLOWED_SUBJECTS.has(initialSubjectParam)
     ? initialSubjectParam
     : initialCategoryParam
       ? "Catalog Enquiry"
-      : "";
+      : initialSectorParam
+        ? "Request a Quote"
+        : "";
   const initialMessage = initialCategoryParam
     ? `Category: ${initialCategoryParam}\nPart / specification: `
-    : "";
+    : initialSectorParam
+      ? `Industry sector: ${initialSectorParam}\nPart / specification: `
+      : "";
 
   const [form, setForm] = useState<FormState>({
     name: "",
@@ -377,6 +383,7 @@ export default function ContactForm() {
     <ContactFormShell
       initialSubjectParam={searchParams.get("subject") ?? ""}
       initialCategoryParam={searchParams.get("category") ?? ""}
+      initialSectorParam={searchParams.get("sector") ?? ""}
     />
   );
 }
