@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import ContactForm from "./ContactForm";
+import { Suspense } from "react";
+import ContactForm, { ContactFormShell } from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <ContactForm />;
+  return (
+    <Suspense fallback={<ContactFormShell />}>
+      <ContactForm />
+    </Suspense>
+  );
 }

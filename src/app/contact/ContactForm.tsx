@@ -1,12 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { Send, CheckCircle2, Mail, Phone, MapPin, ClipboardList } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Send, CheckCircle2, Mail, Phone, MapPin, ClipboardList, MessageCircle, RotateCcw } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
 
+const ALLOWED_SUBJECTS = new Set([
+  "Catalog Enquiry",
+  "Request a Quote",
+  "Availability Check",
+  "Technical Information",
+  "General Enquiry",
+]);
+
 type FormState = {
-  name: string; company: string; email: string;
-  phone: string; subject: string; message: string; website: string;
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+  website: string;
 };
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
@@ -19,21 +33,31 @@ function validate(form: FormState): FormErrors {
   return errors;
 }
 
-const inputStyle: React.CSSProperties = {
-  width: "100%",
-  padding: "11px 14px",
-  borderRadius: 8,
-  border: "1.5px solid var(--border)",
-  background: "var(--bg-2)",
-  color: "var(--text-1)",
-  fontSize: "0.9rem",
-  outline: "none",
-  transition: "border-color 0.15s",
-  fontFamily: "inherit",
-};
+export function ContactFormShell({
+  initialSubjectParam = "",
+  initialCategoryParam = "",
+}: {
+  initialSubjectParam?: string;
+  initialCategoryParam?: string;
+}) {
+  const initialSubject = ALLOWED_SUBJECTS.has(initialSubjectParam)
+    ? initialSubjectParam
+    : initialCategoryParam
+      ? "Catalog Enquiry"
+      : "";
+  const initialMessage = initialCategoryParam
+    ? `Category: ${initialCategoryParam}\nPart / specification: `
+    : "";
 
-export default function ContactForm() {
-  const [form, setForm] = useState<FormState>({ name: "", company: "", email: "", phone: "", subject: "", message: "", website: "" });
+  const [form, setForm] = useState<FormState>({
+    name: "",
+    company: "",
+    email: "",
+    phone: "",
+    subject: initialSubject,
+    message: initialMessage,
+    website: "",
+  });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -49,7 +73,10 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const errs = validate(form);
-    if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      return;
+    }
 
     setSubmitting(true);
     setSubmissionError("");
@@ -63,18 +90,27 @@ export default function ContactForm() {
       if (!response.ok) throw new Error(result.error || "We couldn’t send your enquiry. Please try again.");
       setSubmitted(true);
     } catch (error) {
-      setSubmissionError(error instanceof Error ? error.message : "We couldn’t send your enquiry. Please email info@ainmex.com.");
+      setSubmissionError(
+        error instanceof Error ? error.message : "We couldn’t send your enquiry. Please email info@ainmex.com.",
+      );
     } finally {
       setSubmitting(false);
     }
   };
 
-  const labelStyle: React.CSSProperties = {
-    display: "block",
-    fontSize: "0.8125rem",
-    fontWeight: 600,
-    color: "var(--text-2)",
-    marginBottom: 6,
+  const handleReset = () => {
+    setForm({
+      name: "",
+      company: "",
+      email: "",
+      phone: "",
+      subject: initialSubject,
+      message: initialMessage,
+      website: "",
+    });
+    setErrors({});
+    setSubmissionError("");
+    setSubmitted(false);
   };
 
   return (
@@ -85,38 +121,25 @@ export default function ContactForm() {
         description="Tell us what your operation needs. Include a part number, specification, or delivery location and our team will review your enquiry."
       />
 
-      <section style={{ padding: "60px 0 72px", background: "var(--bg)" }}>
-        <div
-          className="site-container contact-grid"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 300px",
-            gap: 36,
-            alignItems: "start",
-          }}
-        >
-          {/* Form */}
-          <div
-            className="contact-form-card"
-            style={{
-              background: "var(--bg-card)",
-              border: "1px solid var(--border)",
-              borderRadius: 14,
-              padding: "36px 36px",
-            }}
-          >
+      <section className="section-band section-band-bg">
+        <div className="site-container contact-grid">
+          <div className="contact-form-card">
             {submitted ? (
-              <div role="status" aria-live="polite" style={{ textAlign: "center", padding: "48px 0" }}>
-                <CheckCircle2 size={48} style={{ color: "var(--brand)", margin: "0 auto 20px" }} />
-                <h2 style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "1.375rem", fontWeight: 800, color: "var(--text-1)", marginBottom: 10 }}>
-                  Enquiry Sent
-                </h2>
-                <p style={{ fontSize: "0.9375rem", color: "var(--text-3)", maxWidth: 380, margin: "0 auto" }}>
-                  Thank you, <strong style={{ color: "var(--text-1)" }}>{form.name}</strong>. Your enquiry was sent to AINMEX. We&apos;ll follow up using the contact details you provided.
+              <div role="status" aria-live="polite" className="contact-success">
+                <div className="contact-success-icon">
+                  <CheckCircle2 size={32} />
+                </div>
+                <h2>Enquiry Sent</h2>
+                <p>
+                  Thank you, <strong>{form.name}</strong>. Your enquiry was sent to AINMEX. We&apos;ll follow up using
+                  the contact details you provided.
                 </p>
+                <button type="button" className="btn-outline-white" onClick={handleReset}>
+                  <RotateCcw size={15} aria-hidden="true" /> Send another enquiry
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 20 }} noValidate>
+              <form onSubmit={handleSubmit} className="contact-form" noValidate>
                 <input
                   name="website"
                   type="text"
@@ -125,55 +148,106 @@ export default function ContactForm() {
                   tabIndex={-1}
                   autoComplete="off"
                   aria-hidden="true"
-                  style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}
+                  className="contact-honeypot"
                 />
-                {submissionError && <p role="alert" style={{ margin: 0, color: "#b42318", fontSize: "0.875rem" }}>{submissionError}</p>}
-                <div className="contact-fields" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                {submissionError && (
+                  <p role="alert" className="contact-submit-error">
+                    {submissionError}
+                  </p>
+                )}
+
+                <div className="contact-fields">
                   <div>
-                    <label htmlFor="name" style={labelStyle}>Full Name <span style={{ color: "#e05252" }}>*</span></label>
-                    <input id="name" name="name" type="text" value={form.name} onChange={handleChange} placeholder="Your full name" required maxLength={100} autoComplete="name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined}
-                      style={{ ...inputStyle, borderColor: errors.name ? "#e05252" : "var(--border)" }}
-                      onFocus={e => { e.currentTarget.style.borderColor = "var(--brand)"; }}
-                      onBlur={e => { e.currentTarget.style.borderColor = errors.name ? "#e05252" : "var(--border)"; }}
+                    <label htmlFor="name" className="form-label">
+                      Full Name <span className="form-required">*</span>
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      value={form.name}
+                      onChange={handleChange}
+                      placeholder="Your full name"
+                      required
+                      maxLength={100}
+                      autoComplete="name"
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "name-error" : undefined}
+                      className={`form-input ${errors.name ? "is-error" : ""}`}
                     />
-                    {errors.name && <p id="name-error" role="alert" style={{ fontSize: "0.75rem", color: "#e05252", marginTop: 5 }}>{errors.name}</p>}
+                    {errors.name && (
+                      <p id="name-error" role="alert" className="form-error">
+                        {errors.name}
+                      </p>
+                    )}
                   </div>
                   <div>
-                    <label htmlFor="company" style={labelStyle}>Company</label>
-                    <input id="company" name="company" type="text" value={form.company} onChange={handleChange} placeholder="Your company name"
-                      style={inputStyle}
-                      onFocus={e => { e.currentTarget.style.borderColor = "var(--brand)"; }}
-                      onBlur={e => { e.currentTarget.style.borderColor = "var(--border)"; }}
+                    <label htmlFor="company" className="form-label">
+                      Company
+                    </label>
+                    <input
+                      id="company"
+                      name="company"
+                      type="text"
+                      value={form.company}
+                      onChange={handleChange}
+                      placeholder="Your company name"
+                      className="form-input"
                     />
                   </div>
                 </div>
 
-                <div className="contact-fields" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="contact-fields">
                   <div>
-                    <label htmlFor="email" style={labelStyle}>Email Address <span style={{ color: "#e05252" }}>*</span></label>
-                    <input id="email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="you@company.com" required maxLength={254} autoComplete="email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined}
-                      style={{ ...inputStyle, borderColor: errors.email ? "#e05252" : "var(--border)" }}
-                      onFocus={e => { e.currentTarget.style.borderColor = "var(--brand)"; }}
-                      onBlur={e => { e.currentTarget.style.borderColor = errors.email ? "#e05252" : "var(--border)"; }}
+                    <label htmlFor="email" className="form-label">
+                      Email Address <span className="form-required">*</span>
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="you@company.com"
+                      required
+                      maxLength={254}
+                      autoComplete="email"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? "email-error" : undefined}
+                      className={`form-input ${errors.email ? "is-error" : ""}`}
                     />
-                    {errors.email && <p id="email-error" role="alert" style={{ fontSize: "0.75rem", color: "#e05252", marginTop: 5 }}>{errors.email}</p>}
+                    {errors.email && (
+                      <p id="email-error" role="alert" className="form-error">
+                        {errors.email}
+                      </p>
+                    )}
                   </div>
                   <div>
-                    <label htmlFor="phone" style={labelStyle}>Phone / WhatsApp</label>
-                    <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+1 234 567 8900"
-                      style={inputStyle}
-                      onFocus={e => { e.currentTarget.style.borderColor = "var(--brand)"; }}
-                      onBlur={e => { e.currentTarget.style.borderColor = "var(--border)"; }}
+                    <label htmlFor="phone" className="form-label">
+                      Phone / WhatsApp
+                    </label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      value={form.phone}
+                      onChange={handleChange}
+                      placeholder="+971 50 000 0000"
+                      className="form-input"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="subject" style={labelStyle}>Subject</label>
-                  <select id="subject" name="subject" value={form.subject} onChange={handleChange}
-                    style={inputStyle}
-                    onFocus={e => { e.currentTarget.style.borderColor = "var(--brand)"; }}
-                    onBlur={e => { e.currentTarget.style.borderColor = "var(--border)"; }}
+                  <label htmlFor="subject" className="form-label">
+                    Subject
+                  </label>
+                  <select
+                    id="subject"
+                    name="subject"
+                    value={form.subject}
+                    onChange={handleChange}
+                    className="form-input"
                   >
                     <option value="">Select a subject…</option>
                     <option value="Catalog Enquiry">Catalog Enquiry</option>
@@ -185,88 +259,124 @@ export default function ContactForm() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" style={labelStyle}>Message <span style={{ color: "#e05252" }}>*</span></label>
-                  <textarea id="message" name="message" rows={5} value={form.message} onChange={handleChange} required minLength={10} maxLength={5000} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined}
-                    placeholder="Describe the catalog category and operational requirement you need help with…"
-                    style={{ ...inputStyle, resize: "vertical", borderColor: errors.message ? "#e05252" : "var(--border)" }}
-                    onFocus={e => { e.currentTarget.style.borderColor = "var(--brand)"; }}
-                    onBlur={e => { e.currentTarget.style.borderColor = errors.message ? "#e05252" : "var(--border)"; }}
+                  <label htmlFor="message" className="form-label">
+                    Message <span className="form-required">*</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={5}
+                    value={form.message}
+                    onChange={handleChange}
+                    required
+                    minLength={10}
+                    maxLength={5000}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "message-error" : undefined}
+                    placeholder="Describe the catalog category, manufacturer, part number, quantity, and delivery location…"
+                    className={`form-input form-textarea ${errors.message ? "is-error" : ""}`}
                   />
-                  {errors.message && <p id="message-error" role="alert" style={{ fontSize: "0.75rem", color: "#e05252", marginTop: 5 }}>{errors.message}</p>}
+                  {errors.message && (
+                    <p id="message-error" role="alert" className="form-error">
+                      {errors.message}
+                    </p>
+                  )}
                 </div>
 
                 <button
                   type="submit"
                   id="submit-enquiry"
-                  className="btn-blue"
-                  style={{ alignSelf: "flex-start", padding: "12px 28px" }}
+                  className="btn-blue contact-submit-btn"
                   disabled={submitting}
                   aria-live="polite"
                 >
-                  <Send size={15} /> {submitting ? "Sending…" : "Submit Enquiry"}
+                  <Send size={15} aria-hidden="true" /> {submitting ? "Sending…" : "Submit Enquiry"}
                 </button>
               </form>
             )}
           </div>
 
-          {/* Sidebar */}
-          <div className="contact-sidebar" style={{ display: "flex", flexDirection: "column", gap: 16, position: "sticky", top: 84 }}>
-            <div className="card" style={{ padding: "24px" }}>
-              <h3 style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "0.9375rem", fontWeight: 800, color: "var(--text-1)", marginBottom: 20 }}>
-                Contact Information
-              </h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-
-                <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-                  <div style={{ width: 36, height: 36, borderRadius: 8, background: "var(--brand-light)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <Phone size={15} style={{ color: "var(--brand)" }} />
+          <aside className="contact-sidebar">
+            <div className="card contact-info-card">
+              <h3>Contact Information</h3>
+              <div className="contact-info-list">
+                <div className="contact-info-item">
+                  <div className="icon-badge-sm">
+                    <Phone size={15} />
                   </div>
                   <div>
-                    <p style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--text-3)", marginBottom: 3 }}>Phone / WhatsApp</p>
-                    <a href="tel:+971509232916" style={{ fontSize: "0.875rem", color: "var(--text-1)", textDecoration: "none", fontWeight: 600 }}>+971 50 923 2916</a>
+                    <p className="contact-info-label">Phone</p>
+                    <a href="tel:+971509232916" className="contact-info-link">
+                      +971 50 923 2916
+                    </a>
                   </div>
                 </div>
 
-                <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-                  <div style={{ width: 36, height: 36, borderRadius: 8, background: "var(--brand-light)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <Mail size={15} style={{ color: "var(--brand)" }} />
+                <div className="contact-info-item">
+                  <div className="icon-badge-sm">
+                    <MessageCircle size={15} />
                   </div>
                   <div>
-                    <p style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--text-3)", marginBottom: 3 }}>Email</p>
-                    <a href="mailto:info@ainmex.com" style={{ fontSize: "0.875rem", color: "var(--text-1)", textDecoration: "none", fontWeight: 600 }}>info@ainmex.com</a>
+                    <p className="contact-info-label">WhatsApp</p>
+                    <a
+                      href="https://wa.me/971509232916?text=Hello%20AINMEX%2C%20I%20have%20an%20enquiry."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-info-link"
+                    >
+                      Message on WhatsApp
+                    </a>
                   </div>
                 </div>
 
-                <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-                  <div style={{ width: 36, height: 36, borderRadius: 8, background: "var(--brand-light)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <MapPin size={15} style={{ color: "var(--brand)" }} />
+                <div className="contact-info-item">
+                  <div className="icon-badge-sm">
+                    <Mail size={15} />
                   </div>
                   <div>
-                    <p style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--text-3)", marginBottom: 3 }}>Address</p>
-                    <p style={{ fontSize: "0.875rem", color: "var(--text-2)", lineHeight: 1.6 }}>
-                      FZ LLC, Union Co-op — 1st Floor<br />
+                    <p className="contact-info-label">Email</p>
+                    <a href="mailto:info@ainmex.com" className="contact-info-link">
+                      info@ainmex.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="contact-info-item">
+                  <div className="icon-badge-sm">
+                    <MapPin size={15} />
+                  </div>
+                  <div>
+                    <p className="contact-info-label">Address</p>
+                    <p className="contact-info-address">
+                      FZ LLC, Union Co-op — 1st Floor
+                      <br />
                       Al Twar 1, Dubai, UAE
                     </p>
                   </div>
                 </div>
-
               </div>
             </div>
 
-            <div style={{ borderRadius: 12, padding: "20px", background: "var(--brand-light)", border: "1px solid var(--border)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                <ClipboardList size={15} style={{ color: "var(--brand)" }} />
-                <h4 style={{ fontFamily: "Manrope, system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 800, color: "var(--brand)" }}>
-                  Help us source the right item
-                </h4>
+            <div className="contact-tip-card">
+              <div className="contact-tip-header">
+                <ClipboardList size={15} aria-hidden="true" />
+                <h4>Help us source the right item</h4>
               </div>
-              <p style={{ fontSize: "0.8125rem", color: "var(--brand)", lineHeight: 1.65 }}>
-                Include the manufacturer, part number, quantity, delivery location, and when you need it.
-              </p>
+              <p>Include the manufacturer, part number, quantity, delivery location, and when you need it.</p>
             </div>
-          </div>
+          </aside>
         </div>
       </section>
     </div>
+  );
+}
+
+export default function ContactForm() {
+  const searchParams = useSearchParams();
+  return (
+    <ContactFormShell
+      initialSubjectParam={searchParams.get("subject") ?? ""}
+      initialCategoryParam={searchParams.get("category") ?? ""}
+    />
   );
 }

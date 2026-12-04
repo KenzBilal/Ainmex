@@ -1,17 +1,24 @@
-@keyframes mobile-card-arrive {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @media (max-width: 600px) {
   .home-catalog-section,
   .home-sourcing-section,
   .home-feedback-section,
   .catalog-overview,
-  .footer-content { padding-top: 36px !important; padding-bottom: 36px !important; }
+  .footer-content {
+    padding-top: 38px;
+    padding-bottom: 38px;
+  }
+
+  .home-about-industries-section { padding-bottom: 42px; }
+  .home-about-card-content { padding: 26px 22px; }
+  .home-industries-card { padding: 24px 20px; }
 
   .home-catalog-heading,
-  .catalog-overview-heading { gap: 8px; margin-bottom: 18px; }
+  .catalog-overview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
   .home-catalog-link { margin-top: 2px; }
 
   .home-catalog-grid,
@@ -20,17 +27,18 @@
   .services-grid,
   .values-grid,
   .industries-list {
-    display: grid !important;
-    grid-auto-flow: column !important;
-    grid-auto-columns: min(86vw, 360px) !important;
-    grid-template-columns: none !important;
-    gap: 12px !important;
-    margin-right: -16px !important;
-    padding: 2px 16px 12px 0 !important;
-    overflow-x: auto !important;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 330px);
+    grid-template-columns: none;
+    gap: 12px;
+    margin-right: -16px;
+    padding: 2px 16px 12px 0;
+    overflow-x: auto;
     overscroll-behavior-inline: contain;
     scroll-padding-inline: 0 16px;
     scroll-snap-type: inline mandatory;
+    scroll-behavior: smooth;
     scrollbar-color: var(--border-2) transparent;
     scrollbar-width: thin;
     -webkit-overflow-scrolling: touch;
@@ -39,108 +47,158 @@
   .home-catalog-grid > *,
   .catalog-section-grid > *,
   .sourcing-steps-grid > *,
-  .testimonials-grid > *,
   .services-grid > *,
   .values-grid > *,
-  .industries-list > * { min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .industries-list > * {
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
 
-  .home-catalog-grid > * > .home-catalog-card { height: 100%; min-height: 154px; padding: 16px; }
-  .home-catalog-card-copy > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .home-catalog-grid > * > .home-catalog-card {
+    height: 100%;
+    min-height: 158px;
+    padding: 16px;
+  }
+  .home-catalog-card-copy > span:not(.home-catalog-tags) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .catalog-overview { padding: 36px 0 48px; }
   .catalog-section-card { height: 100%; min-height: 0; padding: 18px; }
   .catalog-card-topline { margin-bottom: 12px; }
-  .catalog-card-description { margin-bottom: 12px; }
+  .catalog-card-description { min-height: 0; margin-bottom: 12px; }
   .catalog-section-card ul { gap: 6px; margin-bottom: 16px; }
-  .catalog-section-card li { padding: 5px 7px; font-size: 0.68rem; }
+  .catalog-section-card li { padding: 5px 8px; font-size: 0.7rem; }
 
-  .sourcing-step-card { height: 100%; min-height: 220px; padding: 20px 18px; }
+  .sourcing-step-card { height: 100%; min-height: 215px; padding: 20px 18px; }
   .sourcing-step-topline { margin-bottom: 16px; }
   .sourcing-step-card h3 { font-size: 0.98rem; }
   .sourcing-step-card p { font-size: 0.82rem; }
-  .sourcing-process-cta { align-items: flex-start; flex-direction: column; gap: 12px; margin-top: 20px; padding-top: 18px; }
+  .sourcing-process-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 18px;
+  }
 
-  .testimonials-heading { gap: 8px; margin-bottom: 18px; }
-  .testimonials-heading .section-title { font-size: clamp(1.55rem, 7.2vw, 1.95rem); }
-  .testimonials-grid { display: none !important; }
-  .testimonials-mobile { display: block !important; }
-  .testimonial-stack { position: relative; isolation: isolate; min-height: 280px; padding: 0 8px 12px; }
-  .testimonial-stack-shadow { position: absolute; inset: 10px 20px 0; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-card); }
-  .testimonial-stack-shadow--back { inset: 20px 32px 0; opacity: 0.38; transform: rotate(2.2deg); }
-  .testimonial-stack-shadow--middle { inset: 13px 25px 0; opacity: 0.68; transform: rotate(-1.2deg); }
-  .testimonial-stack-card { position: relative; z-index: 1; min-height: 260px; padding: 22px 20px; cursor: grab; touch-action: pan-y; }
+  /* Mobile swipeable testimonial stack */
+  .testimonial-stack { position: relative; isolation: isolate; min-height: 275px; padding: 0 6px 12px; }
+  .testimonial-stack-shadow {
+    position: absolute;
+    inset: 10px 18px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+  }
+  .testimonial-stack-shadow--back { inset: 20px 30px 0; opacity: 0.38; transform: rotate(2.2deg); }
+  .testimonial-stack-shadow--middle { inset: 13px 23px 0; opacity: 0.68; transform: rotate(-1.2deg); }
+  .testimonial-stack-card { position: relative; z-index: 1; min-height: 256px; padding: 22px 20px; cursor: grab; touch-action: pan-y; }
   .testimonial-stack-card:active { cursor: grabbing; }
-  .testimonial-stack-card blockquote { min-height: 96px; margin: 20px 0 22px; font: 600 1.05rem/1.65 Manrope, system-ui, sans-serif; }
-  .testimonial-stack-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; }
-  .testimonial-nav-button { display: inline-grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border: 1px solid var(--border-2); border-radius: 50%; background: var(--bg-card); color: var(--text-1); cursor: pointer; transition: border-color 160ms ease, background 160ms ease, color 160ms ease; }
+  .testimonial-stack-card blockquote {
+    min-height: 92px;
+    margin: 18px 0 20px;
+    font: 600 1.02rem/1.62 Manrope, system-ui, sans-serif;
+  }
+  .testimonial-stack-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+  .testimonial-nav-button {
+    display: inline-grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border: 1px solid var(--border-2);
+    border-radius: 50%;
+    background: var(--bg-card);
+    color: var(--text-1);
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
   .testimonial-nav-button:hover { border-color: var(--brand); background: var(--brand-light); color: var(--brand); }
-  .testimonial-nav-button:focus-visible, .testimonial-pagination button:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 3px; }
+  .testimonial-nav-button:focus-visible,
+  .testimonial-pagination button:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent);
+    outline-offset: 3px;
+  }
   .testimonial-pagination { display: flex; min-width: 0; flex: 1; align-items: center; justify-content: center; gap: 6px; }
-  .testimonial-pagination button { width: 7px; height: 7px; flex: 0 0 7px; padding: 0; border: 0; border-radius: 999px; background: var(--border-2); cursor: pointer; transition: width 180ms ease, background 180ms ease; }
+  .testimonial-pagination button {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--border-2);
+    cursor: pointer;
+    transition: width 180ms ease, background-color 180ms ease;
+  }
   .testimonial-pagination button.is-active { width: 22px; background: var(--brand); }
   .testimonial-swipe-hint { margin: 12px 0 0; color: var(--text-3); font-size: 0.72rem; text-align: center; }
-  .testimonials-cta { align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 18px; padding-top: 16px; }
 
-  .services-grid > *, .values-grid > *, .industries-list > * { height: auto; }
-  .services-grid .card { min-height: 260px; padding: 22px 20px !important; }
-  .values-grid .card { min-height: 220px; padding: 20px !important; }
-  .industry-summary { min-height: 170px; }
-  .industry-details { padding: 20px !important; }
+  .services-grid > *,
+  .values-grid > *,
+  .industries-list > * { height: auto; }
+  .service-card { min-height: 240px; padding: 22px 20px; }
+  .value-card { min-height: 210px; padding: 20px; }
+  .industry-summary { min-height: 165px; padding: 20px; }
+  .industry-details { padding: 20px; }
 
-  .footer-cta { padding: 34px 0 !important; }
-  .footer-cta h2 { margin-bottom: 15px !important; }
-  .footer-content { padding: 30px 16px 32px !important; }
+  /* Mobile Footer */
+  .footer-cta { padding: 36px 0; }
+  .footer-cta-inner h2 { margin-bottom: 16px; }
+  .footer-content { padding: 32px 16px 32px; }
   .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 24px 16px !important;
-    margin-bottom: 26px !important;
+    gap: 24px 16px;
+    margin-bottom: 26px;
   }
   .footer-grid > :first-child { grid-column: 1 / -1; }
   .footer-brand-column img { height: 28px !important; }
-  .footer-brand-column p { max-width: 36ch !important; margin-top: 10px !important; font-size: 0.79rem !important; line-height: 1.55 !important; }
+  .footer-brand-column p { max-width: 36ch; margin-top: 10px; font-size: 0.8rem; line-height: 1.55; }
   .footer-company-column,
   .footer-catalog-column { min-width: 0; }
-  .footer-company-column > p,
-  .footer-catalog-column > p,
-  .footer-contact-column > p { margin-bottom: 10px !important; }
-  .footer-company-column ul,
-  .footer-catalog-column ul { gap: 7px !important; }
-  .footer-company-column li a,
-  .footer-catalog-column li a { display: inline-block; font-size: 0.78rem !important; line-height: 1.45; }
+  .footer-column-title { margin-bottom: 10px; }
+  .footer-links-list { gap: 8px; }
+  .footer-links-list a { display: inline-block; font-size: 0.8rem; line-height: 1.45; }
   .footer-contact-column { grid-column: 1 / -1; }
   .footer-contact-details {
-    display: grid !important;
+    display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
-    gap: 10px 12px !important;
-    margin-bottom: 14px !important;
+    gap: 10px 12px;
+    margin-bottom: 14px;
   }
-  .footer-contact-details > a { min-width: 0; overflow-wrap: anywhere; font-size: 0.78rem !important; }
-  .footer-contact-address { grid-column: 2; grid-row: 1 / span 2; font-size: 0.76rem !important; }
-  .footer-contact-column > a:last-child { min-height: 40px; padding: 8px 14px !important; }
+  .footer-contact-link { min-width: 0; overflow-wrap: anywhere; font-size: 0.8rem; }
+  .footer-contact-address { grid-column: 2; grid-row: 1 / span 2; font-size: 0.78rem; }
+  .footer-enquire-btn { min-height: 42px; padding: 9px 16px; }
   .footer-bottom {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center !important;
-    gap: 8px 12px !important;
-    padding-top: 14px !important;
-    padding-right: 64px !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-top: 16px;
+    padding-right: 60px;
   }
-  .footer-bottom p { max-width: 20ch; font-size: 0.67rem !important; line-height: 1.4; }
-  .footer-bottom p:last-child { max-width: none; white-space: nowrap; }
+  .footer-bottom p { font-size: 0.72rem; line-height: 1.45; }
 
-  .home-catalog-grid,
-  .catalog-section-grid,
-  .sourcing-steps-grid,
-  .services-grid,
-  .values-grid,
-  .industries-list { scroll-behavior: smooth; }
+  .whatsapp-fab { bottom: 18px; right: 16px; width: 46px; height: 46px; }
+  .back-to-top-btn { bottom: 74px; right: 20px; width: 38px; height: 38px; }
+
   .home-catalog-grid:focus-visible,
   .catalog-section-grid:focus-visible,
   .sourcing-steps-grid:focus-visible,
-  .testimonials-grid:focus-visible,
   .services-grid:focus-visible,
   .values-grid:focus-visible,
   .industries-list:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+}
+
+@media (max-width: 400px) {
+  .footer-contact-details { grid-template-columns: minmax(0, 1fr); }
+  .footer-contact-address { grid-column: auto; grid-row: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -150,5 +208,5 @@
   .sourcing-steps-grid,
   .services-grid,
   .values-grid,
-  .industries-list { scroll-behavior: auto !important; }
+  .industries-list { scroll-behavior: auto; }
 }

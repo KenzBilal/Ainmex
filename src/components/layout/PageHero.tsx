@@ -1,3 +1,5 @@
+import { BlurFade } from "@/components/magicui/blur-fade";
+
 export default function PageHero({
   eyebrow,
   title,
@@ -8,54 +10,15 @@ export default function PageHero({
   description?: string;
 }) {
   return (
-    <section
-      className="page-hero"
-      style={{
-        padding: "72px 0 60px",
-        background: "var(--brand-dark)",
-      }}
-    >
+    <section className="page-hero">
+      <div className="page-hero-grid" aria-hidden="true" />
+      <div className="page-hero-glow" aria-hidden="true" />
       <div className="site-container page-hero-inner">
-        {eyebrow && (
-          <p
-            style={{
-              fontSize: "0.75rem",
-              fontWeight: 700,
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              color: "rgba(255,255,255,0.45)",
-              marginBottom: 12,
-            }}
-          >
-            {eyebrow}
-          </p>
-        )}
-        <h1
-          style={{
-            fontFamily: "Manrope, system-ui, sans-serif",
-            fontSize: "clamp(1.875rem, 4vw, 3rem)",
-            fontWeight: 800,
-            color: "white",
-            letterSpacing: "-0.025em",
-            lineHeight: 1.1,
-            maxWidth: 620,
-            marginBottom: description ? 16 : 0,
-          }}
-        >
-          {title}
-        </h1>
-        {description && (
-          <p
-            style={{
-              fontSize: "0.9375rem",
-              color: "rgba(255,255,255,0.6)",
-              maxWidth: 580,
-              lineHeight: 1.65,
-            }}
-          >
-            {description}
-          </p>
-        )}
+        <BlurFade inView delay={0} duration={0.4} direction="up">
+          {eyebrow && <p className="page-hero-eyebrow">{eyebrow}</p>}
+          <h1 className="page-hero-title">{title}</h1>
+          {description && <p className="page-hero-description">{description}</p>}
+        </BlurFade>
       </div>
     </section>
   );

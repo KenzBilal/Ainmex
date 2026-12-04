@@ -6,19 +6,20 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/registry/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
         brand: {
-          primary: "#064384",
-          dark: "#001D5E",
-          highlight: "#074F9A",
+          primary: "#1559b7",
+          dark: "#0a2752",
+          highlight: "#276dc7",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        heading: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
+        sans: ["Inter", "system-ui", "sans-serif"],
+        heading: ["Manrope", "system-ui", "sans-serif"],
       },
       animation: {
         "fade-up": "fadeUp 0.5s ease-out forwards",

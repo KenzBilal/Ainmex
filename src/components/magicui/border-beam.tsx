@@ -22,8 +22,8 @@ export const BorderBeam = ({
   size = 50,
   delay = 0,
   duration = 6,
-  colorFrom = "#064384",
-  colorTo = "#2b6fd4",
+  colorFrom = "#1559b7",
+  colorTo = "#5b9cf5",
   transition,
   style,
   reverse = false,
@@ -32,9 +32,14 @@ export const BorderBeam = ({
 }: BorderBeamProps) => {
   return (
     <div
+      aria-hidden="true"
       className="pointer-events-none absolute inset-0 rounded-[inherit] border border-transparent"
       style={{
-        background: `linear-gradient(var(--bg-card), var(--bg-card)) padding-box, conic-gradient(from 0deg, transparent, ${colorFrom}, ${colorTo}, transparent) border-box`,
+        padding: borderWidth,
+        mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+        WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+        maskComposite: "exclude",
+        WebkitMaskComposite: "xor",
       }}
     >
       <motion.div

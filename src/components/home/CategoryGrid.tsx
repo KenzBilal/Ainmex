@@ -33,12 +33,15 @@ export default function CatalogCategoriesSection() {
             const Icon = categoryIcons[category.icon as keyof typeof categoryIcons];
 
             return (
-              <BlurFade key={category.slug} inView delay={index * 0.06} duration={0.4} direction="up">
+              <BlurFade key={category.slug} inView delay={index * 0.05} duration={0.38} direction="up">
                 <Link href={`/products#${category.slug}`} className="home-catalog-card">
-                  <span className="home-catalog-icon" aria-hidden="true"><Icon size={22} /></span>
+                  <span className="home-catalog-icon" aria-hidden="true">
+                    <Icon size={22} />
+                  </span>
                   <span className="home-catalog-card-copy">
                     <strong>{category.name}</strong>
                     <span>{category.description}</span>
+                    <span className="home-catalog-tags">{category.items.slice(0, 3).join(" · ")}</span>
                   </span>
                   <ArrowRight className="home-catalog-card-arrow" size={17} aria-hidden="true" />
                 </Link>

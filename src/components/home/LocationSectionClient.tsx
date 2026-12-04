@@ -20,41 +20,38 @@ const sectionVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { duration: 0.4, when: "beforeChildren" },
+    transition: { duration: 0.35, when: "beforeChildren" },
   },
 };
 
 const panelVariants: Variants = {
-  hidden: { opacity: 0, x: -12, filter: "blur(5px)" },
+  hidden: { opacity: 0, x: -12 },
   visible: {
     opacity: 1,
     x: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.72, ease: [0.22, 0.65, 0.25, 1] },
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 const copyVariants: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.11, delayChildren: 0.06 } },
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.04 } },
 };
 
 const copyItemVariants: Variants = {
-  hidden: { opacity: 0, y: 10, filter: "blur(4px)" },
+  hidden: { opacity: 0, y: 10 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.5, ease: [0.22, 0.65, 0.25, 1] },
+    transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 const mapVariants: Variants = {
-  hidden: { opacity: 0, filter: "blur(5px)" },
+  hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    filter: "blur(0px)",
-    transition: { duration: 0.75, ease: [0.22, 0.65, 0.25, 1], delay: 0.08 },
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.06 },
   },
 };
 
@@ -65,20 +62,18 @@ export default function LocationSectionClient() {
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-  const spring = { stiffness: 82, damping: 25, mass: 0.35, restDelta: 0.001 };
-  const panelY = useSpring(useTransform(scrollYProgress, [0, 1], [7, -7]), spring);
-  const mapY = useSpring(useTransform(scrollYProgress, [0, 1], [-8, 10]), spring);
-  const mapScale = useSpring(
-    useTransform(scrollYProgress, [0, 0.45, 1], [0.985, 1, 1.01]),
-    spring,
-  );
+  const spring = { stiffness: 90, damping: 26, mass: 0.35, restDelta: 0.001 };
+  const panelY = useSpring(useTransform(scrollYProgress, [0, 1], [6, -6]), spring);
+  const mapY = useSpring(useTransform(scrollYProgress, [0, 1], [-6, 8]), spring);
+  const mapScale = useSpring(useTransform(scrollYProgress, [0, 0.45, 1], [0.99, 1, 1.008]), spring);
   const mapClipPath = useTransform(
     scrollYProgress,
-    [0, 0.42],
-    ["inset(0% 0% 0% 22% round 15px)", "inset(0% 0% 0% 0% round 15px)"],
+    [0, 0.4],
+    ["inset(0% 0% 0% 14% round 15px)", "inset(0% 0% 0% 0% round 15px)"],
   );
-  const atmosphereY = useTransform(scrollYProgress, [0, 1], [16, -16]);
-  const atmosphereOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.45, 1, 0.5]);
+  const atmosphereY = useTransform(scrollYProgress, [0, 1], [14, -14]);
+  const atmosphereOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.5, 1, 0.5]);
+
   const animationProps = reduceMotion
     ? { initial: false as const, animate: "visible" as const }
     : {
@@ -123,7 +118,9 @@ export default function LocationSectionClient() {
               <span className="location-pin" aria-hidden="true">
                 <MapPin size={20} strokeWidth={1.8} />
               </span>
-              <span>AINMEX <i aria-hidden="true">·</i> Dubai, UAE</span>
+              <span>
+                AINMEX <i aria-hidden="true">·</i> Dubai, UAE
+              </span>
             </motion.div>
 
             <motion.div className="location-visit" variants={copyVariants}>
@@ -153,11 +150,7 @@ export default function LocationSectionClient() {
           <motion.div
             className="location-map-wrap"
             variants={mapVariants}
-            style={
-              reduceMotion
-                ? undefined
-                : { y: mapY, scale: mapScale, clipPath: mapClipPath }
-            }
+            style={reduceMotion ? undefined : { y: mapY, scale: mapScale, clipPath: mapClipPath }}
           >
             <iframe
               src={mapEmbedUrl}
