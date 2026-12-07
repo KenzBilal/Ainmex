@@ -28,7 +28,6 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-cta">
-        <div className="footer-cta-grid" aria-hidden="true" />
         <div className="site-container footer-cta-inner">
           <p className="footer-cta-eyebrow">Start sourcing today</p>
           <h2>Find the components your operation needs.</h2>

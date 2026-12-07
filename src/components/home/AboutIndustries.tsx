@@ -1,9 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { TextAnimate } from "@/registry/magicui/text-animate";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   ArrowRight,
   Factory,
@@ -28,19 +28,31 @@ const industryItems = [
 ];
 
 export default function AboutIndustriesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const springCfg = { stiffness: 90, damping: 25, mass: 0.35 };
+  const imageY = useSpring(useTransform(scrollYProgress, [0, 1], [-16, 16]), springCfg);
+
   return (
-    <section className="home-about-industries-section">
+    <section ref={sectionRef} className="home-about-industries-section">
       <div className="site-container about-industries-grid">
         <motion.div
           className="home-about-card"
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.18 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="home-about-card-media" aria-hidden="true">
+          <motion.div
+            className="home-about-card-media"
+            aria-hidden="true"
+            style={reduceMotion ? undefined : { y: imageY }}
+          >
             <Image
               src="/home/ainmex-building.jpg"
               alt=""
@@ -49,21 +61,17 @@ export default function AboutIndustriesSection() {
               className="home-about-card-img"
             />
             <div className="home-about-card-scrim" />
-          </div>
+          </motion.div>
 
           <div className="home-about-card-content">
-            <p className="home-about-eyebrow">
-              <TextAnimate by="character">About AINMEX</TextAnimate>
-            </p>
+            <p className="home-about-eyebrow">About AINMEX</p>
             <h2>
-              <TextAnimate by="character">Driving Industrial</TextAnimate>
+              Driving Industrial
               <br />
-              <TextAnimate by="character">Innovation</TextAnimate>
+              Innovation
             </h2>
             <p className="home-about-copy">
-              <TextAnimate by="word">
-                We connect businesses with dependable industrial supply and sourcing solutions.
-              </TextAnimate>
+              We connect businesses with dependable industrial supply and sourcing solutions.
             </p>
             <Link href="/about" className="home-about-cta">
               About Us <ArrowRight size={14} aria-hidden="true" />
@@ -73,19 +81,15 @@ export default function AboutIndustriesSection() {
 
         <motion.div
           className="home-industries-card"
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.18 }}
+          transition={{ duration: 0.42, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="home-industries-header">
             <div>
-              <h2>
-                <TextAnimate by="character">Industries We Serve</TextAnimate>
-              </h2>
-              <p>
-                <TextAnimate by="word">Supporting diverse industries with reliable solutions</TextAnimate>
-              </p>
+              <h2>Industries We Serve</h2>
+              <p>Supporting diverse industries with reliable solutions</p>
             </div>
             <Link href="/industries" className="home-industries-link">
               Explore Industries <ArrowRight size={13} aria-hidden="true" />

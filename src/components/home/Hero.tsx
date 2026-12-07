@@ -1,22 +1,41 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
+import { NumberTicker } from "@/components/magicui/number-ticker";
+
+const heroStats = [
+  { value: 6, padZero: true, label: "Supply categories", sub: "Electrical to safety" },
+  { value: 19, suffix: "+", label: "Global brands", sub: "Authorised OEMs" },
+  { value: 8, padZero: true, label: "Core sectors", sub: "Plant, oil & marine" },
+  { value: 1, suffix: " Day", label: "Response SLA", sub: "Dubai sourcing desk" },
+];
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const springCfg = { stiffness: 90, damping: 24, mass: 0.35 };
+  const copyY = useSpring(useTransform(scrollYProgress, [0, 1], [0, -24]), springCfg);
+  const mediaY = useSpring(useTransform(scrollYProgress, [0, 1], [0, 26]), springCfg);
+  const mediaScale = useSpring(useTransform(scrollYProgress, [0, 1], [1, 1.05]), springCfg);
+
   return (
-    <section className="buyer-hero" aria-labelledby="buyer-hero-title">
-      <div className="buyer-hero-bg-grid" aria-hidden="true" />
+    <section ref={heroRef} className="buyer-hero" aria-labelledby="buyer-hero-title">
       <div className="site-container buyer-hero-inner">
         <motion.div
           className="buyer-hero-copy"
-          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+          style={reduceMotion ? undefined : { y: copyY }}
+          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="buyer-hero-eyebrow">Industrial supply · Dubai, UAE</p>
           <h1 id="buyer-hero-title">
@@ -27,9 +46,11 @@ export default function Hero() {
             straightforward enquiry.
           </p>
           <div className="buyer-hero-actions">
-            <Link href="/contact?subject=Request%20a%20Quote" className="btn-blue">
-              Request a quote <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <motion.div whileHover={reduceMotion ? undefined : { y: -1 }} whileTap={reduceMotion ? undefined : { scale: 0.98 }}>
+              <Link href="/contact?subject=Request%20a%20Quote" className="btn-blue">
+                Request a quote <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </motion.div>
             <Link href="/products" className="buyer-hero-secondary">
               Browse product categories <ArrowRight size={14} aria-hidden="true" />
             </Link>
@@ -46,23 +67,54 @@ export default function Hero() {
 
         <motion.div
           className="buyer-hero-image"
+          style={reduceMotion ? undefined : { y: mediaY }}
           initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.52, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Image
-            src="/hero-refinery.jpg"
-            alt="Industrial refinery at dusk"
-            fill
-            priority
-            sizes="(max-width: 760px) 100vw, 52vw"
-            style={{ objectFit: "cover", objectPosition: "center" }}
-          />
+          <motion.div
+            className="buyer-hero-image-frame"
+            style={reduceMotion ? undefined : { scale: mediaScale }}
+          >
+            <Image
+              src="/hero-refinery.jpg"
+              alt="Industrial refinery at dusk"
+              fill
+              priority
+              sizes="(max-width: 760px) 100vw, 52vw"
+              style={{ objectFit: "cover", objectPosition: "center" }}
+            />
+          </motion.div>
           <div className="buyer-hero-image-label">
             <span>AINMEX</span>
             <span>Industrial sourcing · UAE</span>
           </div>
         </motion.div>
+      </div>
+
+      {/* Capability Strip */}
+      <div className="buyer-hero-kpi-bar">
+        <div className="site-container buyer-hero-kpi-grid">
+          {heroStats.map((stat, idx) => (
+            <motion.div
+              key={stat.label}
+              className="buyer-hero-kpi-item"
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.36, delay: 0.14 + idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="buyer-hero-kpi-value" aria-label={`${stat.value}${stat.suffix ?? ""}`}>
+                {stat.padZero && stat.value < 10 ? "0" : ""}
+                <NumberTicker value={stat.value} />
+                {stat.suffix ?? ""}
+              </span>
+              <div className="buyer-hero-kpi-copy">
+                <strong>{stat.label}</strong>
+                <span>{stat.sub}</span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -22,7 +22,6 @@
   .home-catalog-link { margin-top: 2px; }
 
   .home-catalog-grid,
-  .catalog-section-grid,
   .sourcing-steps-grid,
   .services-grid,
   .values-grid {
@@ -44,7 +43,6 @@
   }
 
   .home-catalog-grid > *,
-  .catalog-section-grid > *,
   .sourcing-steps-grid > *,
   .services-grid > *,
   .values-grid > * {
@@ -52,6 +50,22 @@
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
+
+  .catalog-section-grid,
+  .catalog-brands-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .buyer-hero-kpi-item {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .services-stage-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .services-stage-tab { padding: 12px; }
+  .services-stage-tab-content strong { font-size: 0.78rem; }
 
   .industries-filter-bar {
     flex-wrap: nowrap;
@@ -199,7 +213,6 @@
   .back-to-top-btn { bottom: 74px; right: 20px; width: 38px; height: 38px; }
 
   .home-catalog-grid:focus-visible,
-  .catalog-section-grid:focus-visible,
   .sourcing-steps-grid:focus-visible,
   .services-grid:focus-visible,
   .values-grid:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
@@ -213,7 +226,6 @@
 @media (prefers-reduced-motion: reduce) {
   .testimonial-card { animation: none !important; }
   .home-catalog-grid,
-  .catalog-section-grid,
   .sourcing-steps-grid,
   .services-grid,
   .values-grid { scroll-behavior: auto; }

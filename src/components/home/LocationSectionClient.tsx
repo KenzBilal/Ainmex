@@ -10,7 +10,6 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { useRef } from "react";
-import { TextAnimate } from "@/registry/magicui/text-animate";
 
 const mapQuery = encodeURIComponent("Union Co-op, Al Twar 1, Dubai, UAE");
 const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
@@ -29,13 +28,13 @@ const panelVariants: Variants = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 const copyVariants: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.04 } },
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.04 } },
 };
 
 const copyItemVariants: Variants = {
@@ -43,7 +42,7 @@ const copyItemVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -51,7 +50,7 @@ const mapVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.06 },
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.06 },
   },
 };
 
@@ -71,8 +70,6 @@ export default function LocationSectionClient() {
     [0, 0.4],
     ["inset(0% 0% 0% 14% round 15px)", "inset(0% 0% 0% 0% round 15px)"],
   );
-  const atmosphereY = useTransform(scrollYProgress, [0, 1], [14, -14]);
-  const atmosphereOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.5, 1, 0.5]);
 
   const animationProps = reduceMotion
     ? { initial: false as const, animate: "visible" as const }
@@ -90,11 +87,6 @@ export default function LocationSectionClient() {
       variants={sectionVariants}
       {...animationProps}
     >
-      <motion.div
-        className="location-atmosphere"
-        aria-hidden="true"
-        style={reduceMotion ? undefined : { y: atmosphereY, opacity: atmosphereOpacity }}
-      />
       <div className="site-container">
         <div className="location-card">
           <motion.div
@@ -107,10 +99,10 @@ export default function LocationSectionClient() {
                 Our Dubai location
               </motion.p>
               <motion.h2 id="location-section-title" variants={copyItemVariants}>
-                <TextAnimate by="character">Find AINMEX in Al Twar</TextAnimate>
+                Find AINMEX in Al Twar
               </motion.h2>
               <motion.p className="location-intro-copy" variants={copyItemVariants}>
-                <TextAnimate by="word">Use the map to find Union Co-op in Al Twar 1, Dubai.</TextAnimate>
+                Use the map to find Union Co-op in Al Twar 1, Dubai.
               </motion.p>
             </motion.div>
 

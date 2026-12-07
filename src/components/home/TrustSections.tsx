@@ -1,10 +1,12 @@
+"use client";
+
+import { useRef } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, ClipboardList, SearchCheck, Send } from "lucide-react";
 import CustomerFeedbackSectionClient from "@/components/home/CustomerFeedbackSectionClient";
-import { TextAnimate } from "@/registry/magicui/text-animate";
 import LocationSectionClient from "@/components/home/LocationSectionClient";
 import HorizontalScrollRegion from "@/components/ui/HorizontalScrollRegion";
-import { BlurFade } from "@/components/magicui/blur-fade";
 
 const sourcingSteps = [
   {
@@ -28,40 +30,61 @@ const sourcingSteps = [
 ];
 
 export function SourcingProcess() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 80%", "center 48%"],
+  });
+  const lineScale = useSpring(scrollYProgress, { stiffness: 110, damping: 26, restDelta: 0.001 });
+
   return (
-    <section className="home-sourcing-section">
+    <section ref={sectionRef} className="home-sourcing-section">
       <div className="site-container">
-        <div className="home-section-heading">
+        <motion.div
+          className="home-section-heading"
+          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        >
           <span className="section-accent" />
           <p className="home-section-eyebrow">A clear process</p>
-          <h2 className="section-title">
-            <TextAnimate by="character">From enquiry to sourcing support</TextAnimate>
-          </h2>
-          <p className="section-subtitle">
-            <TextAnimate by="word">A simple way to get help with industrial parts and equipment.</TextAnimate>
-          </p>
-        </div>
+          <h2 className="section-title">From enquiry to sourcing support</h2>
+          <p className="section-subtitle">A simple way to get help with industrial parts and equipment.</p>
+        </motion.div>
 
-        <HorizontalScrollRegion className="sourcing-steps-grid" label="Sourcing process steps">
-          {sourcingSteps.map(({ number, icon: Icon, title, description }, index) => (
-            <BlurFade key={number} inView delay={index * 0.08} duration={0.4} direction="up">
-              <article className="sourcing-step-card">
+        <div className="sourcing-steps-shell">
+          <div className="sourcing-connector-track" aria-hidden="true">
+            <motion.div
+              className="sourcing-connector-fill"
+              style={reduceMotion ? { scaleX: 1 } : { scaleX: lineScale }}
+            />
+          </div>
+
+          <HorizontalScrollRegion className="sourcing-steps-grid" label="Sourcing process steps">
+            {sourcingSteps.map(({ number, icon: Icon, title, description }, index) => (
+              <motion.article
+                key={number}
+                className="sourcing-step-card"
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.38, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <div className="sourcing-step-topline">
                   <span className="sourcing-step-icon" aria-hidden="true">
                     <Icon size={20} />
                   </span>
                   <span className="sourcing-step-number">{number}</span>
                 </div>
-                <h3>
-                  <TextAnimate by="character">{title}</TextAnimate>
-                </h3>
-                <p>
-                  <TextAnimate by="word">{description}</TextAnimate>
-                </p>
-              </article>
-            </BlurFade>
-          ))}
-        </HorizontalScrollRegion>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </motion.article>
+            ))}
+          </HorizontalScrollRegion>
+        </div>
 
         <div className="sourcing-process-cta">
           <p>Have a sourcing or project requirement?</p>

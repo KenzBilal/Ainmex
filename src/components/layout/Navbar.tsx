@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { AnimatedThemeToggler as ThemeToggle } from "@/registry/magicui/animated-theme-toggler";
 import { categories } from "@/data/categories";
@@ -23,6 +24,7 @@ const navItems = [
 export default function Navbar() {
   const { resolvedTheme } = useTheme();
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -31,6 +33,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const progressX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -157,6 +162,15 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+
+        {/* Scroll reading progress bar */}
+        {!reduceMotion && (
+          <motion.div
+            aria-hidden="true"
+            className="navbar-scroll-progress"
+            style={{ scaleX: progressX }}
+          />
+        )}
       </header>
 
       {mobileOpen && (

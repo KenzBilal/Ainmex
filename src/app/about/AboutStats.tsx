@@ -1,8 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, Boxes, Clock, Factory, Layers3 } from "lucide-react";
-import { BlurFade } from "@/components/magicui/blur-fade";
 import { NumberTicker } from "@/components/magicui/number-ticker";
 
 const stats = [
@@ -49,8 +50,18 @@ const stats = [
 ];
 
 export default function AboutStats() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const springCfg = { stiffness: 90, damping: 25, mass: 0.35 };
+  const wideY = useSpring(useTransform(scrollYProgress, [0, 0.5, 1], [12, 0, -10]), springCfg);
+  const compactY = useSpring(useTransform(scrollYProgress, [0, 0.5, 1], [22, 0, -16]), springCfg);
+
   return (
-    <section className="about-bento-section" aria-labelledby="about-bento-title">
+    <section ref={sectionRef} className="about-bento-section" aria-labelledby="about-bento-title">
       <div className="site-container">
         <div className="about-bento-heading">
           <span className="section-accent section-accent-centered" />
@@ -64,7 +75,14 @@ export default function AboutStats() {
 
         <div className="about-bento-grid">
           {stats.map((stat, index) => (
-            <BlurFade key={stat.label} inView delay={index * 0.08} duration={0.4}>
+            <motion.div
+              key={stat.label}
+              style={reduceMotion ? undefined : { y: stat.layout === "wide" ? wideY : compactY }}
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.16 }}
+              transition={{ duration: 0.4, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+            >
               <article className={`about-bento-card about-bento-card-${stat.layout}`}>
                 <div className="about-bento-card-top">
                   <span className="about-bento-icon" aria-hidden="true">
@@ -84,7 +102,7 @@ export default function AboutStats() {
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               </article>
-            </BlurFade>
+            </motion.div>
           ))}
         </div>
       </div>
