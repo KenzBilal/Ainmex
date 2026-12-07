@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, ClipboardList, SearchCheck, Send } from "lucide-react";
 import CustomerFeedbackSectionClient from "@/components/home/CustomerFeedbackSectionClient";
 import LocationSectionClient from "@/components/home/LocationSectionClient";
-import HorizontalScrollRegion from "@/components/ui/HorizontalScrollRegion";
+import MobileScrollStack from "@/components/ui/MobileScrollStack";
 
 const sourcingSteps = [
   {
@@ -63,16 +63,9 @@ export function SourcingProcess() {
             />
           </div>
 
-          <HorizontalScrollRegion className="sourcing-steps-grid" label="Sourcing process steps">
-            {sourcingSteps.map(({ number, icon: Icon, title, description }, index) => (
-              <motion.article
-                key={number}
-                className="sourcing-step-card"
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.38, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              >
+          <MobileScrollStack className="sourcing-steps-grid" label="Sourcing process steps">
+            {sourcingSteps.map(({ number, icon: Icon, title, description }) => (
+              <article key={number} className="sourcing-step-card">
                 <div className="sourcing-step-topline">
                   <span className="sourcing-step-icon" aria-hidden="true">
                     <Icon size={20} />
@@ -81,9 +74,9 @@ export function SourcingProcess() {
                 </div>
                 <h3>{title}</h3>
                 <p>{description}</p>
-              </motion.article>
+              </article>
             ))}
-          </HorizontalScrollRegion>
+          </MobileScrollStack>
         </div>
 
         <div className="sourcing-process-cta">

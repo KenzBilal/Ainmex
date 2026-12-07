@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Target, Eye, Shield, Handshake, Star, Users, ArrowRight } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
 import AboutStats from "./AboutStats";
-import HorizontalScrollRegion from "@/components/ui/HorizontalScrollRegion";
+import MobileScrollStack from "@/components/ui/MobileScrollStack";
 import { BlurFade } from "@/components/magicui/blur-fade";
 
 export const metadata: Metadata = {
@@ -131,22 +131,20 @@ export default function AboutPage() {
             <p className="section-subtitle">Our values, applied to every enquiry and every delivery.</p>
           </div>
 
-          <HorizontalScrollRegion className="values-grid" label="AINMEX values">
-            {values.map((v, i) => (
-              <BlurFade key={v.title} inView delay={i * 0.06} duration={0.38} direction="up">
-                <article className="card value-card">
-                  <div className="service-card-topline">
-                    <div className="icon-badge-lg" style={{ marginBottom: 0 }}>
-                      <v.icon size={20} />
-                    </div>
-                    <span className="service-card-number">{v.number}</span>
+          <MobileScrollStack className="values-grid" label="AINMEX values">
+            {values.map((v) => (
+              <article key={v.title} className="card value-card">
+                <div className="service-card-topline">
+                  <div className="icon-badge-lg" style={{ marginBottom: 0 }}>
+                    <v.icon size={20} />
                   </div>
-                  <h3>{v.title}</h3>
-                  <p>{v.body}</p>
-                </article>
-              </BlurFade>
+                  <span className="service-card-number">{v.number}</span>
+                </div>
+                <h3>{v.title}</h3>
+                <p>{v.body}</p>
+              </article>
             ))}
-          </HorizontalScrollRegion>
+          </MobileScrollStack>
         </div>
       </section>
 

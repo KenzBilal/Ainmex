@@ -15,7 +15,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
-import HorizontalScrollRegion from "@/components/ui/HorizontalScrollRegion";
+import MobileScrollStack from "@/components/ui/MobileScrollStack";
 
 const heroMetrics = [
   { value: 4, padZero: true, label: "Core capabilities", detail: "End-to-end sourcing" },
@@ -148,16 +148,9 @@ export default function ServicesContent() {
             </p>
           </motion.div>
 
-          <HorizontalScrollRegion className="services-grid" label="AINMEX services">
-            {services.map((svc, i) => (
-              <motion.article
-                key={svc.title}
-                className="card service-card"
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.16 }}
-                transition={{ duration: 0.36, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-              >
+          <MobileScrollStack className="services-grid" label="AINMEX services">
+            {services.map((svc) => (
+              <article key={svc.title} className="card service-card">
                 <div className="service-card-topline">
                   <div className="icon-badge-lg" style={{ marginBottom: 0 }}>
                     <svc.icon size={22} />
@@ -171,9 +164,9 @@ export default function ServicesContent() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </motion.article>
+              </article>
             ))}
-          </HorizontalScrollRegion>
+          </MobileScrollStack>
         </div>
       </section>
 

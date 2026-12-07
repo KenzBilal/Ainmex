@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Quote } from "lucide-react";
-import { BlurFade } from "@/components/magicui/blur-fade";
+import { ArrowUpRight, Quote } from "lucide-react";
+import MobileScrollStack from "@/components/ui/MobileScrollStack";
 
 const testimonials = [
   {
@@ -61,19 +59,6 @@ function getCardVariant(index: number, total: number) {
 }
 
 export default function CustomerFeedbackSectionClient() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
-  const activeTestimonial = testimonials[activeIndex];
-
-  const moveReview = (direction: number) => {
-    setActiveIndex((current) => (current + direction + testimonials.length) % testimonials.length);
-  };
-
-  const handleSwipe = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (info.offset.x < -45) moveReview(1);
-    if (info.offset.x > 45) moveReview(-1);
-  };
-
   return (
     <section className="home-feedback-section testimonials-section" aria-labelledby="customer-feedback-title">
       <div className="site-container testimonials-content">
@@ -90,101 +75,29 @@ export default function CustomerFeedbackSectionClient() {
           </p>
         </div>
 
-        {/* Mobile swipeable card stack */}
-        <div className="testimonials-mobile" aria-label="Customer testimonials carousel">
-          <div className="testimonial-stack" aria-live="polite">
-            <span className="testimonial-stack-shadow testimonial-stack-shadow--back" aria-hidden="true" />
-            <span className="testimonial-stack-shadow testimonial-stack-shadow--middle" aria-hidden="true" />
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.article
-                key={activeTestimonial.handle}
-                className="testimonial-card testimonial-stack-card"
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.16}
-                onDragEnd={handleSwipe}
-                initial={{ opacity: 0, x: 32, scale: 0.97 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: -32, scale: 0.97 }}
-                transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 28 }}
-                aria-label={`Review ${activeIndex + 1} of ${testimonials.length}`}
-              >
-                <div className="testimonial-card-topline">
-                  <Quote size={20} aria-hidden="true" />
-                  <span>
-                    {String(activeIndex + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
-                  </span>
-                </div>
-                <blockquote>{activeTestimonial.quote}</blockquote>
-                <footer>
-                  <span className="testimonial-avatar" aria-hidden="true">
-                    {activeTestimonial.handle.slice(1, 2).toUpperCase()}
-                  </span>
-                  <cite>{activeTestimonial.handle}</cite>
-                </footer>
-              </motion.article>
-            </AnimatePresence>
-          </div>
-          <div className="testimonial-stack-controls">
-            <button
-              type="button"
-              className="testimonial-nav-button"
-              onClick={() => moveReview(-1)}
-              aria-label="Previous review"
-            >
-              <ArrowLeft size={18} aria-hidden="true" />
-            </button>
-            <div className="testimonial-pagination" aria-label={`Review ${activeIndex + 1} of ${testimonials.length}`}>
-              {testimonials.map(({ handle }, index) => (
-                <button
-                  type="button"
-                  key={handle}
-                  className={index === activeIndex ? "is-active" : ""}
-                  onClick={() => setActiveIndex(index)}
-                  aria-label={`Show review ${index + 1}`}
-                  aria-current={index === activeIndex ? "true" : undefined}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              className="testimonial-nav-button"
-              onClick={() => moveReview(1)}
-              aria-label="Next review"
-            >
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
-          </div>
-          <p className="testimonial-swipe-hint">Swipe or tap arrows to explore reviews</p>
-        </div>
-
-        {/* Desktop & tablet bento grid */}
-        <div className="testimonials-grid" role="region" aria-label="Customer testimonials">
+        {/* Desktop: 3-column bento grid | Mobile: Vertical scroll-stack (one card at a time) */}
+        <MobileScrollStack className="testimonials-grid" label="Customer testimonials">
           {testimonials.map(({ handle, quote }, index) => (
-            <BlurFade
+            <article
               key={handle}
-              inView
-              delay={Math.min(index * 0.04, 0.28)}
-              duration={0.36}
-              direction="up"
-              className={getCardVariant(index, testimonials.length)}
+              className={`testimonial-card ${getCardVariant(index, testimonials.length)}`}
             >
-              <article className={`testimonial-card ${getCardVariant(index, testimonials.length)}`}>
-                <div className="testimonial-card-topline">
-                  <Quote size={20} aria-hidden="true" />
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                </div>
-                <blockquote>{quote}</blockquote>
-                <footer>
-                  <span className="testimonial-avatar" aria-hidden="true">
-                    {handle.slice(1, 2).toUpperCase()}
-                  </span>
-                  <cite>{handle}</cite>
-                </footer>
-              </article>
-            </BlurFade>
+              <div className="testimonial-card-topline">
+                <Quote size={20} aria-hidden="true" />
+                <span>
+                  {String(index + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+                </span>
+              </div>
+              <blockquote>{quote}</blockquote>
+              <footer>
+                <span className="testimonial-avatar" aria-hidden="true">
+                  {handle.slice(1, 2).toUpperCase()}
+                </span>
+                <cite>{handle}</cite>
+              </footer>
+            </article>
           ))}
-        </div>
+        </MobileScrollStack>
 
         <div className="testimonials-cta">
           <p>Start a conversation with our team.</p>

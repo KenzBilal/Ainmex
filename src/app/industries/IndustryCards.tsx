@@ -2,14 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,6 +16,7 @@ import {
   Building2,
   RotateCcw,
 } from "lucide-react";
+import MobileScrollStack from "@/components/ui/MobileScrollStack";
 import { categories } from "@/data/categories";
 
 type Icon = React.ComponentType<{ size?: number }>;
@@ -48,111 +42,14 @@ type Industry = {
   relatedCategories: string[];
 };
 
-function IndustryRowCard({
-  industry,
-  sectorIndex,
-}: {
-  industry: Industry;
-  sectorIndex: number;
-}) {
-  const cardRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
-  const Icon = iconMap[industry.icon] ?? Factory;
-
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "end start"],
-  });
-  const indexY = useSpring(useTransform(scrollYProgress, [0, 1], [10, -10]), {
-    stiffness: 110,
-    damping: 26,
-    mass: 0.3,
-  });
-
-  const relatedCats = industry.relatedCategories
-    .map((slug) => categories.find((c) => c.slug === slug))
-    .filter((cat): cat is NonNullable<typeof cat> => Boolean(cat));
-  const equipmentItems = Array.from(new Set(relatedCats.flatMap((cat) => cat.items))).slice(0, 6);
-
-  return (
-    <motion.article
-      ref={cardRef}
-      id={industry.slug}
-      layout={!reduceMotion}
-      className="industries-grid"
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      exit={reduceMotion ? undefined : { opacity: 0, scale: 0.985, y: -8 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={reduceMotion ? undefined : { y: -2 }}
-    >
-      <div className="industry-summary">
-        <div className="industry-summary-top">
-          <motion.div
-            className="icon-badge-lg industry-summary-icon"
-            style={{ marginBottom: 0 }}
-            whileHover={reduceMotion ? undefined : { scale: 1.06 }}
-            transition={{ type: "spring", stiffness: 360, damping: 22 }}
-          >
-            <Icon size={22} />
-          </motion.div>
-          <motion.span
-            className="industry-index"
-            style={reduceMotion ? undefined : { y: indexY }}
-          >
-            {String(sectorIndex).padStart(2, "0")}
-          </motion.span>
-        </div>
-        <h3>{industry.name}</h3>
-        <p>{industry.description}</p>
-      </div>
-
-      <div className="industry-details">
-        <p className="industry-details-copy">{industry.details}</p>
-
-        {equipmentItems.length > 0 && (
-          <div className="industry-equipment-block">
-            <p className="industry-related-label">Typical Equipment Supplied</p>
-            <ul className="industry-equipment-list">
-              {equipmentItems.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <div className="industry-details-footer">
-          {relatedCats.length > 0 && (
-            <div>
-              <p className="industry-related-label">Catalog Categories</p>
-              <div className="industry-chips">
-                {relatedCats.map((cat) => (
-                  <Link key={cat.slug} href={`/products#${cat.slug}`} className="industry-chip">
-                    {cat.name} <ArrowRight size={11} aria-hidden="true" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <motion.div
-            whileHover={reduceMotion ? undefined : { y: -1 }}
-            whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-            className="industry-enquire-wrap"
-          >
-            <Link
-              href={`/contact?subject=Request%20a%20Quote&sector=${encodeURIComponent(industry.name)}`}
-              className="industry-enquire-link"
-            >
-              Enquire for {industry.name} <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
-          </motion.div>
-        </div>
-      </div>
-    </motion.article>
-  );
-}
+const shortCategoryNames: Record<string, string> = {
+  "electrical-solutions": "Electrical",
+  "mechanical-components": "Mechanical",
+  "automation-control": "Automation",
+  construction: "Construction",
+  "oil-gas": "Oil & Gas",
+  "fire-safety": "Fire & Safety",
+};
 
 export default function IndustryCards({ industries }: { industries: Industry[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -172,7 +69,7 @@ export default function IndustryCards({ industries }: { industries: Industry[] }
 
   return (
     <div ref={explorerRef} className="industries-explorer">
-      {/* Toolbar: Scroll progress rail + Category filter */}
+      {/* Toolbar: Scroll progress rail + Clean wrapped Category filter */}
       <div className="industries-toolbar">
         <div className="industries-progress-track" aria-hidden="true">
           <motion.div
@@ -186,7 +83,7 @@ export default function IndustryCards({ industries }: { industries: Industry[] }
             <span className="section-accent" />
             <h2 className="section-title">Sectors we support</h2>
             <p className="section-subtitle">
-              Filter by supply category or select a sector to review sourcing scope.
+              Filter by supply category or scroll through each sector below.
             </p>
           </div>
           <div className="industries-count-row">
@@ -224,7 +121,7 @@ export default function IndustryCards({ industries }: { industries: Industry[] }
                 }
               />
             )}
-            <span className="industries-filter-pill-label">All Sectors ({industries.length})</span>
+            <span className="industries-filter-pill-label">All ({industries.length})</span>
           </button>
 
           {categories.map((cat) => {
@@ -251,7 +148,7 @@ export default function IndustryCards({ industries }: { industries: Industry[] }
                   />
                 )}
                 <span className="industries-filter-pill-label">
-                  {cat.name} ({count})
+                  {shortCategoryNames[cat.slug] ?? cat.name} ({count})
                 </span>
               </button>
             );
@@ -259,21 +156,71 @@ export default function IndustryCards({ industries }: { industries: Industry[] }
         </div>
       </div>
 
-      {/* Fluid Sector List */}
-      <motion.div layout={!reduceMotion} className="industries-list">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {filteredIndustries.map((industry) => {
-            const sectorIndex = industries.findIndex((item) => item.slug === industry.slug) + 1;
-            return (
-              <IndustryRowCard
-                key={industry.slug}
-                industry={industry}
-                sectorIndex={sectorIndex}
-              />
-            );
-          })}
-        </AnimatePresence>
-      </motion.div>
+      {/* Vertical Scroll Stack on Mobile, Clean Rows on Desktop */}
+      <MobileScrollStack key={selectedCategory} className="industries-list" label="Industries list">
+        {filteredIndustries.map((industry) => {
+          const Icon = iconMap[industry.icon] ?? Factory;
+          const sectorIndex = industries.findIndex((item) => item.slug === industry.slug) + 1;
+          const relatedCats = industry.relatedCategories
+            .map((slug) => categories.find((c) => c.slug === slug))
+            .filter((cat): cat is NonNullable<typeof cat> => Boolean(cat));
+          const equipmentItems = Array.from(new Set(relatedCats.flatMap((cat) => cat.items))).slice(0, 6);
+
+          return (
+            <article key={industry.slug} id={industry.slug} className="industries-grid">
+              <div className="industry-summary">
+                <div className="industry-summary-top">
+                  <div className="icon-badge-lg industry-summary-icon" style={{ marginBottom: 0 }}>
+                    <Icon size={22} />
+                  </div>
+                  <span className="industry-index">{String(sectorIndex).padStart(2, "0")}</span>
+                </div>
+                <h3>{industry.name}</h3>
+                <p>{industry.description}</p>
+              </div>
+
+              <div className="industry-details">
+                <p className="industry-details-copy">{industry.details}</p>
+
+                {equipmentItems.length > 0 && (
+                  <div className="industry-equipment-block">
+                    <p className="industry-related-label">Typical Equipment Supplied</p>
+                    <ul className="industry-equipment-list">
+                      {equipmentItems.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="industry-details-footer">
+                  {relatedCats.length > 0 && (
+                    <div>
+                      <p className="industry-related-label">Catalog Categories</p>
+                      <div className="industry-chips">
+                        {relatedCats.map((cat) => (
+                          <Link key={cat.slug} href={`/products#${cat.slug}`} className="industry-chip">
+                            {cat.name} <ArrowRight size={11} aria-hidden="true" />
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="industry-enquire-wrap">
+                    <Link
+                      href={`/contact?subject=Request%20a%20Quote&sector=${encodeURIComponent(industry.name)}`}
+                      className="industry-enquire-link"
+                    >
+                      Enquire for {industry.name} <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </MobileScrollStack>
     </div>
   );
 }
