@@ -99,6 +99,8 @@ export function ContactFormShell({
     const errs = validate(form);
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
+      const firstInvalid = (["name", "email", "message"] as const).find((k) => errs[k]);
+      if (firstInvalid) document.getElementById(firstInvalid)?.focus();
       return;
     }
 

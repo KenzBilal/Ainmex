@@ -4,8 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { categories } from "@/data/categories";
-import { useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
 
 const companyLinks = [
   { label: "Home", href: "/" },
@@ -17,14 +15,6 @@ const companyLinks = [
 ];
 
 export default function Footer() {
-  const { resolvedTheme } = useTheme();
-  const mounted = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
-  const isDark = mounted && resolvedTheme === "dark";
-
   return (
     <footer className="site-footer">
       <div className="footer-cta">
@@ -43,13 +33,10 @@ export default function Footer() {
             <Image
               src="/logo-light.png"
               alt="AINMEX"
-              width={136}
-              height={38}
-              style={{
-                height: 32,
-                width: "auto",
-                filter: isDark ? "brightness(0) invert(1)" : "none",
-              }}
+              width={178}
+              height={32}
+              className="footer-logo"
+              unoptimized
             />
             <p>
               Industrial sourcing support across electrical, mechanical, automation, construction, oil and gas, and

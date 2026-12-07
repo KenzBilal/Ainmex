@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useTheme } from "next-themes";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
@@ -22,14 +21,12 @@ const navItems = [
 ];
 
 export default function Navbar() {
-  const { resolvedTheme } = useTheme();
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
-  const mounted = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const wasMobileOpen = useRef(false);
+
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
@@ -57,27 +54,37 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (mobileOpen) {
+      wasMobileOpen.current = true;
+      closeBtnRef.current?.focus();
+    } else if (wasMobileOpen.current) {
+      wasMobileOpen.current = false;
+      menuBtnRef.current?.focus();
+    }
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
 
-  const isDark = mounted && resolvedTheme === "dark";
   const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href));
 
   return (
     <>
+      <a href="#main-content" className="skip-to-content">
+        Skip to content
+      </a>
+
       <header className={`site-navbar ${scrolled ? "is-scrolled" : ""}`} style={{ height: NAV_H }}>
         <div className="site-container navbar-container">
           <Link href="/" className="navbar-logo-link" aria-label="AINMEX Home">
             <Image
               src="/logo-light.png"
               alt="AINMEX"
-              width={148}
-              height={40}
+              width={201}
+              height={36}
               className="navbar-logo"
-              style={{ filter: mounted && isDark ? "brightness(0) invert(1)" : "none" }}
               priority
+              unoptimized
             />
           </Link>
 
@@ -151,6 +158,7 @@ export default function Navbar() {
             </Link>
 
             <button
+              ref={menuBtnRef}
               type="button"
               className="navbar-menu-button flex items-center justify-center lg:hidden"
               onClick={() => setMobileOpen(true)}
@@ -163,7 +171,6 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Scroll reading progress bar */}
         {!reduceMotion && (
           <motion.div
             aria-hidden="true"
@@ -188,20 +195,16 @@ export default function Navbar() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mobile-drawer-header">
-              {mounted && (
-                <Image
-                  src="/logo-light.png"
-                  alt="AINMEX"
-                  width={120}
-                  height={34}
-                  style={{
-                    height: 28,
-                    width: "auto",
-                    filter: isDark ? "brightness(0) invert(1)" : "none",
-                  }}
-                />
-              )}
+              <Image
+                src="/logo-light.png"
+                alt="AINMEX"
+                width={156}
+                height={28}
+                className="navbar-logo"
+                unoptimized
+              />
               <button
+                ref={closeBtnRef}
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 className="mobile-drawer-close"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter, Manrope } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -7,10 +8,25 @@ import SitePreloader from "@/components/layout/SitePreloader";
 import "./globals.css";
 import "./mobile-enhancements.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
 const SITE_URL = "https://ainmex.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: {
     default: "AINMEX | Industrial Equipment Supplier — Dubai, UAE",
     template: "%s | AINMEX",
@@ -35,7 +51,8 @@ export const metadata: Metadata = {
     siteName: "AINMEX",
     url: SITE_URL,
     title: "AINMEX | Industrial Equipment Supplier — Dubai, UAE",
-    description: "Connecting Industries Without Limits. Industrial sourcing across electrical, mechanical, automation, construction, oil and gas, and fire and safety categories.",
+    description:
+      "Connecting Industries Without Limits. Industrial sourcing across electrical, mechanical, automation, construction, oil and gas, and fire and safety categories.",
     images: [
       {
         url: "/og-image.png",
@@ -53,10 +70,35 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "AINMEX",
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo-light.png`,
+  email: "info@ainmex.com",
+  telephone: "+971509232916",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "FZ LLC, Union Co-op — 1st Floor, Al Twar 1",
+    addressLocality: "Dubai",
+    addressCountry: "AE",
+  },
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${manrope.variable}`}
+    >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -65,7 +107,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           <SitePreloader />
           <Navbar />
-          <main>{children}</main>
+          <main id="main-content" tabIndex={-1}>
+            {children}
+          </main>
           <Footer />
           <BackToTop />
         </ThemeProvider>
