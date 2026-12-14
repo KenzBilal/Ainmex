@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { NumberTicker } from "@/components/magicui/number-ticker";
+import { useIsMobileViewport } from "@/lib/useMediaQuery";
 
 const heroStats = [
   { value: 6, padZero: true, label: "Supply categories", sub: "Electrical to safety" },
@@ -17,6 +18,8 @@ const heroStats = [
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
+  const disableParallax = Boolean(reduceMotion) || isMobile;
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -32,7 +35,7 @@ export default function Hero() {
       <div className="site-container buyer-hero-inner">
         <motion.div
           className="buyer-hero-copy"
-          style={reduceMotion ? undefined : { y: copyY }}
+          style={disableParallax ? undefined : { y: copyY }}
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
@@ -67,14 +70,14 @@ export default function Hero() {
 
         <motion.div
           className="buyer-hero-image"
-          style={reduceMotion ? undefined : { y: mediaY }}
+          style={disableParallax ? undefined : { y: mediaY }}
           initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.52, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.div
             className="buyer-hero-image-frame"
-            style={reduceMotion ? undefined : { scale: mediaScale }}
+            style={disableParallax ? undefined : { scale: mediaScale }}
           >
             <Image
               src="/hero-refinery.jpg"

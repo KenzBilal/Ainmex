@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Quote } from "lucide-react";
-import MobileScrollStack from "@/components/ui/MobileScrollStack";
+import { ArrowUpRight, MessageSquareText, Quote } from "lucide-react";
+import MobileSheet from "@/components/ui/MobileSheet";
 
 const testimonials = [
   {
@@ -59,6 +60,8 @@ function getCardVariant(index: number, total: number) {
 }
 
 export default function CustomerFeedbackSectionClient() {
+  const [sheetOpen, setSheetOpen] = useState(false);
+
   return (
     <section className="home-feedback-section testimonials-section" aria-labelledby="customer-feedback-title">
       <div className="site-container testimonials-content">
@@ -75,12 +78,12 @@ export default function CustomerFeedbackSectionClient() {
           </p>
         </div>
 
-        {/* Desktop: 3-column bento grid | Mobile: Vertical scroll-stack (one card at a time) */}
-        <MobileScrollStack className="testimonials-grid" label="Customer testimonials">
+        {/* Desktop: 3-column bento grid | Mobile: top 3 scannable cards + Vaul drawer for all 9 */}
+        <div className="testimonials-grid" role="region" aria-label="Customer testimonials">
           {testimonials.map(({ handle, quote }, index) => (
             <article
               key={handle}
-              className={`testimonial-card ${getCardVariant(index, testimonials.length)}`}
+              className={`testimonial-card ${getCardVariant(index, testimonials.length)} ${index >= 3 ? "testimonial-card-mobile-extra" : ""}`}
             >
               <div className="testimonial-card-topline">
                 <Quote size={20} aria-hidden="true" />
@@ -97,7 +100,18 @@ export default function CustomerFeedbackSectionClient() {
               </footer>
             </article>
           ))}
-        </MobileScrollStack>
+        </div>
+
+        <div className="testimonials-mobile-more md:hidden">
+          <button
+            type="button"
+            className="btn-outline-white mobile-full-btn"
+            onClick={() => setSheetOpen(true)}
+          >
+            <MessageSquareText size={16} aria-hidden="true" />
+            Read all {testimonials.length} client perspectives
+          </button>
+        </div>
 
         <div className="testimonials-cta">
           <p>Start a conversation with our team.</p>
@@ -106,6 +120,33 @@ export default function CustomerFeedbackSectionClient() {
           </Link>
         </div>
       </div>
+
+      <MobileSheet
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+        title="Client Perspectives"
+        description={`All ${testimonials.length} feedback notes from AINMEX procurement discussions.`}
+      >
+        <div className="mobile-testimonials-sheet-list">
+          {testimonials.map(({ handle, quote }, index) => (
+            <article key={handle} className="testimonial-card mobile-sheet-quote-card">
+              <div className="testimonial-card-topline">
+                <Quote size={18} aria-hidden="true" />
+                <span>
+                  {String(index + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+                </span>
+              </div>
+              <blockquote>{quote}</blockquote>
+              <footer>
+                <span className="testimonial-avatar" aria-hidden="true">
+                  {handle.slice(1, 2).toUpperCase()}
+                </span>
+                <cite>{handle}</cite>
+              </footer>
+            </article>
+          ))}
+        </div>
+      </MobileSheet>
     </section>
   );
 }

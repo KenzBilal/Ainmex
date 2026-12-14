@@ -8,8 +8,9 @@ import {
   useTransform,
   type Variants,
 } from "framer-motion";
-import { ArrowUpRight, MapPin } from "lucide-react";
-import { useRef } from "react";
+import { ArrowUpRight, Lock, MapPin, Navigation } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useIsMobileViewport } from "@/lib/useMediaQuery";
 
 const mapQuery = encodeURIComponent("Union Co-op, Al Twar 1, Dubai, UAE");
 const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
@@ -56,7 +57,13 @@ const mapVariants: Variants = {
 
 export default function LocationSectionClient() {
   const sectionRef = useRef<HTMLElement>(null);
+  const mapWrapRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
+  const disableParallax = Boolean(reduceMotion) || isMobile;
+
+  const [mapInteractive, setMapInteractive] = useState(false);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
@@ -71,7 +78,22 @@ export default function LocationSectionClient() {
     ["inset(0% 0% 0% 14% round 15px)", "inset(0% 0% 0% 0% round 15px)"],
   );
 
-  const animationProps = reduceMotion
+  // Re-lock map automatically on mobile when scrolled out of view so user never gets scroll-trapped
+  useEffect(() => {
+    if (!isMobile || !mapInteractive) return;
+    const onScroll = () => {
+      const el = mapWrapRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) {
+        setMapInteractive(false);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isMobile, mapInteractive]);
+
+  const animationProps = disableParallax
     ? { initial: false as const, animate: "visible" as const }
     : {
         initial: "hidden" as const,
@@ -92,7 +114,7 @@ export default function LocationSectionClient() {
           <motion.div
             className="location-details"
             variants={panelVariants}
-            style={reduceMotion ? undefined : { y: panelY }}
+            style={disableParallax ? undefined : { y: panelY }}
           >
             <motion.div className="location-intro" variants={copyVariants}>
               <motion.p className="location-eyebrow" variants={copyItemVariants}>
@@ -131,8 +153,8 @@ export default function LocationSectionClient() {
               rel="noopener noreferrer"
               aria-label="Open directions to Union Co-op, Al Twar 1, Dubai in Google Maps"
               variants={copyItemVariants}
-              whileHover={reduceMotion ? undefined : { y: -2 }}
-              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+              whileHover={disableParallax ? undefined : { y: -2 }}
+              whileTap={{ scale: 0.98 }}
             >
               <span>Open Directions</span>
               <ArrowUpRight size={17} aria-hidden="true" />
@@ -140,9 +162,10 @@ export default function LocationSectionClient() {
           </motion.div>
 
           <motion.div
-            className="location-map-wrap"
+            ref={mapWrapRef}
+            className={`location-map-wrap ${isMobile && !mapInteractive ? "is-scroll-locked" : ""}`}
             variants={mapVariants}
-            style={reduceMotion ? undefined : { y: mapY, scale: mapScale, clipPath: mapClipPath }}
+            style={disableParallax ? undefined : { y: mapY, scale: mapScale, clipPath: mapClipPath }}
           >
             <iframe
               src={mapEmbedUrl}
@@ -151,6 +174,31 @@ export default function LocationSectionClient() {
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
+
+            {isMobile && !mapInteractive && (
+              <button
+                type="button"
+                className="location-map-guard"
+                onClick={() => setMapInteractive(true)}
+                aria-label="Tap to interact with map"
+              >
+                <span className="location-map-guard-pill">
+                  <Navigation size={15} aria-hidden="true" />
+                  Tap to explore map
+                </span>
+              </button>
+            )}
+
+            {isMobile && mapInteractive && (
+              <button
+                type="button"
+                className="location-map-relock"
+                onClick={() => setMapInteractive(false)}
+                aria-label="Lock map scroll"
+              >
+                <Lock size={13} aria-hidden="true" /> Lock map
+              </button>
+            )}
           </motion.div>
         </div>
       </div>

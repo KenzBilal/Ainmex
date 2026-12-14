@@ -12,16 +12,40 @@ export default function SitePreloader() {
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem("ainmex_preloader_seen") === "1";
+    } catch {
+      alreadySeen = false;
+    }
+
+    if (alreadySeen) {
+      const immediateTimer = window.setTimeout(() => setStage("done"), 0);
+      return () => window.clearTimeout(immediateTimer);
+    }
+
     const prevOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
+    if (!isMobile) {
+      document.documentElement.style.overflow = "hidden";
+    }
+
+    const markSeen = () => {
+      try {
+        window.sessionStorage.setItem("ainmex_preloader_seen", "1");
+      } catch {
+        // Ignore storage restrictions
+      }
+    };
 
     if (reduceMotion) {
-      const morphTimer = window.setTimeout(() => setStage("morph"), 180);
-      const exitTimer = window.setTimeout(() => setStage("exit"), 520);
+      const morphTimer = window.setTimeout(() => setStage("morph"), 160);
+      const exitTimer = window.setTimeout(() => setStage("exit"), 420);
       const doneTimer = window.setTimeout(() => {
         document.documentElement.style.overflow = prevOverflow;
+        markSeen();
         setStage("done");
-      }, 820);
+      }, 680);
       return () => {
         window.clearTimeout(morphTimer);
         window.clearTimeout(exitTimer);
@@ -30,12 +54,18 @@ export default function SitePreloader() {
       };
     }
 
-    const morphTimer = window.setTimeout(() => setStage("morph"), 1450);
-    const exitTimer = window.setTimeout(() => setStage("exit"), 2600);
+    // Fast non-blocking reveal on mobile to protect Core Web Vitals (LCP / FCP)
+    const morphMs = isMobile ? 280 : 1450;
+    const exitMs = isMobile ? 620 : 2600;
+    const doneMs = isMobile ? 960 : 3180;
+
+    const morphTimer = window.setTimeout(() => setStage("morph"), morphMs);
+    const exitTimer = window.setTimeout(() => setStage("exit"), exitMs);
     const doneTimer = window.setTimeout(() => {
       document.documentElement.style.overflow = prevOverflow;
+      markSeen();
       setStage("done");
-    }, 3180);
+    }, doneMs);
 
     return () => {
       window.clearTimeout(morphTimer);

@@ -1,14 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -21,14 +15,25 @@ import {
   RotateCcw,
   Search,
   ShieldCheck,
+  SlidersHorizontal,
   Zap,
 } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
-import MobileScrollStack from "@/components/ui/MobileScrollStack";
+import MobileSheet from "@/components/ui/MobileSheet";
+import { useIsMobileViewport } from "@/lib/useMediaQuery";
 import { categories } from "@/data/categories";
 import { brands } from "@/data/brands";
 
 const categoryIcons = { Zap, Cog, Cpu, HardHat, Droplets, ShieldCheck };
+
+const shortCategoryNames: Record<string, string> = {
+  "electrical-solutions": "Electrical",
+  "mechanical-components": "Mechanical",
+  "automation-control": "Automation",
+  construction: "Construction",
+  "oil-gas": "Oil & Gas",
+  "fire-safety": "Fire & Safety",
+};
 
 const categoryBrandMap: Record<string, string[]> = {
   "electrical-solutions": ["Schneider Electric", "ABB", "General Electric", "Hensel", "Fumagalli", "Fluke"],
@@ -62,9 +67,21 @@ export default function ProductCatalogue() {
   const [query, setQuery] = useState("");
   const [selectedSlug, setSelectedSlug] = useState<string>("all");
   const [selectedRegion, setSelectedRegion] = useState<string>("All");
+  const [expandedSlug, setExpandedSlug] = useState<string>(categories[0].slug);
   const [showAllBrandsMobile, setShowAllBrandsMobile] = useState(false);
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const q = new URLSearchParams(window.location.search).get("q");
+      if (q) setQuery(q);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   const catalogRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
 
   const { scrollYProgress } = useScroll({
     target: catalogRef,
@@ -94,7 +111,14 @@ export default function ProductCatalogue() {
     });
   }, [selectedRegion, normalizedQuery]);
 
-  const hasFilters = selectedSlug !== "all" || selectedRegion !== "All" || normalizedQuery.length > 0;
+  const activeFilterCount = (selectedSlug !== "all" ? 1 : 0) + (selectedRegion !== "All" ? 1 : 0);
+  const hasFilters = activeFilterCount > 0 || normalizedQuery.length > 0;
+
+  const resetAllFilters = () => {
+    setQuery("");
+    setSelectedSlug("all");
+    setSelectedRegion("All");
+  };
 
   return (
     <div>
@@ -116,8 +140,8 @@ export default function ProductCatalogue() {
             />
           </div>
 
-          {/* Search + Category Filter Controls */}
-          <div className="catalog-controls">
+          {/* Sticky Mobile + Desktop Search & Filter Controls */}
+          <div className="catalog-controls catalog-controls-sticky">
             <div className="catalog-controls-top">
               <div>
                 <span className="section-accent" />
@@ -125,33 +149,58 @@ export default function ProductCatalogue() {
                 <h2 className="section-title">Browse by category</h2>
               </div>
 
-              <div className="catalog-search-wrap">
-                <Search size={16} className="catalog-search-icon" aria-hidden="true" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search equipment, category, or brand…"
-                  aria-label="Search catalog categories and brands"
-                  className="catalog-search-input"
-                />
+              <div className="catalog-search-row">
+                <div className="catalog-search-wrap">
+                  <Search size={16} className="catalog-search-icon" aria-hidden="true" />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search equipment, category, or brand…"
+                    aria-label="Search catalog categories and brands"
+                    className="catalog-search-input"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  className="mobile-filter-trigger md:hidden"
+                  onClick={() => setFilterSheetOpen(true)}
+                  aria-label="Open catalog and brand filters"
+                >
+                  <SlidersHorizontal size={16} aria-hidden="true" />
+                  <span>Filter</span>
+                  {activeFilterCount > 0 && (
+                    <span className="mobile-filter-badge">{activeFilterCount}</span>
+                  )}
+                </button>
+
                 {hasFilters && (
-                  <button
-                    type="button"
-                    className="industries-reset-btn"
-                    onClick={() => {
-                      setQuery("");
-                      setSelectedSlug("all");
-                      setSelectedRegion("All");
-                    }}
-                  >
+                  <button type="button" className="industries-reset-btn hidden md:inline-flex" onClick={resetAllFilters}>
                     <RotateCcw size={12} aria-hidden="true" /> Reset
                   </button>
                 )}
               </div>
             </div>
 
-            <div className="industries-filter-bar" role="tablist" aria-label="Filter catalog by category">
+            {hasFilters && (
+              <div className="mobile-active-filter-strip md:hidden">
+                {selectedSlug !== "all" && (
+                  <span className="mobile-active-chip">
+                    {shortCategoryNames[selectedSlug] ?? selectedSlug}
+                  </span>
+                )}
+                {selectedRegion !== "All" && (
+                  <span className="mobile-active-chip">Origin: {selectedRegion}</span>
+                )}
+                <button type="button" onClick={resetAllFilters} className="mobile-active-reset">
+                  Clear all
+                </button>
+              </div>
+            )}
+
+            {/* Desktop Tabbed Pills (hidden on mobile in favor of Vaul Filter Sheet) */}
+            <div className="industries-filter-bar hidden md:flex" role="tablist" aria-label="Filter catalog by category">
               <button
                 type="button"
                 role="tab"
@@ -194,67 +243,93 @@ export default function ProductCatalogue() {
             </div>
           </div>
 
-          {/* Categories Grid (Desktop) / Sticky Scroll Stack (Mobile) */}
+          {/* Categories Grid (Desktop open grid / Mobile clean accordion deck) */}
           {filteredCategories.length === 0 ? (
             <div className="catalog-empty-state">
               <p>No catalog categories match &ldquo;{query}&rdquo;.</p>
-              <button
-                type="button"
-                className="btn-outline-white"
-                onClick={() => {
-                  setQuery("");
-                  setSelectedSlug("all");
-                }}
-              >
+              <button type="button" className="btn-outline-white" onClick={resetAllFilters}>
                 Show all categories
               </button>
             </div>
           ) : (
-            <MobileScrollStack
-              key={`${selectedSlug}-${normalizedQuery}`}
-              className="catalog-section-grid"
-              label="Catalog categories"
-            >
+            <div className="catalog-section-grid" role="region" aria-label="Catalog categories">
               {filteredCategories.map((category) => {
                 const Icon = categoryIcons[category.icon as keyof typeof categoryIcons];
                 const categoryIndex = categories.findIndex((c) => c.slug === category.slug) + 1;
                 const relatedBrands = categoryBrandMap[category.slug] ?? [];
+                const isExpanded =
+                  !isMobile ||
+                  filteredCategories.length === 1 ||
+                  normalizedQuery.length > 0 ||
+                  expandedSlug === category.slug;
 
                 return (
-                  <article id={category.slug} key={category.slug} className="catalog-section-card">
-                    <div className="catalog-card-topline">
+                  <article
+                    id={category.slug}
+                    key={category.slug}
+                    className={`catalog-section-card ${isExpanded ? "is-expanded" : ""}`}
+                  >
+                    <button
+                      type="button"
+                      className="catalog-mobile-accordion-trigger md:hidden"
+                      aria-expanded={isExpanded}
+                      onClick={() =>
+                        setExpandedSlug((prev) => (prev === category.slug ? "" : category.slug))
+                      }
+                    >
+                      <span className="catalog-card-icon" aria-hidden="true">
+                        <Icon size={20} />
+                      </span>
+                      <span className="catalog-mobile-accordion-title">
+                        <span className="catalog-card-number">{String(categoryIndex).padStart(2, "0")}</span>
+                        <strong>{category.name}</strong>
+                        <span className="catalog-mobile-accordion-hint">
+                          {category.items.slice(0, 2).join(" · ")}
+                        </span>
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        aria-hidden="true"
+                        className={`catalog-mobile-chevron ${isExpanded ? "is-open" : ""}`}
+                      />
+                    </button>
+
+                    <div className="catalog-card-topline hidden md:flex">
                       <span className="catalog-card-number">{String(categoryIndex).padStart(2, "0")}</span>
                       <span className="catalog-card-icon" aria-hidden="true">
                         <Icon size={22} />
                       </span>
                     </div>
-                    <h3>{category.name}</h3>
-                    <p className="catalog-card-description">{category.description}</p>
+                    <h3 className="hidden md:block">{category.name}</h3>
 
-                    <p className="catalog-card-sublabel">Core Equipment</p>
-                    <ul aria-label={`${category.name} items`}>
-                      {category.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                    <div className="catalog-card-collapsible-body">
+                      <p className="catalog-card-description">{category.description}</p>
 
-                    {relatedBrands.length > 0 && (
-                      <div className="catalog-card-brands">
-                        <p className="catalog-card-sublabel">Key OEMs</p>
-                        <p className="catalog-card-brands-list">{relatedBrands.join(" · ")}</p>
-                      </div>
-                    )}
+                      <p className="catalog-card-sublabel">Core Equipment</p>
+                      <ul aria-label={`${category.name} items`}>
+                        {category.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
 
-                    <Link
-                      className="catalog-card-link"
-                      href={`/contact?subject=Catalog%20Enquiry&category=${encodeURIComponent(category.name)}`}
-                    >
-                      Enquire about {category.name} <ArrowRight size={15} aria-hidden="true" />
-                    </Link>
+                      {relatedBrands.length > 0 && (
+                        <div className="catalog-card-brands">
+                          <p className="catalog-card-sublabel">Key OEMs</p>
+                          <p className="catalog-card-brands-list">{relatedBrands.join(" · ")}</p>
+                        </div>
+                      )}
+
+                      <Link
+                        className="catalog-card-link"
+                        href={`/contact?subject=Catalog%20Enquiry&category=${encodeURIComponent(category.name)}`}
+                      >
+                        Enquire about {category.name} <ArrowRight size={15} aria-hidden="true" />
+                      </Link>
+                    </div>
                   </article>
                 );
               })}
-            </MobileScrollStack>
+            </div>
           )}
 
           {/* OEM Brands Directory */}
@@ -273,7 +348,7 @@ export default function ProductCatalogue() {
               </p>
             </div>
 
-            <div className="industries-filter-bar" role="tablist" aria-label="Filter manufacturers by region">
+            <div className="industries-filter-bar hidden md:flex" role="tablist" aria-label="Filter manufacturers by region">
               {ORIGIN_REGIONS.map((region) => {
                 const count = brands.filter((b) => region.match(b.country)).length;
                 const active = selectedRegion === region.id;
@@ -301,39 +376,25 @@ export default function ProductCatalogue() {
               })}
             </div>
 
-            <motion.div
-              layout={!reduceMotion}
-              className={`catalog-brands-grid ${showAllBrandsMobile || hasFilters ? "is-expanded" : ""}`}
-            >
-              <AnimatePresence mode="popLayout" initial={false}>
-                {filteredBrands.map((brand) => (
-                  <motion.div
-                    key={brand.id}
-                    layout={!reduceMotion}
-                    className="catalog-brand-item"
-                    initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
-                    viewport={{ once: true, amount: 0.1 }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            <div className={`catalog-brands-grid ${showAllBrandsMobile || hasFilters ? "is-expanded" : ""}`}>
+              {filteredBrands.map((brand) => (
+                <div key={brand.id} className="catalog-brand-item">
+                  <Link
+                    href={`/contact?subject=Request%20a%20Quote&brand=${encodeURIComponent(brand.name)}`}
+                    className="catalog-brand-card"
                   >
-                    <Link
-                      href={`/contact?subject=Request%20a%20Quote&brand=${encodeURIComponent(brand.name)}`}
-                      className="catalog-brand-card"
-                    >
-                      <div className="catalog-brand-card-top">
-                        <strong>{brand.name}</strong>
-                        <span className="catalog-brand-country">{brand.country}</span>
-                      </div>
-                      <p>{brand.specialty}</p>
-                      <span className="catalog-brand-action">
-                        Request parts <ArrowUpRight size={14} aria-hidden="true" />
-                      </span>
-                    </Link>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
+                    <div className="catalog-brand-card-top">
+                      <strong>{brand.name}</strong>
+                      <span className="catalog-brand-country">{brand.country}</span>
+                    </div>
+                    <p>{brand.specialty}</p>
+                    <span className="catalog-brand-action">
+                      Request parts <ArrowUpRight size={14} aria-hidden="true" />
+                    </span>
+                  </Link>
+                </div>
+              ))}
+            </div>
 
             {!hasFilters && filteredBrands.length > 6 && (
               <div className="catalog-brands-mobile-toggle">
@@ -377,6 +438,77 @@ export default function ProductCatalogue() {
           </div>
         </div>
       </section>
+
+      {/* Vaul Mobile Filter Sheet */}
+      <MobileSheet
+        open={filterSheetOpen}
+        onOpenChange={setFilterSheetOpen}
+        title="Filter Catalog"
+        description="Narrow supply categories or OEM manufacturer regions."
+        headerAction={
+          hasFilters ? (
+            <button type="button" onClick={resetAllFilters} className="mobile-sheet-reset-link">
+              Reset
+            </button>
+          ) : null
+        }
+        footer={
+          <button
+            type="button"
+            className="btn-blue mobile-drawer-cta"
+            onClick={() => setFilterSheetOpen(false)}
+          >
+            Show {filteredCategories.length} categories · {filteredBrands.length} brands
+          </button>
+        }
+      >
+        <div className="mobile-filter-sheet-sections">
+          <div>
+            <p className="mobile-filter-group-label">Supply Category</p>
+            <div className="mobile-filter-chip-grid">
+              <button
+                type="button"
+                className={`mobile-filter-option ${selectedSlug === "all" ? "is-active" : ""}`}
+                onClick={() => setSelectedSlug("all")}
+              >
+                All ({categories.length})
+              </button>
+              {categories.map((cat) => (
+                <button
+                  key={cat.slug}
+                  type="button"
+                  className={`mobile-filter-option ${selectedSlug === cat.slug ? "is-active" : ""}`}
+                  onClick={() => {
+                    setSelectedSlug(cat.slug);
+                    setExpandedSlug(cat.slug);
+                  }}
+                >
+                  {shortCategoryNames[cat.slug] ?? cat.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="mobile-filter-group-label">OEM Region</p>
+            <div className="mobile-filter-chip-grid">
+              {ORIGIN_REGIONS.map((region) => {
+                const count = brands.filter((b) => region.match(b.country)).length;
+                return (
+                  <button
+                    key={region.id}
+                    type="button"
+                    className={`mobile-filter-option ${selectedRegion === region.id ? "is-active" : ""}`}
+                    onClick={() => setSelectedRegion(region.id)}
+                  >
+                    {region.label} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </MobileSheet>
     </div>
   );
 }

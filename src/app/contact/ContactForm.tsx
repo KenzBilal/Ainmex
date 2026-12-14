@@ -149,6 +149,22 @@ export function ContactFormShell({
 
       <section className="section-band section-band-bg">
         <div className="site-container contact-grid">
+          <div className="contact-mobile-quick-strip md:hidden" aria-label="Direct Dubai contact">
+            <a href="tel:+971509232916" className="contact-mobile-quick-btn">
+              <Phone size={15} aria-hidden="true" />
+              <span>Call +971 50 923 2916</span>
+            </a>
+            <a
+              href="https://wa.me/971509232916?text=Hello%20AINMEX%2C%20I%20have%20an%20enquiry."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-mobile-quick-btn is-wa"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              <span>WhatsApp Desk</span>
+            </a>
+          </div>
+
           <div className="contact-form-card">
             <AnimatePresence mode="wait">
               {submitted ? (

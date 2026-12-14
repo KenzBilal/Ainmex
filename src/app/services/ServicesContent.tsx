@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
   ClipboardCheck,
   FileSearch,
   Globe,
@@ -15,7 +16,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
-import MobileScrollStack from "@/components/ui/MobileScrollStack";
+import { useIsMobileViewport } from "@/lib/useMediaQuery";
 
 const heroMetrics = [
   { value: 4, padZero: true, label: "Core capabilities", detail: "End-to-end sourcing" },
@@ -105,6 +106,7 @@ export default function ServicesContent() {
   const [activeStageId, setActiveStageId] = useState(lifecycleStages[0].id);
   const sectionRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -130,7 +132,7 @@ export default function ServicesContent() {
           <div className="industries-progress-track services-progress-track" aria-hidden="true">
             <motion.div
               className="industries-progress-fill"
-              style={reduceMotion ? { scaleX: 1 } : { scaleX: progressScaleX }}
+              style={reduceMotion || isMobile ? { scaleX: 1 } : { scaleX: progressScaleX }}
             />
           </div>
 
@@ -148,7 +150,7 @@ export default function ServicesContent() {
             </p>
           </motion.div>
 
-          <MobileScrollStack className="services-grid" label="AINMEX services">
+          <div className="services-grid" role="region" aria-label="AINMEX services">
             {services.map((svc) => (
               <article key={svc.title} className="card service-card">
                 <div className="service-card-topline">
@@ -166,7 +168,7 @@ export default function ServicesContent() {
                 </ul>
               </article>
             ))}
-          </MobileScrollStack>
+          </div>
         </div>
       </section>
 
@@ -183,77 +185,127 @@ export default function ServicesContent() {
             </p>
           </div>
 
-          <div className="services-stage-tabs" role="tablist" aria-label="Procurement lifecycle stages">
+          {/* Mobile Vertical Connected Stepper */}
+          <div className="services-mobile-stepper md:hidden" role="region" aria-label="Procurement lifecycle stepper">
             {lifecycleStages.map((stage) => {
-              const active = stage.id === activeStageId;
+              const open = stage.id === activeStageId;
               return (
-                <button
-                  key={stage.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveStageId(stage.id)}
-                  className={`services-stage-tab ${active ? "is-active" : ""}`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="services-stage-pill"
-                      className="services-stage-tab-bg"
-                      transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 32 }}
+                <div key={stage.id} className={`services-step-item ${open ? "is-open" : ""}`}>
+                  <button
+                    type="button"
+                    className="services-step-trigger"
+                    aria-expanded={open}
+                    onClick={() => setActiveStageId(stage.id)}
+                  >
+                    <span className="services-step-badge">{stage.step}</span>
+                    <span className="services-step-title">{stage.title}</span>
+                    <ChevronDown
+                      size={18}
+                      aria-hidden="true"
+                      className={`catalog-mobile-chevron ${open ? "is-open" : ""}`}
                     />
+                  </button>
+
+                  {open && (
+                    <div className="services-step-panel-inline">
+                      <p className="services-stage-summary">{stage.summary}</p>
+                      <div className="services-stage-outcome">
+                        <strong>AINMEX Output</strong>
+                        <p>{stage.ainmexDelivers}</p>
+                      </div>
+                      <p className="industry-related-label" style={{ marginTop: 14 }}>Helpful Buyer Inputs</p>
+                      <ul className="services-stage-checklist">
+                        {stage.buyerProvides.map((item) => (
+                          <li key={item}>
+                            <CheckCircle2 size={15} aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link href="/contact?subject=Request%20a%20Quote" className="btn-blue mobile-drawer-cta" style={{ marginTop: 14 }}>
+                        Submit Requirement <ArrowRight size={15} aria-hidden="true" />
+                      </Link>
+                    </div>
                   )}
-                  <span className="services-stage-tab-content">
-                    <span className="services-stage-num">{stage.step}</span>
-                    <strong>{stage.title}</strong>
-                  </span>
-                </button>
+                </div>
               );
             })}
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeStage.id}
-              className="services-stage-panel"
-              role="tabpanel"
-              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="services-stage-panel-main">
-                <div className="services-stage-panel-title">
-                  <div className="icon-badge-md" aria-hidden="true">
-                    <activeStage.icon size={19} />
-                  </div>
-                  <div>
-                    <p className="services-stage-eyebrow">Stage {activeStage.step}</p>
-                    <h3>{activeStage.title}</h3>
-                  </div>
-                </div>
-                <p className="services-stage-summary">{activeStage.summary}</p>
-                <div className="services-stage-outcome">
-                  <strong>AINMEX Output</strong>
-                  <p>{activeStage.ainmexDelivers}</p>
-                </div>
-              </div>
+          {/* Desktop 4-Tab Horizontal Shell */}
+          <div className="hidden md:block">
+            <div className="services-stage-tabs" role="tablist" aria-label="Procurement lifecycle stages">
+              {lifecycleStages.map((stage) => {
+                const active = stage.id === activeStageId;
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveStageId(stage.id)}
+                    className={`services-stage-tab ${active ? "is-active" : ""}`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="services-stage-pill"
+                        className="services-stage-tab-bg"
+                        transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 32 }}
+                      />
+                    )}
+                    <span className="services-stage-tab-content">
+                      <span className="services-stage-num">{stage.step}</span>
+                      <strong>{stage.title}</strong>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-              <div className="services-stage-panel-side">
-                <p className="industry-related-label">Helpful Buyer Inputs</p>
-                <ul className="services-stage-checklist">
-                  {activeStage.buyerProvides.map((item) => (
-                    <li key={item}>
-                      <CheckCircle2 size={15} aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/contact?subject=Request%20a%20Quote" className="btn-blue services-stage-cta">
-                  Submit Requirement <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStage.id}
+                className="services-stage-panel"
+                role="tabpanel"
+                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="services-stage-panel-main">
+                  <div className="services-stage-panel-title">
+                    <div className="icon-badge-md" aria-hidden="true">
+                      <activeStage.icon size={19} />
+                    </div>
+                    <div>
+                      <p className="services-stage-eyebrow">Stage {activeStage.step}</p>
+                      <h3>{activeStage.title}</h3>
+                    </div>
+                  </div>
+                  <p className="services-stage-summary">{activeStage.summary}</p>
+                  <div className="services-stage-outcome">
+                    <strong>AINMEX Output</strong>
+                    <p>{activeStage.ainmexDelivers}</p>
+                  </div>
+                </div>
+
+                <div className="services-stage-panel-side">
+                  <p className="industry-related-label">Helpful Buyer Inputs</p>
+                  <ul className="services-stage-checklist">
+                    {activeStage.buyerProvides.map((item) => (
+                      <li key={item}>
+                        <CheckCircle2 size={15} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/contact?subject=Request%20a%20Quote" className="btn-blue services-stage-cta">
+                    Submit Requirement <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </section>
 

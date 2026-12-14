@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, Boxes, Clock, Factory, Layers3 } from "lucide-react";
 import { NumberTicker } from "@/components/magicui/number-ticker";
+import { useIsMobileViewport } from "@/lib/useMediaQuery";
 
 const stats = [
   {
@@ -52,6 +53,8 @@ const stats = [
 export default function AboutStats() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
+  const disableParallax = Boolean(reduceMotion) || isMobile;
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
@@ -77,7 +80,7 @@ export default function AboutStats() {
           {stats.map((stat, index) => (
             <motion.div
               key={stat.label}
-              style={reduceMotion ? undefined : { y: stat.layout === "wide" ? wideY : compactY }}
+              style={disableParallax ? undefined : { y: stat.layout === "wide" ? wideY : compactY }}
               initial={reduceMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.16 }}

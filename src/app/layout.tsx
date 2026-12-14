@@ -1,12 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
+import MobileThumbDock from "@/components/layout/MobileThumbDock";
 import SitePreloader from "@/components/layout/SitePreloader";
 import "./globals.css";
 import "./mobile-enhancements.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfcfe" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1421" },
+  ],
+};
 
 const inter = Inter({
   subsets: ["latin"],
@@ -111,6 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <MobileThumbDock />
           <BackToTop />
         </ThemeProvider>
       </body>
