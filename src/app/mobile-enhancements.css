@@ -16,6 +16,76 @@
     display: none;
   }
 
+  /* Clean unified mobile Catalog list deck (replaces weird sticky stack) */
+  .home-catalog-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .home-catalog-card {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 16px;
+    align-items: center;
+    gap: 14px;
+    height: auto;
+    min-height: 76px;
+    padding: 15px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: background-color 140ms ease;
+  }
+  .home-catalog-card:last-child {
+    border-bottom: 0;
+  }
+  .home-catalog-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--border);
+    background: var(--bg-card-hover);
+  }
+  .home-catalog-card:active {
+    background: var(--bg-card-hover);
+  }
+  .home-catalog-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+  }
+  .home-catalog-card-copy {
+    gap: 2px;
+  }
+  .home-catalog-card-meta {
+    font-size: 0.66rem !important;
+    line-height: 1.2;
+  }
+  .home-catalog-card-copy strong {
+    font-size: 0.96rem;
+    line-height: 1.3;
+  }
+  .home-catalog-card-desc {
+    display: none;
+  }
+  .home-catalog-tags {
+    margin-top: 2px;
+    font-size: 0.76rem !important;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .home-catalog-card-arrow {
+    margin-top: 0;
+    color: var(--text-3);
+  }
+
   .mobile-scroll-stack {
     display: flex !important;
     flex-direction: column !important;
@@ -89,12 +159,6 @@
     margin-bottom: 18px;
   }
   .home-catalog-link { margin-top: 2px; }
-
-  /* Compact, scannable sticky cards so 1 card fills screen cleanly without clipping */
-  .home-catalog-card {
-    min-height: 164px;
-    padding: 20px 18px;
-  }
 
   .catalog-overview { padding: 36px 0 48px; }
   .catalog-section-card {
