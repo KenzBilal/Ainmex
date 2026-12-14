@@ -304,6 +304,13 @@
     position: relative;
   }
 
+  /* Higher-specificity override after .mobile-scroll-stack so old 9-card stack stays hidden on mobile */
+  .testimonials-desktop-only,
+  .mobile-scroll-stack.testimonials-grid,
+  .testimonials-grid {
+    display: none !important;
+  }
+
   .mobile-stack-marker {
     height: 112px;
     width: 100%;

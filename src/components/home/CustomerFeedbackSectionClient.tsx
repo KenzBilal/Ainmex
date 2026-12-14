@@ -208,28 +208,30 @@ export default function CustomerFeedbackSectionClient() {
         </div>
 
         {/* Desktop (>= 768px): 3-column bento grid untouched */}
-        <MobileScrollStack className="testimonials-grid" label="Customer testimonials">
-          {testimonials.map(({ handle, quote }, index) => (
-            <article
-              key={handle}
-              className={`testimonial-card ${getCardVariant(index, testimonials.length)}`}
-            >
-              <div className="testimonial-card-topline">
-                <Quote size={20} aria-hidden="true" />
-                <span>
-                  {String(index + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
-                </span>
-              </div>
-              <blockquote>{quote}</blockquote>
-              <footer>
-                <span className="testimonial-avatar" aria-hidden="true">
-                  {handle.slice(1, 2).toUpperCase()}
-                </span>
-                <cite>{handle}</cite>
-              </footer>
-            </article>
-          ))}
-        </MobileScrollStack>
+        <div className="testimonials-desktop-only">
+          <MobileScrollStack className="testimonials-grid" label="Customer testimonials">
+            {testimonials.map(({ handle, quote }, index) => (
+              <article
+                key={handle}
+                className={`testimonial-card ${getCardVariant(index, testimonials.length)}`}
+              >
+                <div className="testimonial-card-topline">
+                  <Quote size={20} aria-hidden="true" />
+                  <span>
+                    {String(index + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+                  </span>
+                </div>
+                <blockquote>{quote}</blockquote>
+                <footer>
+                  <span className="testimonial-avatar" aria-hidden="true">
+                    {handle.slice(1, 2).toUpperCase()}
+                  </span>
+                  <cite>{handle}</cite>
+                </footer>
+              </article>
+            ))}
+          </MobileScrollStack>
+        </div>
 
         <div className="testimonials-cta">
           <p>Start a conversation with our team.</p>
