@@ -1,4 +1,10 @@
 /* ── Mobile Vertical Sticky Scroll Stack (< 768px) ──────────── */
+@media (min-width: 768px) {
+  .testimonials-mobile-stage {
+    display: none !important;
+  }
+}
+
 @media (max-width: 767px) {
   /* Lock top bar solid opaque — zero scroll content bleed-through */
   .site-navbar,
@@ -84,6 +90,211 @@
   .home-catalog-card-arrow {
     margin-top: 0;
     color: var(--text-3);
+  }
+
+  /* ── Creative Mobile Client Perspectives Stage (no scroll wall, no swipe) ── */
+  .testimonials-grid {
+    display: none !important;
+  }
+  .testimonials-mobile-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .feedback-deck-wrap {
+    position: relative;
+    padding-bottom: 14px;
+  }
+  .feedback-deck-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 40px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--bg-2);
+    pointer-events: none;
+  }
+  .feedback-deck-layer-back {
+    left: 18px;
+    right: 18px;
+    bottom: 0;
+    opacity: 0.65;
+  }
+  .feedback-deck-layer-mid {
+    left: 9px;
+    right: 9px;
+    bottom: 7px;
+    background: var(--bg-card);
+  }
+  .feedback-active-card {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    padding: 20px 18px 18px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-2);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-md);
+  }
+  .feedback-card-rail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--border);
+  }
+  .feedback-card-rail-fill {
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    background: var(--brand);
+  }
+  .feedback-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .feedback-quote-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--brand-tint);
+    color: var(--brand);
+  }
+  .feedback-step-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .feedback-step-counter {
+    margin-right: 4px;
+    font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .feedback-nav-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-2);
+    color: var(--text-1);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .feedback-nav-btn:active {
+    background: var(--brand-tint);
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+  .feedback-quote-viewport {
+    min-height: 166px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .feedback-quote-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 166px;
+    gap: 16px;
+  }
+  .feedback-quote-slide blockquote {
+    margin: 0;
+    font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--text-1);
+    letter-spacing: -0.01em;
+  }
+  .feedback-card-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .feedback-author-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .feedback-author-meta strong {
+    font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--text-1);
+    line-height: 1.2;
+  }
+  .feedback-author-meta cite {
+    font-size: 0.75rem;
+    font-style: normal;
+    color: var(--text-3);
+  }
+
+  /* Balanced 3x3 Voice Selector Matrix */
+  .feedback-voice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .feedback-voice-chip {
+    position: relative;
+    overflow: hidden;
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-2);
+    cursor: pointer;
+    text-align: left;
+  }
+  .feedback-voice-chip.is-active {
+    border-color: var(--brand-fill);
+    color: #ffffff;
+  }
+  .feedback-voice-chip-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--brand-fill);
+    border-radius: inherit;
+    z-index: 0;
+  }
+  .feedback-voice-chip-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .feedback-voice-num {
+    font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    opacity: 0.65;
+    font-variant-numeric: tabular-nums;
+  }
+  .feedback-voice-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .mobile-scroll-stack {
