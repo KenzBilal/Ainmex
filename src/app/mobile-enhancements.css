@@ -12,6 +12,9 @@
   .site-navbar.is-scrolled {
     box-shadow: var(--shadow-md);
   }
+  .navbar-scroll-progress {
+    display: none;
+  }
 
   .mobile-scroll-stack {
     display: flex !important;
