@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, ClipboardList, SearchCheck, Send } from "lucide-react";
 import CustomerFeedbackSectionClient from "@/components/home/CustomerFeedbackSectionClient";
 import LocationSectionClient from "@/components/home/LocationSectionClient";
-import { useIsMobileViewport } from "@/lib/useMediaQuery";
+import MobileScrollStack from "@/components/ui/MobileScrollStack";
 
 const sourcingSteps = [
   {
@@ -32,7 +32,6 @@ const sourcingSteps = [
 export function SourcingProcess() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -60,11 +59,11 @@ export function SourcingProcess() {
           <div className="sourcing-connector-track" aria-hidden="true">
             <motion.div
               className="sourcing-connector-fill"
-              style={reduceMotion || isMobile ? { scaleX: 1 } : { scaleX: lineScale }}
+              style={reduceMotion ? { scaleX: 1 } : { scaleX: lineScale }}
             />
           </div>
 
-          <div className="sourcing-steps-grid" role="region" aria-label="Sourcing process steps">
+          <MobileScrollStack className="sourcing-steps-grid" label="Sourcing process steps">
             {sourcingSteps.map(({ number, icon: Icon, title, description }) => (
               <article key={number} className="sourcing-step-card">
                 <div className="sourcing-step-topline">
@@ -73,13 +72,11 @@ export function SourcingProcess() {
                   </span>
                   <span className="sourcing-step-number">{number}</span>
                 </div>
-                <div className="sourcing-step-body">
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
+                <h3>{title}</h3>
+                <p>{description}</p>
               </article>
             ))}
-          </div>
+          </MobileScrollStack>
         </div>
 
         <div className="sourcing-process-cta">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Target, Eye, Shield, Handshake, Star, Users, ArrowRight } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
 import AboutStats from "./AboutStats";
+import MobileScrollStack from "@/components/ui/MobileScrollStack";
 import { BlurFade } from "@/components/magicui/blur-fade";
 
 export const metadata: Metadata = {
@@ -130,7 +131,7 @@ export default function AboutPage() {
             <p className="section-subtitle">Our values, applied to every enquiry and every delivery.</p>
           </div>
 
-          <div className="values-grid" role="region" aria-label="AINMEX values">
+          <MobileScrollStack className="values-grid" label="AINMEX values">
             {values.map((v) => (
               <article key={v.title} className="card value-card">
                 <div className="service-card-topline">
@@ -143,7 +144,7 @@ export default function AboutPage() {
                 <p>{v.body}</p>
               </article>
             ))}
-          </div>
+          </MobileScrollStack>
         </div>
       </section>
 

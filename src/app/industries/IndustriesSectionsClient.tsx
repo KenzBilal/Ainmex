@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, CheckCircle2, Layers3, ShieldCheck } from "lucide-react";
 import { NumberTicker } from "@/components/magicui/number-ticker";
-import { useIsMobileViewport } from "@/lib/useMediaQuery";
 
 type HeroStat = {
   value: number;
@@ -36,8 +35,6 @@ const sectorStandards = [
 export function IndustriesHero({ stats }: { stats: HeroStat[] }) {
   const heroRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
-  const disableParallax = Boolean(reduceMotion) || isMobile;
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -52,11 +49,11 @@ export function IndustriesHero({ stats }: { stats: HeroStat[] }) {
     <section ref={heroRef} className="industries-hero" aria-labelledby="industries-hero-title">
       <motion.div
         className="site-container industries-hero-inner"
-        style={disableParallax ? undefined : { opacity: heroOpacity }}
+        style={reduceMotion ? undefined : { opacity: heroOpacity }}
       >
         <motion.div
           className="industries-hero-copy"
-          style={disableParallax ? undefined : { y: copyY }}
+          style={reduceMotion ? undefined : { y: copyY }}
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -97,7 +94,7 @@ export function IndustriesHero({ stats }: { stats: HeroStat[] }) {
         <motion.div
           className="industries-hero-metrics"
           aria-label="AINMEX sector coverage summary"
-          style={disableParallax ? undefined : { y: metricsY }}
+          style={reduceMotion ? undefined : { y: metricsY }}
           initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
@@ -128,8 +125,6 @@ export function IndustriesHero({ stats }: { stats: HeroStat[] }) {
 export function IndustriesStandardsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
-  const disableParallax = Boolean(reduceMotion) || isMobile;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -163,7 +158,7 @@ export function IndustriesStandardsSection() {
             <motion.article
               key={item.title}
               className="industries-standard-card"
-              style={disableParallax ? undefined : { y: index === 1 ? middleOffset : outerOffset }}
+              style={reduceMotion ? undefined : { y: index === 1 ? middleOffset : outerOffset }}
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -186,8 +181,6 @@ export function IndustriesStandardsSection() {
 export function IndustriesCtaSection() {
   const ctaRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
-  const disableParallax = Boolean(reduceMotion) || isMobile;
   const { scrollYProgress } = useScroll({
     target: ctaRef,
     offset: ["start end", "center center"],
@@ -200,7 +193,7 @@ export function IndustriesCtaSection() {
       <div className="site-container">
         <motion.div
           className="industries-cta-banner"
-          style={disableParallax ? undefined : { scale: bannerScale }}
+          style={reduceMotion ? undefined : { scale: bannerScale }}
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}

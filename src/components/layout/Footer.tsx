@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronDown, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { categories } from "@/data/categories";
 
 const companyLinks = [
@@ -16,12 +15,6 @@ const companyLinks = [
 ];
 
 export default function Footer() {
-  const [openGroup, setOpenGroup] = useState<"company" | "catalog" | null>(null);
-
-  const toggleGroup = (group: "company" | "catalog") => {
-    setOpenGroup((prev) => (prev === group ? null : group));
-  };
-
   return (
     <footer className="site-footer">
       <div className="footer-cta">
@@ -51,17 +44,8 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className={`footer-company-column footer-accordion-col ${openGroup === "company" ? "is-open" : ""}`}>
-            <p className="footer-column-title hidden md:block">Company</p>
-            <button
-              type="button"
-              className="footer-accordion-trigger md:hidden"
-              aria-expanded={openGroup === "company"}
-              onClick={() => toggleGroup("company")}
-            >
-              <span>Company ({companyLinks.length})</span>
-              <ChevronDown size={16} aria-hidden="true" className="footer-accordion-chevron" />
-            </button>
+          <div className="footer-company-column">
+            <p className="footer-column-title">Company</p>
             <ul className="footer-links-list">
               {companyLinks.map((link) => (
                 <li key={link.href}>
@@ -71,17 +55,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className={`footer-catalog-column footer-accordion-col ${openGroup === "catalog" ? "is-open" : ""}`}>
-            <p className="footer-column-title hidden md:block">Catalog</p>
-            <button
-              type="button"
-              className="footer-accordion-trigger md:hidden"
-              aria-expanded={openGroup === "catalog"}
-              onClick={() => toggleGroup("catalog")}
-            >
-              <span>Catalog ({categories.length})</span>
-              <ChevronDown size={16} aria-hidden="true" className="footer-accordion-chevron" />
-            </button>
+          <div className="footer-catalog-column">
+            <p className="footer-column-title">Catalog</p>
             <ul className="footer-links-list">
               {categories.map((cat) => (
                 <li key={cat.slug}>

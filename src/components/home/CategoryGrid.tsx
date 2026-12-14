@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Cog, Cpu, Droplets, HardHat, ShieldCheck, Zap } from "lucide-react";
 import { categories } from "@/data/categories";
+import MobileScrollStack from "@/components/ui/MobileScrollStack";
 
 const categoryIcons = { Zap, Cog, Cpu, HardHat, Droplets, ShieldCheck };
 
@@ -30,7 +31,7 @@ export default function CatalogCategoriesSection() {
           </Link>
         </motion.div>
 
-        <div className="home-catalog-grid" role="region" aria-label="Browse product categories">
+        <MobileScrollStack className="home-catalog-grid" label="Browse product categories">
           {categories.map((category, index) => {
             const Icon = categoryIcons[category.icon as keyof typeof categoryIcons];
 
@@ -49,7 +50,7 @@ export default function CatalogCategoriesSection() {
               </Link>
             );
           })}
-        </div>
+        </MobileScrollStack>
       </div>
     </section>
   );

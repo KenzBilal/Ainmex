@@ -15,7 +15,6 @@ import {
   Droplets,
   UtensilsCrossed,
 } from "lucide-react";
-import { useIsMobileViewport } from "@/lib/useMediaQuery";
 
 const industryItems = [
   { icon: Factory, label: "Manufacturing", slug: "manufacturing" },
@@ -31,8 +30,6 @@ const industryItems = [
 export default function AboutIndustriesSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
-  const disableParallax = Boolean(reduceMotion) || isMobile;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -54,7 +51,7 @@ export default function AboutIndustriesSection() {
           <motion.div
             className="home-about-card-media"
             aria-hidden="true"
-            style={disableParallax ? undefined : { y: imageY }}
+            style={reduceMotion ? undefined : { y: imageY }}
           >
             <Image
               src="/home/ainmex-building.jpg"

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { NumberTicker } from "@/components/magicui/number-ticker";
-import { useIsMobileViewport } from "@/lib/useMediaQuery";
 
 export type PageHeroMetric = {
   value: number;
@@ -34,8 +33,6 @@ export default function PageHero({
 }: PageHeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
-  const disableParallax = Boolean(reduceMotion) || isMobile;
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -51,7 +48,7 @@ export default function PageHero({
       <div className={`site-container page-hero-inner ${hasMetrics ? "has-metrics" : ""}`}>
         <motion.div
           className="page-hero-copy"
-          style={disableParallax ? undefined : { y: copyY }}
+          style={reduceMotion ? undefined : { y: copyY }}
           initial={reduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
@@ -78,7 +75,7 @@ export default function PageHero({
         {hasMetrics && metrics && (
           <motion.div
             className="industries-hero-metrics"
-            style={disableParallax ? undefined : { y: metricsY }}
+            style={reduceMotion ? undefined : { y: metricsY }}
             initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.48, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
