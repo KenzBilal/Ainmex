@@ -83,10 +83,18 @@ export default function ProductCatalogue() {
           {groups.length ? (
             <CategoryGrid items={groups} actions />
           ) : (
-            <p>
-              No matching categories. Try a product family or check the
-              manufacturers below.
-            </p>
+            <div className="missing">
+              <p>
+                No matching categories. Check the manufacturer list or send the
+                part reference to our sourcing team.
+              </p>
+              <Link
+                className="lineLink"
+                href={enquiry({ item: query.trim().slice(0, 90) })}
+              >
+                Request a part lookup <ArrowUpRight />
+              </Link>
+            </div>
           )}
         </section>
         <section id="brands-directory" className="directoryList">

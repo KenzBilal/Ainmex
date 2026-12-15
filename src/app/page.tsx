@@ -1,4 +1,8 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import Hero from "@/components/home/Hero";
+import Scope from "@/components/home/Scope";
 import CategoryGrid from "@/components/home/CategoryGrid";
 import BrandsStrip from "@/components/home/BrandsStrip";
 import AboutIndustries from "@/components/home/AboutIndustries";
@@ -6,42 +10,47 @@ import BuyerFaqSection from "@/components/home/BuyerFaqSection";
 import { Location, SectionTitle } from "@/components/layout/PageHero";
 import { Process } from "./services/ServicesContent";
 import { categories } from "@/data/categories";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <BrandsStrip />
+      <Scope />
       <section className="wrap pad" id="categories">
         <SectionTitle
           label="Product catalogue"
           title="What we source"
           href="/products"
-          action="Browse catalogue"
+          action="All products"
         />
         <CategoryGrid items={categories} />
       </section>
-      <AboutIndustries />
-      <section className="wrap split pad story">
-        <div>
-          <div className="tag">About AINMEX</div>
-          <h2>
-            One sourcing team in Dubai<em>.</em>
-          </h2>
-        </div>
-        <div>
-          <p>
-            Replacing a failed drive starts with a model code. Equipping a new
-            facility might start with hundreds of line items. Our independent
-            sourcing team helps you check the specification, compare supply
-            options and plan delivery for either job.
-          </p>
-          <Link href="/about" className="lineLink">
-            About our company <ArrowUpRight />
-          </Link>
+      <BrandsStrip />
+      <section className="companyBand ink">
+        <div className="wrap pad split">
+          <div>
+            <div className="tag">About AINMEX</div>
+            <h2>Connecting industries without limits.</h2>
+            <p>
+              We’re an independent industrial supplier in Al Twar, Dubai. Our
+              team works with maintenance engineers, contractors and procurement
+              teams to source parts against a model number, a drawing or an
+              entire project schedule.
+            </p>
+            <Link href="/about" className="lineLink">
+              Meet AINMEX <ArrowRight />
+            </Link>
+          </div>
+          <div className="companyImage">
+            <Image
+              src="/home/ainmex-building.jpg"
+              alt="AINMEX branding on a glass façade"
+              fill
+              sizes="(max-width:760px) 95vw,40vw"
+            />
+          </div>
         </div>
       </section>
+      <AboutIndustries />
       <Process compact />
       <BuyerFaqSection />
       <Location />

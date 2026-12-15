@@ -1,120 +1,139 @@
 "use client";
-import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
-import { number, quote } from "@/lib/links";
-const slides = [
+import { useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ArrowDown,
+  Plus,
+} from "lucide-react";
+import { number } from "@/lib/links";
+import PartFinder from "./PartFinder";
+
+const scenes = [
   {
-    image: "refinery",
-    first: "Industrial equipment",
-    second: "& spare parts",
-    body: "AINMEX sources electrical, mechanical and automation components from Dubai for industrial operations worldwide.",
-    link: "/products",
-    action: "Explore products",
-    caption: "Oil & Gas",
-    sector: "oil-gas",
+    photo: "/industrial-supply.webp",
+    label: "Oil & Gas",
+    alt: "Illustration of a pipeline valve against the Dubai skyline",
+    slug: "oil-gas",
+    spot: "Valves",
+    category: "mechanical-components",
+    x: 50,
+    y: 50,
   },
   {
-    image: "control-room",
-    first: "Automation",
-    second: "& control systems",
-    body: "Source PLCs, drives and operator interfaces for a new production line or a replacement inside an existing panel.",
-    link: "/products/automation-control",
-    action: "Explore automation",
-    caption: "Manufacturing",
-    sector: "manufacturing",
+    photo: "/hero-control-room.jpg",
+    label: "Manufacturing",
+    alt: "Industrial control cabinets",
+    slug: "manufacturing",
+    spot: "PLCs",
+    category: "automation-control",
+    x: 64,
+    y: 42,
   },
   {
-    image: "port",
-    first: "Global sourcing",
-    second: "from Dubai",
-    body: "Bring your equipment list, quantities and delivery port to one team for sourcing, quotation and dispatch planning.",
-    link: "/services",
-    action: "Explore services",
-    caption: "Marine",
-    sector: "marine",
+    photo: "/hero-port.jpg",
+    label: "Marine",
+    alt: "Container terminal at sunset",
+    slug: "marine",
+    spot: "Switchgear",
+    category: "electrical-solutions",
+    x: 54,
+    y: 53,
   },
 ];
 export default function Hero() {
-  const [index, setIndex] = useState(0);
-  const start = useRef(0);
-  const slide = slides[index];
-  function move(n: number) {
-    setIndex((i) => (i + n + slides.length) % slides.length);
+  const [index, select] = useState(0);
+  const start = useRef({ x: 0, y: 0 });
+  const scene = scenes[index];
+  function move(delta: number) {
+    select((i) => (i + delta + scenes.length) % scenes.length);
   }
   return (
-    <section
-      className="hero ink"
-      aria-label="Industrial supply"
-      aria-roledescription="carousel"
-      onTouchStart={(e) => {
-        start.current = e.touches[0].clientX;
-      }}
-      onTouchEnd={(e) => {
-        const dx = e.changedTouches[0].clientX - start.current;
-        if (Math.abs(dx) > 70) move(dx < 0 ? 1 : -1);
-      }}
-    >
-      <div className="photo">
-        {slides.map((s, i) => (
-          <Image
-            key={s.image}
-            src={"/hero-" + s.image + ".jpg"}
-            alt=""
-            fill
-            preload={i === 0}
-            sizes="100vw"
-            className={index === i ? "shown" : ""}
-          />
-        ))}
-      </div>
-      <div className="wrap heroInner">
-        <div className="heroText">
-          <div className="tag">
-            <MapPin size={16} />
-            Dubai, United Arab Emirates
-          </div>
-          <div aria-live="polite" aria-atomic="true">
-            <div key={index} className="enter">
-              <h1>
-                {slide.first}
-                <br />
-                {slide.second}
-                <em>.</em>
-              </h1>
-              <p>{slide.body}</p>
-            </div>
-          </div>
-          <div className="actions">
-            <Link href={quote} className="btn">
-              Request a quote <ArrowUpRight />
+    <section className="panorama" aria-label="AINMEX industrial supply">
+      <div className="wrap">
+        <div className="pitch">
+          <div className="tag">Industrial equipment &amp; spare parts</div>
+          <h1>
+            Industrial sourcing
+            <br />
+            <span>from Dubai.</span>
+          </h1>
+          <p>
+            AINMEX sources industrial components for maintenance teams and
+            contractors worldwide, from a single spare to a full project list.
+          </p>
+          <PartFinder />
+          <div className="pitchLinks">
+            <Link href="/products">
+              Browse catalogue <ArrowRight />
             </Link>
-            <Link href={slide.link} className="btn outline">
-              {slide.action}
-              <ArrowRight />
-            </Link>
+            <a href="#process">
+              How it works <ArrowDown />
+            </a>
           </div>
         </div>
-        <div className="row spread heroEnd">
-          <div className="row pager">
-            <button aria-label="Previous slide" onClick={() => move(-1)}>
-              <ArrowLeft />
-            </button>
-            <button aria-label="Next slide" onClick={() => move(1)}>
-              <ArrowRight />
-            </button>
-            <span>{number(index + 1)}</span>
-            <div className="rail">
-              <i style={{ transform: "translateX(" + index * 100 + "%)" }} />
-            </div>
-            <span>{number(slides.length)}</span>
+      </div>
+      <div
+        className="scenes"
+        role="region"
+        aria-label="Industries"
+        aria-roledescription="carousel"
+        onTouchStart={(e) => {
+          start.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }}
+        onTouchEnd={(e) => {
+          const dx = e.changedTouches[0].clientX - start.current.x;
+          const dy = e.changedTouches[0].clientY - start.current.y;
+          if (Math.abs(dx) > Math.max(60, Math.abs(dy))) move(dx < 0 ? 1 : -1);
+        }}
+      >
+        <div className="frame">
+          <div className="parallax">
+            {scenes.map((s, i) => (
+              <Image
+                key={s.slug}
+                alt={s.alt}
+                aria-hidden={i !== index}
+                src={s.photo}
+                fill
+                preload={i === 0}
+                sizes="(max-width: 800px) 100vw, 57vw"
+                className={i === index ? "active" : ""}
+              />
+            ))}
           </div>
-          <Link href={"/industries#" + slide.sector} className="row caption">
-            <i />
-            {slide.caption}
-            <ArrowUpRight size={16} />
+          <Link
+            className="callout"
+            key={index}
+            href={"/products/" + scene.category}
+            style={{ left: scene.x + "%", top: scene.y + "%" }}
+          >
+            <span>
+              <Plus size={17} />
+            </span>
+            <b>
+              {scene.spot}
+              <ArrowUpRight size={15} />
+            </b>
           </Link>
+          <div className="sceneNav">
+            <Link aria-live="polite" href={"/industries#" + scene.slug}>
+              <small>{number(index + 1)} / 03</small>
+              {scene.label}
+              <ArrowUpRight size={18} />
+            </Link>
+            <div>
+              <button aria-label="Previous slide" onClick={() => move(-1)}>
+                <ArrowLeft />
+              </button>
+              <button aria-label="Next slide" onClick={() => move(1)}>
+                <ArrowRight />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

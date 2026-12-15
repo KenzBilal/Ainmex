@@ -5,7 +5,8 @@ import { categories, getCategoryBySlug } from "@/data/categories";
 import { industries } from "@/data/industries";
 import { categoryBrandMap, specifications } from "@/data/specifications";
 import { enquiry, number } from "@/lib/links";
-import Diagram from "@/components/home/Diagram";
+import ProductView from "../ProductView";
+import { AddPart } from "@/components/QuoteList";
 import { SectionTitle } from "@/components/layout/PageHero";
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -28,7 +29,7 @@ export default async function CategoryPage({ params }: Props) {
   const category = c.name;
   return (
     <>
-      <section className="ink">
+      <section className="productTitle">
         <div className="wrap split detail pad">
           <div className="enter">
             <Link className="row" href="/products">
@@ -44,25 +45,25 @@ export default async function CategoryPage({ params }: Props) {
               Request a quote <ArrowUpRight />
             </Link>
           </div>
-          <div className="blueprint">
-            <Diagram slug={slug} />
-          </div>
+          <ProductView slug={slug} />
         </div>
       </section>
       <div className="wrap pad">
         <SectionTitle label="Quote preparation" title="What to specify" />
         <p>
-          Choose an item to start a quote with the product and category filled
-          in.
+          Select an item for a single enquiry or add several to your parts list.
         </p>
         <div className="specs">
           {c.items.map((item, i) => (
-            <Link key={item} href={enquiry({ category, item })}>
-              <small>{number(i + 1)}</small>
-              <strong>{item}</strong>
-              <span>{specifications[slug][i]}</span>
-              <ArrowUpRight />
-            </Link>
+            <div className="specRow" key={item}>
+              <Link href={enquiry({ category, item })}>
+                <small>{number(i + 1)}</small>
+                <strong>{item}</strong>
+                <span>{specifications[slug][i]}</span>
+                <ArrowUpRight />
+              </Link>
+              <AddPart item={item} />
+            </div>
           ))}
         </div>
       </div>

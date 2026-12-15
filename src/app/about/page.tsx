@@ -25,10 +25,10 @@ export default function About() {
   return (
     <>
       <PageHero
-        label="About us"
+        label="Al Twar · Dubai, UAE"
         title="About AINMEX"
         description="An independent industrial supply company in Dubai, helping maintenance teams, contractors and procurement departments source equipment and spare parts."
-        photo="/hero-port.jpg"
+        photo="/home/ainmex-building.jpg"
       />
       <section className="wrap pad">
         <div className="split profile">
@@ -75,6 +75,7 @@ export default function About() {
           <SectionTitle label="Working together" title="Our commitments" />
           <div className="commitments">
             <div>
+              <span>01</span>
               <h3>Accuracy</h3>
               <p>
                 Start with the exact model and revision. Make any differences
@@ -82,6 +83,7 @@ export default function About() {
               </p>
             </div>
             <div>
+              <span>02</span>
               <h3>Transparency</h3>
               <p>
                 Separate estimates from confirmed terms so your team can plan
@@ -89,6 +91,7 @@ export default function About() {
               </p>
             </div>
             <div>
+              <span>03</span>
               <h3>Partnership</h3>
               <p>
                 Understand the equipment and deadlines behind each request, from

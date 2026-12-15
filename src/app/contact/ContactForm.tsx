@@ -2,6 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { ArrowRight, Copy, Mail, MessageCircle } from "lucide-react";
+import { useParts, ListSummary } from "@/components/QuoteList";
 import { email, whatsapp } from "@/lib/links";
 
 const subjects = [
@@ -40,7 +41,8 @@ export default function ContactForm() {
   );
 }
 function Draft({ subject, context }: { subject: string; context: string[] }) {
-  const [draft, setDraft] = useState({ body: "", subject: "" });
+  const parts = useParts();
+  const [draft, setDraft] = useState({ body: "", subject: "", parts: "" });
   const [feedback, setFeedback] = useState("");
   const preview = useRef<HTMLTextAreaElement>(null);
   const body = encodeURIComponent(draft.body);
@@ -48,7 +50,7 @@ function Draft({ subject, context }: { subject: string; context: string[] }) {
     <>
       <form
         onChange={() => {
-          setDraft({ body: "", subject: "" });
+          setDraft({ body: "", subject: "", parts: "" });
           setFeedback("");
         }}
         onSubmit={(event) => {
@@ -62,6 +64,7 @@ function Draft({ subject, context }: { subject: string; context: string[] }) {
             get("subject"),
             "",
             ...context,
+            ...(parts ? ["Parts list", parts, ""] : []),
             get("message"),
             "",
             get("name"),
@@ -71,7 +74,7 @@ function Draft({ subject, context }: { subject: string; context: string[] }) {
           ]
             .join("\n")
             .trim();
-          setDraft({ body: message, subject: get("subject") });
+          setDraft({ body: message, subject: get("subject"), parts });
           requestAnimationFrame(() => preview.current?.focus());
         }}
       >
@@ -120,6 +123,7 @@ function Draft({ subject, context }: { subject: string; context: string[] }) {
             ))}
           </div>
         )}
+        <ListSummary />
         <label>
           Requirement
           <textarea
@@ -141,7 +145,7 @@ function Draft({ subject, context }: { subject: string; context: string[] }) {
           Review draft <ArrowRight />
         </button>
       </form>
-      {draft.body && (
+      {draft.body && draft.parts === parts && (
         <section className="preview">
           <label>
             Your draft · unsent

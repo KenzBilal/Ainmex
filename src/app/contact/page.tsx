@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Suspense } from "react";
 import { Mail, MessageCircle, Phone, MapPin } from "lucide-react";
 import { email, maps, whatsapp } from "@/lib/links";
@@ -39,6 +40,14 @@ export default function ContactPage() {
             <br />
             Al Twar 1, Dubai, UAE
           </a>
+          <div className="deskPhoto">
+            <Image
+              src="/hero-port.jpg"
+              alt="Shipping terminal at sunset"
+              fill
+              sizes="40vw"
+            />
+          </div>
         </div>
       </div>
       <div id="enquiry" className="formBox">

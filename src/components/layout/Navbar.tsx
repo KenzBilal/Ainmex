@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useRef, useState, useEffect } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X, Moon, Sun } from "lucide-react";
+import { PartsButton } from "@/components/QuoteList";
+import { ProductArt } from "@/components/home/CategoryGrid";
 import { categories } from "@/data/categories";
 import { pages, quote, enquiry } from "@/lib/links";
 
@@ -103,7 +105,11 @@ export default function Navbar() {
                         href={"/products/" + c.slug}
                         onClick={() => setExpanded(false)}
                       >
-                        {c.name}
+                        <ProductArt slug={c.slug} />
+                        <span>
+                          {c.name}
+                          <small>{c.items.slice(0, 2).join(" · ")}</small>
+                        </span>
                         <ArrowUpRight size={16} />
                       </Link>
                     ))}
@@ -120,6 +126,7 @@ export default function Navbar() {
             )}
           </nav>
           <div className="row navTools">
+            <PartsButton />
             <button
               className="mode"
               aria-label="Toggle light and dark theme"

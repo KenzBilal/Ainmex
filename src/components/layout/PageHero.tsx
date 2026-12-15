@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { maps, mapQuery } from "@/lib/links";
+import OfficeMap from "./OfficeMap";
+import { maps } from "@/lib/links";
 export default function PageHero({
   label,
   title,
@@ -14,14 +15,16 @@ export default function PageHero({
   photo: string;
 }) {
   return (
-    <section className="ink intro">
-      <Image
-        fill
-        src={photo}
-        alt=""
-        sizes="(max-width: 760px) 100vw,60vw"
-        preload
-      />
+    <section className="intro">
+      <div className="introFrame">
+        <Image
+          fill
+          src={photo}
+          alt=""
+          sizes="(max-width: 760px) 100vw,60vw"
+          preload
+        />
+      </div>
       <div className="wrap">
         <div className="enter">
           <div className="tag">{label}</div>
@@ -56,12 +59,7 @@ export function Location() {
             Get directions <ArrowUpRight />
           </a>
         </div>
-        <iframe
-          src={"https://www.google.com/maps?q=" + mapQuery + "&output=embed"}
-          title="Union Co-op in Al Twar 1, Dubai"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        <OfficeMap />
       </div>
     </section>
   );

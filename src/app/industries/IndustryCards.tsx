@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import CategoryFilter from "@/components/ui/CategoryFilter";
 import { getCategoryBySlug } from "@/data/categories";
+import Image from "next/image";
+import { sectorPhotos, sectorPrompts } from "@/data/sectors";
 import { industries } from "@/data/industries";
 import { enquiry } from "@/lib/links";
 const icons = {
@@ -43,13 +45,25 @@ export default function IndustryCards() {
         const choice = getCategoryBySlug(category);
         return (
           <article id={i.slug} key={i.id} className="industry">
-            <div>
-              <Icon size={31} />
-              <h2>{i.name}</h2>
+            <div className="sectorShot">
+              <Image
+                sizes="(max-width: 760px) 90vw, 33vw"
+                src={sectorPhotos[i.slug]}
+                fill
+                alt=""
+              />
+              <h2>
+                <Icon size={25} />
+                {i.name}
+              </h2>
             </div>
             <div>
               <h3>{i.description}</h3>
               <p>{i.details}</p>
+              <div className="prompt">
+                <strong>Include in your enquiry</strong>
+                {sectorPrompts[i.slug]}
+              </div>
               <div className="chips">
                 {i.relatedCategories.map((slug) => (
                   <Link key={slug} href={"/products/" + slug}>

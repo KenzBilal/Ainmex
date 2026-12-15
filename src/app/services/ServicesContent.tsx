@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -73,10 +73,43 @@ const stages = [
 ];
 export function Process({ compact = false }: { compact?: boolean }) {
   const [active, set] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
+  const items = useRef<(HTMLDivElement | null)[]>([]);
   const stage = stages[active];
-  const Icon = stage.icon;
+  useEffect(() => {
+    const list = track.current;
+    if (!list) return;
+    const mq = window.matchMedia(
+      "(min-width: 901px) and (prefers-reduced-motion: no-preference)",
+    );
+    let frame = 0;
+    function sync() {
+      frame = 0;
+      if (!mq.matches) return;
+      const y = window.innerHeight * 0.52;
+      let nearest = 0;
+      items.current.forEach((node, i) => {
+        if (node && node.getBoundingClientRect().top <= y) nearest = i;
+      });
+      set(nearest);
+    }
+    function scroll() {
+      if (!frame) frame = requestAnimationFrame(sync);
+    }
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  function select(i: number) {
+    set(i);
+    if (window.innerWidth > 900) {
+      items.current[i]?.scrollIntoView({ block: "center" });
+    }
+  }
   return (
-    <section id="process" className="tint">
+    <section className="tint" id="process">
       <div className="wrap pad">
         <SectionTitle
           label="Sourcing process"
@@ -84,37 +117,61 @@ export function Process({ compact = false }: { compact?: boolean }) {
           href={compact ? "/services" : quote}
           action={compact ? "Our services" : "Request a quote"}
         />
-        <div className="steps">
-          {stages.map((s, i) => (
-            <button
-              key={s.action}
-              aria-pressed={i === active}
-              aria-controls="stage"
-              onClick={() => set(i)}
-            >
-              <small>{number(i + 1)}</small>
-              {s.action}
-            </button>
-          ))}
-        </div>
-        <div id="stage" className="stage ink" aria-live="polite">
-          <div key={active} className="enter split">
-            <div>
-              <Icon size={38} />
+        <div className="journey">
+          <div className="stage ink" id="stage">
+            <div className="steps">
+              {stages.map((s, i) => (
+                <button
+                  aria-label={s.action}
+                  aria-pressed={active === i}
+                  key={s.action}
+                  onClick={() => select(i)}
+                >
+                  <s.icon />
+                  <small>{s.action}</small>
+                </button>
+              ))}
+            </div>
+            <div className="routeLine">
+              <i style={{ transform: "scaleX(" + active / 3 + ")" }} />
+            </div>
+            <div key={active} className="enter">
+              <span className="stageNumber">
+                Step {number(active + 1)} / 04
+              </span>
               <h3>{stage.title}</h3>
               <p>{stage.body}</p>
             </div>
-            <dl>
-              <dt>You provide</dt>
-              <dd>{stage.buyer}</dd>
-              <dt>AINMEX will</dt>
-              <dd>{stage.team}</dd>
-            </dl>
+            <button
+              className="nextStage"
+              onClick={() => select((active + 1) % stages.length)}
+            >
+              {active === 3 ? "Back to step one" : "Next step"}
+              <ArrowRight size={18} />
+            </button>
           </div>
-          <button onClick={() => set((active + 1) % stages.length)}>
-            {active === stages.length - 1 ? "Back to step one" : "Next step"}
-            <ArrowRight size={17} />
-          </button>
+          <div className="timeline" ref={track}>
+            {stages.map((s, i) => (
+              <div
+                key={s.action}
+                ref={(el) => {
+                  items.current[i] = el;
+                }}
+                className={active === i ? "selected" : ""}
+              >
+                <button onClick={() => select(i)} aria-pressed={active === i}>
+                  <span>{number(i + 1)}</span>
+                  {s.title}
+                </button>
+                <dl>
+                  <dt>You provide</dt>
+                  <dd>{s.buyer}</dd>
+                  <dt>AINMEX will</dt>
+                  <dd>{s.team}</dd>
+                </dl>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
