@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Plus } from "lucide-react";
 
 const faqs = [
   {
@@ -59,7 +59,14 @@ export default function BuyerFaqSection() {
           {faqs.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div key={item.q} className={`home-faq-item ${isOpen ? "is-open" : ""}`}>
+              <motion.div
+                key={item.q}
+                className={`home-faq-item ${isOpen ? "is-open" : ""}`}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.34, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <button
                   type="button"
                   className="home-faq-trigger"
@@ -67,14 +74,33 @@ export default function BuyerFaqSection() {
                   onClick={() => setOpenIndex((prev) => (prev === idx ? -1 : idx))}
                 >
                   <span>{item.q}</span>
-                  <ChevronDown size={18} aria-hidden="true" className="home-faq-chevron" />
+                  <motion.span
+                    className="home-faq-icon"
+                    aria-hidden="true"
+                    animate={reduceMotion ? undefined : { rotate: isOpen ? 45 : 0 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <Plus size={16} />
+                  </motion.span>
                 </button>
-                {isOpen && (
-                  <div className="home-faq-answer">
-                    <p>{item.a}</p>
-                  </div>
-                )}
-              </div>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="content"
+                      initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      style={{ overflow: "hidden" }}
+                    >
+                      <div className="home-faq-answer">
+                        <p>{item.a}</p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             );
           })}
         </div>
