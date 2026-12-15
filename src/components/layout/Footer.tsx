@@ -1,98 +1,76 @@
 "use client";
-
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { categories } from "@/data/categories";
-
-const companyLinks = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Catalog", href: "/products" },
-  { label: "Industries", href: "/industries" },
-  { label: "Contact", href: "/contact" },
-];
-
+import { pages, email, maps, whatsapp, quote, enquiry } from "@/lib/links";
 export default function Footer() {
+  const path = usePathname();
+  const category = categories.find((c) => path === "/products/" + c.slug);
   return (
-    <footer className="site-footer">
-      <div className="footer-cta">
-        <div className="site-container footer-cta-inner">
-          <p className="footer-cta-eyebrow">Start sourcing today</p>
-          <h2>Find the components your operation needs.</h2>
-          <Link href="/contact?subject=Request%20a%20Quote" className="footer-cta-button">
-            Send an Enquiry <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-
-      <div className="site-container footer-content">
-        <div className="footer-grid">
-          <div className="footer-brand-column">
-            <Image
-              src="/logo-light.png"
-              alt="AINMEX"
-              width={178}
-              height={32}
-              className="footer-logo"
-              unoptimized
-            />
-            <p>
-              Industrial sourcing support across electrical, mechanical, automation, construction, oil and gas, and
-              safety categories.
-            </p>
-          </div>
-
-          <div className="footer-company-column">
-            <p className="footer-column-title">Company</p>
-            <ul className="footer-links-list">
-              {companyLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href}>{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="footer-catalog-column">
-            <p className="footer-column-title">Catalog</p>
-            <ul className="footer-links-list">
-              {categories.map((cat) => (
-                <li key={cat.slug}>
-                  <Link href={`/products#${cat.slug}`}>{cat.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="footer-contact-column">
-            <p className="footer-column-title">Contact</p>
-            <div className="footer-contact-details">
-              <a href="tel:+971509232916" className="footer-contact-link">
-                <Phone size={14} aria-hidden="true" /> +971 50 923 2916
-              </a>
-              <a href="mailto:info@ainmex.com" className="footer-contact-link">
-                <Mail size={14} aria-hidden="true" /> info@ainmex.com
-              </a>
-              <p className="footer-contact-address">
-                <MapPin size={14} aria-hidden="true" />
-                <span>
-                  FZ LLC, Union Co-op — 1st Floor
-                  <br />
-                  Al Twar 1, Dubai, UAE
-                </span>
-              </p>
-            </div>
-            <Link href="/contact" className="btn-blue footer-enquire-btn">
-              Enquire Now <ArrowRight size={13} aria-hidden="true" />
+    <footer className="ink">
+      <div className="wrap">
+        {path !== "/contact" && (
+          <div className="endLead spread row">
+            <h2>What do you need to source?</h2>
+            <Link
+              className="btn"
+              href={category ? enquiry({ category: category.name }) : quote}
+            >
+              Request a quote <ArrowUpRight />
             </Link>
           </div>
+        )}
+        <div className="footerGrid">
+          <div>
+            <Link href="/">
+              <Image
+                src="/brand/wordmark-white.png"
+                width={154}
+                height={22}
+                alt="AINMEX"
+                unoptimized
+              />
+            </Link>
+            <p>Industrial equipment and spare parts sourced from Dubai, UAE.</p>
+            <a className="row" href={whatsapp}>
+              <MessageCircle size={18} />
+              WhatsApp
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
+          <div>
+            <h3>Company</h3>
+            {pages.slice(1).map(([label, path]) => (
+              <Link key={path} href={path}>
+                {label}
+              </Link>
+            ))}
+          </div>
+          <div>
+            <h3>Catalogue</h3>
+            {categories.map((c) => (
+              <Link key={c.slug} href={"/products/" + c.slug}>
+                {c.name}
+              </Link>
+            ))}
+            <Link href="/products#brands-directory">Manufacturers</Link>
+          </div>
+          <div>
+            <h3>Dubai office</h3>
+            <a href={"mailto:" + email}>{email}</a>
+            <a href="tel:+971509232916">+971 50 923 2916</a>
+            <a href={maps}>
+              FZ LLC, Union Co-op, 1st Floor
+              <br />
+              Al Twar 1, Dubai, UAE <ArrowUpRight size={15} />
+            </a>
+          </div>
         </div>
-
-        <div className="footer-bottom">
-          <p>© 2026 AINMEX. All rights reserved.</p>
-          <p>Industrial Equipment Supplier · Dubai, UAE</p>
+        <div className="legal row spread">
+          <span>© AINMEX FZ LLC</span>
+          <span>Connecting industries without limits</span>
         </div>
       </div>
     </footer>

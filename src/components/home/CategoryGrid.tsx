@@ -1,56 +1,46 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Cog, Cpu, Droplets, HardHat, ShieldCheck, Zap } from "lucide-react";
-import { categories } from "@/data/categories";
-
-const categoryIcons = { Zap, Cog, Cpu, HardHat, Droplets, ShieldCheck };
-
-export default function CatalogCategoriesSection() {
-  const reduceMotion = useReducedMotion();
-
+import { ArrowUpRight } from "lucide-react";
+import { categories, type Category } from "@/data/categories";
+import { number, enquiry } from "@/lib/links";
+import Diagram from "./Diagram";
+export default function CategoryGrid({
+  items,
+  actions = false,
+}: {
+  items: Category[];
+  actions?: boolean;
+}) {
   return (
-    <section className="home-catalog-section">
-      <div className="site-container">
-        <motion.div
-          className="home-catalog-heading"
-          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div>
-            <span className="section-accent" />
-            <h2 className="section-title">Our Catalog</h2>
-            <p className="section-subtitle">Six focused categories for industrial sourcing.</p>
-          </div>
-          <Link href="/products" className="home-catalog-link">
-            Explore the catalog <ArrowRight size={15} aria-hidden="true" />
+    <div className="cards">
+      {items.map((c) => (
+        <article className="card" key={c.slug} id={c.slug}>
+          <Link href={"/products/" + c.slug}>
+            <div className="drawing">
+              <small>
+                {number(
+                  categories.findIndex((item) => item.slug === c.slug) + 1,
+                )}
+              </small>
+              <Diagram slug={c.slug} />
+            </div>
+            <div className="cardText">
+              <h3>
+                {c.name}
+                <ArrowUpRight />
+              </h3>
+              <p>{c.items.join(" · ")}</p>
+            </div>
           </Link>
-        </motion.div>
-
-        <div className="home-catalog-grid" role="region" aria-label="Browse product categories">
-          {categories.map((category, index) => {
-            const Icon = categoryIcons[category.icon as keyof typeof categoryIcons];
-
-            return (
-              <Link key={category.slug} href={`/products#${category.slug}`} className="home-catalog-card">
-                <span className="home-catalog-icon" aria-hidden="true">
-                  <Icon size={22} />
-                </span>
-                <span className="home-catalog-card-copy">
-                  <span className="home-catalog-card-meta">{String(index + 1).padStart(2, "0")}</span>
-                  <strong>{category.name}</strong>
-                  <span className="home-catalog-card-desc">{category.description}</span>
-                  <span className="home-catalog-tags">{category.items.slice(0, 3).join(" · ")}</span>
-                </span>
-                <ArrowRight className="home-catalog-card-arrow" size={17} aria-hidden="true" />
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+          {actions && (
+            <Link
+              href={enquiry({ category: c.name, subject: "Catalog Enquiry" })}
+              className="cardAction"
+            >
+              Enquire about {c.name.toLowerCase()} <ArrowUpRight size={16} />
+            </Link>
+          )}
+        </article>
+      ))}
+    </div>
   );
 }

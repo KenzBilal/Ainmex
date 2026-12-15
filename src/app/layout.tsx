@@ -1,27 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import "@fontsource-variable/inter";
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
-import SitePreloader from "@/components/layout/SitePreloader";
+
 import "./globals.css";
-import "./mobile-enhancements.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
 const SITE_URL = "https://ainmex.com";
 
 export const metadata: Metadata = {
@@ -41,7 +25,7 @@ export const metadata: Metadata = {
     "automation components Middle East",
     "circuit breakers Dubai",
     "industrial sensors",
-    "Schneider Electric distributor",
+    "Schneider Electric parts",
     "ABB Siemens supplier UAE",
     "AINMEX",
   ],
@@ -65,7 +49,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "AINMEX | Industrial Equipment Supplier",
-    description: "Industrial equipment sourcing across six supply categories. Based in Dubai, UAE.",
+    description:
+      "Industrial equipment sourcing across six supply categories. Based in Dubai, UAE.",
     images: ["/og-image.png"],
   },
 };
@@ -86,26 +71,26 @@ const organizationSchema = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      data-scroll-behavior="smooth"
-      className={`${inter.variable} ${manrope.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema),
+          }}
         />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange={false}
         >
-          <SitePreloader />
           <Navbar />
           <main id="main-content" tabIndex={-1}>
             {children}

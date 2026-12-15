@@ -1,112 +1,39 @@
-"use client";
-
-import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import {
-  ArrowRight,
-  Factory,
-  Flame,
-  Zap,
-  HardHat,
-  Stethoscope,
-  Anchor,
-  Droplets,
-  UtensilsCrossed,
-} from "lucide-react";
-
-const industryItems = [
-  { icon: Factory, label: "Manufacturing", slug: "manufacturing" },
-  { icon: Flame, label: "Oil & Gas", slug: "oil-gas" },
-  { icon: Zap, label: "Energy & Utilities", slug: "power-energy" },
-  { icon: HardHat, label: "Infrastructure", slug: "construction" },
-  { icon: Stethoscope, label: "Healthcare", slug: "building-automation" },
-  { icon: Anchor, label: "Marine", slug: "marine" },
-  { icon: Droplets, label: "Water Treatment", slug: "water-wastewater" },
-  { icon: UtensilsCrossed, label: "Food & Beverage", slug: "food-beverage" },
-];
-
-export default function AboutIndustriesSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const springCfg = { stiffness: 90, damping: 25, mass: 0.35 };
-  const imageY = useSpring(useTransform(scrollYProgress, [0, 1], [-16, 16]), springCfg);
-
+import Image from "next/image";
+import { industries } from "@/data/industries";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+export default function AboutIndustries() {
   return (
-    <section ref={sectionRef} className="home-about-industries-section">
-      <div className="site-container about-industries-grid">
-        <motion.div
-          className="home-about-card"
-          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.18 }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <motion.div
-            className="home-about-card-media"
-            aria-hidden="true"
-            style={reduceMotion ? undefined : { y: imageY }}
-          >
+    <section className="ink">
+      <div className="wrap pad split sectors">
+        <div>
+          <div className="tag">Industries</div>
+          <h2>Supply by sector</h2>
+          <p>
+            From pump stations to production lines, explore what to specify for
+            your operating environment.
+          </p>
+          <Link href="/industries" className="lineLink">
+            Explore all industries <ArrowRight />
+          </Link>
+          <div className="sectorPhoto">
             <Image
-              src="/home/ainmex-building.jpg"
-              alt=""
+              src="/hero-control-room.jpg"
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="home-about-card-img"
+              sizes="(max-width:760px) 100vw, 42vw"
+              alt="Rows of industrial control cabinets"
             />
-            <div className="home-about-card-scrim" />
-          </motion.div>
-
-          <div className="home-about-card-content">
-            <p className="home-about-eyebrow">About AINMEX</p>
-            <h2>
-              Driving Industrial
-              <br />
-              Innovation
-            </h2>
-            <p className="home-about-copy">
-              We connect businesses with dependable industrial supply and sourcing solutions.
-            </p>
-            <Link href="/about" className="home-about-cta">
-              About Us <ArrowRight size={14} aria-hidden="true" />
+          </div>
+        </div>
+        <div>
+          {industries.map((i) => (
+            <Link key={i.slug} href={"/industries#" + i.slug}>
+              <small>{i.id.slice(-2)}</small>
+              {i.name}
+              <ArrowUpRight />
             </Link>
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="home-industries-card"
-          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.18 }}
-          transition={{ duration: 0.42, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="home-industries-header">
-            <div>
-              <h2>Industries We Serve</h2>
-              <p>Supporting diverse industries with reliable solutions</p>
-            </div>
-            <Link href="/industries" className="home-industries-link">
-              Explore Industries <ArrowRight size={13} aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="home-stats-grid">
-            {industryItems.map((ind) => (
-              <Link key={ind.label} href={`/industries#${ind.slug}`} className="home-industry-tile">
-                <div className="home-industry-tile-icon" aria-hidden="true">
-                  <ind.icon size={18} />
-                </div>
-                <span>{ind.label}</span>
-              </Link>
-            ))}
-          </div>
-        </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

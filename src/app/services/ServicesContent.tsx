@@ -1,310 +1,174 @@
 "use client";
-
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
+  ArrowUpRight,
   ArrowRight,
-  CheckCircle2,
-  ClipboardCheck,
   FileSearch,
+  PackageSearch,
   Globe,
   Headphones,
-  PackageCheck,
-  PackageSearch,
-  ShieldCheck,
+  ClipboardList,
+  ScanLine,
+  FileText,
+  Truck,
 } from "lucide-react";
-import PageHero from "@/components/layout/PageHero";
-import MobileScrollStack from "@/components/ui/MobileScrollStack";
-
-const heroMetrics = [
-  { value: 4, padZero: true, label: "Core capabilities", detail: "End-to-end sourcing" },
-  { value: 19, suffix: "+", label: "OEM manufacturers", detail: "Authorised supply lines" },
-  { value: 6, padZero: true, label: "Catalog categories", detail: "Electrical to safety" },
-  { value: 1, suffix: " Day", label: "Response SLA", detail: "Dedicated UAE desk" },
-];
-
+import PageHero, { SectionTitle } from "@/components/layout/PageHero";
+import { quote, number } from "@/lib/links";
 const services = [
   {
-    number: "01",
     icon: PackageSearch,
-    title: "Industrial Sourcing",
-    body: "We source genuine industrial components from authorised distribution channels across 19+ global manufacturers. Submit a part number or description and our team will locate it.",
-    highlights: ["Part number lookup", "Authorised OEM channels", "Hard-to-find spares"],
+    name: "Industrial sourcing",
+    body: "Identify a replacement from a model code, nameplate or drawing, including older parts that are hard to find.",
   },
   {
-    number: "02",
+    icon: FileSearch,
+    name: "Technical consultation",
+    body: "Compare revisions, ratings and installation constraints before considering an alternative component.",
+  },
+  {
     icon: Globe,
-    title: "Global Supply",
-    body: "AINMEX maintains access to inventory across global supply chains, enabling reliable fulfilment for standard, hard-to-find, and large-volume requirements worldwide.",
-    highlights: ["Multi-region stock access", "Single & bulk orders", "Coordinated dispatch"],
+    name: "Global supply",
+    body: "Coordinate single spares or multi-category project orders around your destination and delivery schedule.",
   },
   {
-    number: "03",
-    icon: FileSearch,
-    title: "Technical Consultation",
-    body: "Our team provides category guidance, compatibility checks, and technical alternatives for your specific operational requirements.",
-    highlights: ["Compatibility review", "Alternative cross-refs", "Application matching"],
-  },
-  {
-    number: "04",
     icon: Headphones,
-    title: "Responsive Support",
-    body: "Share your part number, quantity, delivery location, and priority date so our team can review the requirement and follow up with relevant sourcing options.",
-    highlights: ["1-day typical response", "Clear lead-time updates", "Direct WhatsApp & email"],
+    name: "Order support",
+    body: "Discuss availability, lead times and dispatch details with the Dubai team by phone, email or WhatsApp.",
   },
 ];
-
-const lifecycleStages = [
+const stages = [
   {
-    id: "intake",
-    step: "01",
-    title: "Spec Intake",
-    icon: ClipboardCheck,
-    summary: "Share your part number, datasheet reference, or operational requirement through our enquiry form or WhatsApp.",
-    buyerProvides: ["Manufacturer & model / part number", "Required quantity & units", "Delivery city or port"],
-    ainmexDelivers: "Structured review assigned directly to our Dubai sourcing desk within one business day.",
+    icon: ClipboardList,
+    title: "Share your requirement",
+    action: "Specification",
+    body: "Start with a part number, nameplate photo or equipment list. Include the application if the exact model is unknown.",
+    buyer: "Manufacturer, model, quantity and delivery city or port.",
+    team: "Review the request and identify any missing specifications.",
   },
   {
-    id: "verification",
-    step: "02",
-    title: "OEM Verification",
-    icon: ShieldCheck,
-    summary: "We verify exact part revisions, compatibility constraints, and authorised stock availability across manufacturer channels.",
-    buyerProvides: ["Existing panel or machine details (if replacing)", "Preferred or acceptable OEM alternatives"],
-    ainmexDelivers: "Confirmed availability status plus validated cross-reference options if an item is discontinued.",
+    icon: ScanLine,
+    title: "Check the match",
+    action: "Part review",
+    body: "A suffix on a model number can change the voltage or mounting. Establish which details must match before comparing availability.",
+    buyer: "Revision, machine details and whether alternatives are acceptable.",
+    team: "Check references and highlight differences for your approval.",
   },
   {
-    id: "quoting",
-    step: "03",
-    title: "Quote & Lead Time",
-    icon: FileSearch,
-    summary: "Receive a clear breakdown covering unit pricing, realistic lead times, and delivery terms so procurement stays aligned.",
-    buyerProvides: ["Priority date or shutdown schedule", "Required incoterms or site delivery notes"],
-    ainmexDelivers: "Transparent quotation with confirmed lead times and clear next steps to proceed.",
+    icon: FileText,
+    title: "Compare the quotation",
+    action: "Quotation",
+    body: "Review the price and delivery terms against your project schedule. Flag priority items if you need a split delivery.",
+    buyer: "Target date, shipping terms and any documentation requirements.",
+    team: "Outline pricing, availability, estimated lead time and delivery terms.",
   },
   {
-    id: "dispatch",
-    step: "04",
-    title: "Fulfilment & Dispatch",
-    icon: PackageCheck,
-    summary: "Once confirmed, we coordinate genuine component dispatch and keep communication clear through delivery.",
-    buyerProvides: ["Purchase confirmation & receiving contact", "Site delivery instructions"],
-    ainmexDelivers: "Coordinated dispatch tracking and responsive post-order communication from Dubai.",
+    icon: Truck,
+    title: "Coordinate delivery",
+    action: "Dispatch",
+    body: "Once an order is agreed, confirm where the shipment should go and who will receive it.",
+    buyer: "Purchase confirmation, site instructions and receiving contact.",
+    team: "Coordinate dispatch and follow up on delivery questions.",
   },
 ];
-
-const readinessItems = [
-  { label: "Manufacturer & Part Number", detail: "Exact model code or nameplate reference speeds up stock verification." },
-  { label: "Quantity & Schedule", detail: "Share required quantities and whether the order supports a planned shutdown." },
-  { label: "Delivery Location", detail: "Specify UAE site delivery or international export destination." },
-  { label: "Application Context", detail: "Mention voltage, enclosure rating, or process media if you need alternatives." },
-];
-
-export default function ServicesContent() {
-  const [activeStageId, setActiveStageId] = useState(lifecycleStages[0].id);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 80%", "end 85%"],
-  });
-  const progressScaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
-
-  const activeStage = lifecycleStages.find((s) => s.id === activeStageId) ?? lifecycleStages[0];
-
+export function Process({ compact = false }: { compact?: boolean }) {
+  const [active, set] = useState(0);
+  const stage = stages[active];
+  const Icon = stage.icon;
   return (
-    <div>
-      <PageHero
-        eyebrow="What We Offer"
-        title="Our Services"
-        description="AINMEX delivers a focused set of industrial sourcing and supply services — designed to give your operations a dependable, responsive supply partner."
-        primaryAction={{ label: "Start an Enquiry", href: "/contact?subject=Request%20a%20Quote" }}
-        secondaryAction={{ label: "Browse Catalog", href: "/products" }}
-        metrics={heroMetrics}
-      />
-
-      <section ref={sectionRef} className="section-band section-band-bg">
-        <div className="site-container">
-          <div className="industries-progress-track services-progress-track" aria-hidden="true">
-            <motion.div
-              className="industries-progress-fill"
-              style={reduceMotion ? { scaleX: 1 } : { scaleX: progressScaleX }}
-            />
-          </div>
-
-          <motion.div
-            className="services-heading"
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.38 }}
-          >
-            <span className="section-accent" />
-            <h2 className="section-title">Core procurement capabilities</h2>
-            <p className="section-subtitle">
-              Practical sourcing support structured for maintenance, engineering, and project teams.
-            </p>
-          </motion.div>
-
-          <MobileScrollStack className="services-grid" label="AINMEX services">
-            {services.map((svc) => (
-              <article key={svc.title} className="card service-card">
-                <div className="service-card-topline">
-                  <div className="icon-badge-lg" style={{ marginBottom: 0 }}>
-                    <svc.icon size={22} />
-                  </div>
-                  <span className="service-card-number">{svc.number}</span>
-                </div>
-                <h3>{svc.title}</h3>
-                <p>{svc.body}</p>
-                <ul className="service-highlights" aria-label={`${svc.title} highlights`}>
-                  {svc.highlights.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </MobileScrollStack>
-        </div>
-      </section>
-
-      {/* Interactive Procurement Lifecycle */}
-      <section className="section-band section-band-subtle section-band-bordered-top" aria-labelledby="lifecycle-title">
-        <div className="site-container">
-          <div className="services-lifecycle-header">
-            <span className="section-accent" />
-            <h2 id="lifecycle-title" className="section-title">
-              How every enquiry moves
-            </h2>
-            <p className="section-subtitle">
-              Select a stage to inspect what information helps most and how AINMEX follows through.
-            </p>
-          </div>
-
-          <div className="services-stage-tabs" role="tablist" aria-label="Procurement lifecycle stages">
-            {lifecycleStages.map((stage) => {
-              const active = stage.id === activeStageId;
-              return (
-                <button
-                  key={stage.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveStageId(stage.id)}
-                  className={`services-stage-tab ${active ? "is-active" : ""}`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="services-stage-pill"
-                      className="services-stage-tab-bg"
-                      transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 32 }}
-                    />
-                  )}
-                  <span className="services-stage-tab-content">
-                    <span className="services-stage-num">{stage.step}</span>
-                    <strong>{stage.title}</strong>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeStage.id}
-              className="services-stage-panel"
-              role="tabpanel"
-              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+    <section id="process" className="tint">
+      <div className="wrap pad">
+        <SectionTitle
+          label="Sourcing process"
+          title="From enquiry to delivery"
+          href={compact ? "/services" : quote}
+          action={compact ? "Our services" : "Request a quote"}
+        />
+        <div className="steps">
+          {stages.map((s, i) => (
+            <button
+              key={s.action}
+              aria-pressed={i === active}
+              aria-controls="stage"
+              onClick={() => set(i)}
             >
-              <div className="services-stage-panel-main">
-                <div className="services-stage-panel-title">
-                  <div className="icon-badge-md" aria-hidden="true">
-                    <activeStage.icon size={19} />
-                  </div>
-                  <div>
-                    <p className="services-stage-eyebrow">Stage {activeStage.step}</p>
-                    <h3>{activeStage.title}</h3>
-                  </div>
-                </div>
-                <p className="services-stage-summary">{activeStage.summary}</p>
-                <div className="services-stage-outcome">
-                  <strong>AINMEX Output</strong>
-                  <p>{activeStage.ainmexDelivers}</p>
-                </div>
-              </div>
-
-              <div className="services-stage-panel-side">
-                <p className="industry-related-label">Helpful Buyer Inputs</p>
-                <ul className="services-stage-checklist">
-                  {activeStage.buyerProvides.map((item) => (
-                    <li key={item}>
-                      <CheckCircle2 size={15} aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/contact?subject=Request%20a%20Quote" className="btn-blue services-stage-cta">
-                  Submit Requirement <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              <small>{number(i + 1)}</small>
+              {s.action}
+            </button>
+          ))}
+        </div>
+        <div id="stage" className="stage ink" aria-live="polite">
+          <div key={active} className="enter split">
+            <div>
+              <Icon size={38} />
+              <h3>{stage.title}</h3>
+              <p>{stage.body}</p>
+            </div>
+            <dl>
+              <dt>You provide</dt>
+              <dd>{stage.buyer}</dd>
+              <dt>AINMEX will</dt>
+              <dd>{stage.team}</dd>
+            </dl>
+          </div>
+          <button onClick={() => set((active + 1) % stages.length)}>
+            {active === stages.length - 1 ? "Back to step one" : "Next step"}
+            <ArrowRight size={17} />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+export function Readiness() {
+  return (
+    <section className="tint">
+      <div className="wrap pad split ready">
+        <div>
+          <div className="tag">Enquiry checklist</div>
+          <h2>Ready for a quote?</h2>
+          <Link className="lineLink" href={quote}>
+            Prepare an enquiry <ArrowUpRight />
+          </Link>
+        </div>
+        <ul>
+          <li>Manufacturer and exact part reference</li>
+          <li>Quantities and units for each item</li>
+          <li>Delivery city, port and target date</li>
+          <li>Site standards and documentation needs</li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+export default function ServicesContent() {
+  return (
+    <>
+      <PageHero
+        label="Services"
+        title="Industrial sourcing"
+        description="Get help identifying the right part, checking alternatives and organising supply from Dubai to your site."
+        photo="/hero-port.jpg"
+      />
+      <section className="wrap pad">
+        <SectionTitle
+          label="Our capabilities"
+          title="How we can help"
+          href="#process"
+          action="See the process"
+        />
+        <div className="capabilities">
+          {services.map((s) => (
+            <article key={s.name}>
+              <s.icon size={31} />
+              <h3>{s.name}</h3>
+              <p>{s.body}</p>
+            </article>
+          ))}
         </div>
       </section>
-
-      {/* Enquiry Readiness & Clean Closing CTA */}
-      <section className="section-band section-band-bg">
-        <div className="site-container">
-          <div className="services-readiness-box">
-            <div className="services-readiness-intro">
-              <span className="section-accent" />
-              <h2 className="section-title">What to include for faster quoting</h2>
-              <p className="section-subtitle">
-                A few specific details upfront let our sourcing team return accurate availability and pricing without back-and-forth.
-              </p>
-            </div>
-            <div className="services-readiness-grid">
-              {readinessItems.map((item, idx) => (
-                <motion.div
-                  key={item.label}
-                  className="services-readiness-item"
-                  initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.32, delay: idx * 0.05 }}
-                >
-                  <span className="services-readiness-num">{String(idx + 1).padStart(2, "0")}</span>
-                  <div>
-                    <strong>{item.label}</strong>
-                    <p>{item.detail}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          <div className="industries-cta-banner services-cta">
-            <div className="industries-cta-copy">
-              <p className="industries-cta-eyebrow">Get Started</p>
-              <h2>Ready to source?</h2>
-              <p>Send us your requirement and our team will follow up using the contact details you provide.</p>
-            </div>
-            <div className="industries-cta-actions">
-              <Link href="/contact?subject=Request%20a%20Quote" className="btn-blue">
-                Send an Enquiry <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <Link href="/products" className="btn-ghost-light">
-                Browse Catalog
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      <Process />
+      <Readiness />
+    </>
   );
 }

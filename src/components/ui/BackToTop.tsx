@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { whatsapp } from "@/lib/links";
+import { ArrowUp, MessageCircle } from "lucide-react";
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -14,14 +15,29 @@ export default function BackToTop() {
   }, []);
 
   return (
-    <button
-      type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      aria-label="Back to top"
-      className={`back-to-top-btn ${visible ? "is-visible" : ""}`}
-      tabIndex={visible ? 0 : -1}
-    >
-      <ArrowUp size={16} aria-hidden="true" />
-    </button>
+    <>
+      <a
+        aria-label="Open WhatsApp chat with AINMEX"
+        href={whatsapp}
+        className={`back-to-top-btn quick-chat ${visible ? "is-visible" : ""}`}
+        tabIndex={visible ? 0 : -1}
+      >
+        <MessageCircle size={20} />
+      </a>
+      <button
+        type="button"
+        onClick={() => {
+          document
+            .getElementById("main-content")
+            ?.focus({ preventScroll: true });
+          window.scrollTo({ top: 0 });
+        }}
+        aria-label="Back to top"
+        className={`back-to-top-btn ${visible ? "is-visible" : ""}`}
+        tabIndex={visible ? 0 : -1}
+      >
+        <ArrowUp size={16} aria-hidden="true" />
+      </button>
+    </>
   );
 }

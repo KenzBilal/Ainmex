@@ -1,261 +1,185 @@
 "use client";
-
-import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { AnimatedThemeToggler as ThemeToggle } from "@/registry/magicui/animated-theme-toggler";
+import { useTheme } from "next-themes";
+import { useRef, useState, useEffect } from "react";
+import { ArrowUpRight, ChevronDown, Menu, X, Moon, Sun } from "lucide-react";
 import { categories } from "@/data/categories";
-
-const NAV_H = 68;
-
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Catalog", href: "/products", hasDropdown: true },
-  { label: "Services", href: "/services" },
-  { label: "Industries", href: "/industries" },
-  { label: "Contact", href: "/contact" },
-];
+import { pages, quote, enquiry } from "@/lib/links";
 
 export default function Navbar() {
-  const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
-  const menuBtnRef = useRef<HTMLButtonElement>(null);
-  const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const wasMobileOpen = useRef(false);
-
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [catalogOpen, setCatalogOpen] = useState(false);
-
-  const { scrollYProgress } = useScroll();
-  const progressX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
-
+  const path = usePathname();
+  const category = categories.find((c) => path === "/products/" + c.slug);
+  const target = category ? enquiry({ category: category.name }) : quote;
+  const { resolvedTheme, setTheme } = useTheme();
+  const [expanded, setExpanded] = useState(false);
+  const chooser = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const drawer = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!mobileOpen && !catalogOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMobileOpen(false);
-        setCatalogOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileOpen, catalogOpen]);
-
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    if (mobileOpen) {
-      wasMobileOpen.current = true;
-      closeBtnRef.current?.focus();
-    } else if (wasMobileOpen.current) {
-      wasMobileOpen.current = false;
-      menuBtnRef.current?.focus();
+    if (!expanded) return;
+    function close(e: Event) {
+      if (!chooser.current?.contains(e.target as Node)) setExpanded(false);
     }
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("focusin", close);
     return () => {
-      document.body.style.overflow = "";
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("focusin", close);
     };
-  }, [mobileOpen]);
-
-  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href));
-
+  }, [expanded]);
+  const nav = pages.map(([name, href]) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={path === href ? "page" : undefined}
+      className={
+        href === "/products" && path.startsWith("/products/")
+          ? "current"
+          : undefined
+      }
+      onClick={() => {
+        drawer.current?.close();
+        setExpanded(false);
+      }}
+    >
+      {name}
+    </Link>
+  ));
   return (
     <>
-      <a href="#main-content" className="skip-to-content">
+      <a href="#main-content" className="skip">
         Skip to content
       </a>
-
-      <header className={`site-navbar ${scrolled ? "is-scrolled" : ""}`} style={{ height: NAV_H }}>
-        <div className="site-container navbar-container">
-          <Link href="/" className="navbar-logo-link" aria-label="AINMEX Home">
+      <header>
+        <div className="wrap bar">
+          <Link href="/" aria-label="AINMEX home" className="logo">
             <Image
-              src="/logo-light.png"
-              alt="AINMEX"
-              width={201}
-              height={36}
-              className="navbar-logo"
-              priority
+              src="/brand/header-lockup.png"
+              alt=""
+              width={165}
+              height={29}
+              unoptimized
+            />
+            <Image
+              src="/brand/header-lockup-dark.png"
+              alt=""
+              width={165}
+              height={29}
               unoptimized
             />
           </Link>
-
-          <nav aria-label="Primary navigation" className="navbar-links hidden lg:flex">
-            {navItems.map((item) => {
-              const active = isActive(item.href);
-
-              if (item.hasDropdown) {
-                return (
-                  <div
-                    key={item.href}
-                    className="navbar-dropdown-wrap"
-                    onMouseEnter={() => setCatalogOpen(true)}
-                    onMouseLeave={() => setCatalogOpen(false)}
+          <nav className="desktop" aria-label="Primary">
+            {nav.map((link, i) =>
+              i !== 2 ? (
+                link
+              ) : (
+                <div
+                  className="picker"
+                  key="picker"
+                  ref={chooser}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      setExpanded(false);
+                      trigger.current?.focus();
+                    }
+                  }}
+                >
+                  {link}
+                  <button
+                    ref={trigger}
+                    aria-label="Product categories"
+                    aria-expanded={expanded}
+                    aria-controls="product-menu"
+                    onClick={() => setExpanded(!expanded)}
                   >
+                    <ChevronDown size={15} />
+                  </button>
+                  <div className="drop" hidden={!expanded} id="product-menu">
+                    {categories.map((c) => (
+                      <Link
+                        key={c.slug}
+                        href={"/products/" + c.slug}
+                        onClick={() => setExpanded(false)}
+                      >
+                        {c.name}
+                        <ArrowUpRight size={16} />
+                      </Link>
+                    ))}
                     <Link
-                      href={item.href}
-                      className={`navbar-link ${active ? "is-active" : ""}`}
-                      aria-expanded={catalogOpen}
-                      onFocus={() => setCatalogOpen(true)}
+                      href="/products#brands-directory"
+                      onClick={() => setExpanded(false)}
                     >
-                      {item.label}
-                      <ChevronDown
-                        size={13}
-                        aria-hidden="true"
-                        className={`navbar-chevron ${catalogOpen ? "is-open" : ""}`}
-                      />
+                      Manufacturers
+                      <ArrowUpRight size={16} />
                     </Link>
-
-                    {catalogOpen && (
-                      <div className="navbar-dropdown" role="region" aria-label="Catalog categories">
-                        <div className="navbar-dropdown-grid">
-                          {categories.map((cat) => (
-                            <Link
-                              key={cat.slug}
-                              href={`/products#${cat.slug}`}
-                              className="navbar-dropdown-item"
-                              onClick={() => setCatalogOpen(false)}
-                            >
-                              <strong>{cat.name}</strong>
-                              <span>{cat.items.slice(0, 3).join(" · ")}</span>
-                            </Link>
-                          ))}
-                        </div>
-                        <Link
-                          href="/products"
-                          className="navbar-dropdown-cta"
-                          onClick={() => setCatalogOpen(false)}
-                        >
-                          Browse full catalog <ArrowRight size={14} aria-hidden="true" />
-                        </Link>
-                      </div>
-                    )}
                   </div>
-                );
-              }
-
-              return (
-                <Link key={item.href} href={item.href} className={`navbar-link ${active ? "is-active" : ""}`}>
-                  {item.label}
-                </Link>
-              );
-            })}
+                </div>
+              ),
+            )}
           </nav>
-
-          <div className="navbar-actions">
-            <ThemeToggle />
-
-            <Link href="/contact?subject=Request%20a%20Quote" className="navbar-cta hidden md:inline-flex">
-              Enquire Now <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-
+          <div className="row navTools">
             <button
-              ref={menuBtnRef}
-              type="button"
-              className="navbar-menu-button flex items-center justify-center lg:hidden"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-navigation-drawer"
+              className="mode"
+              aria-label="Toggle light and dark theme"
+              onClick={() =>
+                setTheme(resolvedTheme === "dark" ? "light" : "dark")
+              }
             >
-              <Menu size={20} aria-hidden="true" />
+              <Moon size={19} />
+              <Sun size={19} />
+            </button>
+            {path === "/contact" ? (
+              <a className="btn small" href="#enquiry">
+                Your enquiry <ArrowUpRight size={17} />
+              </a>
+            ) : (
+              <Link href={target} className="btn small">
+                Request a quote <ArrowUpRight size={17} />
+              </Link>
+            )}
+            <button
+              className="hamburger"
+              aria-label="Open menu"
+              aria-haspopup="dialog"
+              onClick={() => drawer.current?.showModal()}
+            >
+              <Menu />
             </button>
           </div>
         </div>
-
-        {!reduceMotion && (
-          <motion.div
-            aria-hidden="true"
-            className="navbar-scroll-progress"
-            style={{ scaleX: progressX }}
-          />
-        )}
+        <div className="reading" />
       </header>
-
-      {mobileOpen && (
-        <div
-          className="mobile-drawer-backdrop"
-          onClick={() => setMobileOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-        >
-          <div className="mobile-drawer-scrim" aria-hidden="true" />
-          <div
-            id="mobile-navigation-drawer"
-            className="mobile-drawer-panel"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mobile-drawer-header">
-              <Image
-                src="/logo-light.png"
-                alt="AINMEX"
-                width={156}
-                height={28}
-                className="navbar-logo"
-                unoptimized
-              />
-              <button
-                ref={closeBtnRef}
-                type="button"
-                onClick={() => setMobileOpen(false)}
-                className="mobile-drawer-close"
-                aria-label="Close navigation menu"
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
-            </div>
-
-            <nav aria-label="Mobile links" className="mobile-drawer-nav">
-              {navItems.map((item) => {
-                const active = isActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`mobile-drawer-link ${active ? "is-active" : ""}`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="mobile-drawer-footer">
-              <Link
-                href="/contact?subject=Request%20a%20Quote"
-                onClick={() => setMobileOpen(false)}
-                className="btn-blue mobile-drawer-cta"
-              >
-                Enquire Now <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div style={{ height: NAV_H }} aria-hidden="true" />
-
-      <a
-        href="https://wa.me/971509232916?text=Hello%20AINMEX%2C%20I%20have%20an%20enquiry."
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="whatsapp-fab"
+      <dialog
+        ref={drawer}
+        aria-label="Site navigation"
+        onClick={(e) => {
+          if (e.target === drawer.current) drawer.current.close();
+        }}
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-        </svg>
-      </a>
+        <div>
+          <div className="row spread">
+            <span className="tag">Menu</span>
+            <button
+              aria-label="Close menu"
+              onClick={() => drawer.current?.close()}
+            >
+              <X />
+            </button>
+          </div>
+          <nav>{nav}</nav>
+          {path !== "/contact" && (
+            <Link
+              className="btn"
+              href={target}
+              onClick={() => drawer.current?.close()}
+            >
+              Request a quote <ArrowUpRight />
+            </Link>
+          )}
+        </div>
+      </dialog>
     </>
   );
 }

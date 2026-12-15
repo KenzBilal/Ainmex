@@ -1,105 +1,94 @@
-"use client";
-
-import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { NumberTicker } from "@/components/magicui/number-ticker";
-
-export type PageHeroMetric = {
-  value: number;
-  padZero?: boolean;
-  suffix?: string;
-  label: string;
-  detail: string;
-};
-
-type PageHeroProps = {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-  primaryAction?: { label: string; href: string };
-  secondaryAction?: { label: string; href: string };
-  metrics?: PageHeroMetric[];
-};
-
+import { ArrowUpRight } from "lucide-react";
+import { maps, mapQuery } from "@/lib/links";
 export default function PageHero({
-  eyebrow,
+  label,
   title,
   description,
-  primaryAction,
-  secondaryAction,
-  metrics,
-}: PageHeroProps) {
-  const heroRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const springCfg = { stiffness: 95, damping: 26, mass: 0.35 };
-  const copyY = useSpring(useTransform(scrollYProgress, [0, 1], [0, -20]), springCfg);
-  const metricsY = useSpring(useTransform(scrollYProgress, [0, 1], [0, 22]), springCfg);
-
-  const hasMetrics = Boolean(metrics && metrics.length > 0);
-
+  photo,
+}: {
+  label: string;
+  title: string;
+  description: string;
+  photo: string;
+}) {
   return (
-    <section ref={heroRef} className="page-hero">
-      <div className={`site-container page-hero-inner ${hasMetrics ? "has-metrics" : ""}`}>
-        <motion.div
-          className="page-hero-copy"
-          style={reduceMotion ? undefined : { y: copyY }}
-          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {eyebrow && <p className="page-hero-eyebrow">{eyebrow}</p>}
-          <h1 className="page-hero-title">{title}</h1>
-          {description && <p className="page-hero-description">{description}</p>}
-          {(primaryAction || secondaryAction) && (
-            <div className="page-hero-actions">
-              {primaryAction && (
-                <Link href={primaryAction.href} className="btn-blue">
-                  {primaryAction.label} <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              )}
-              {secondaryAction && (
-                <Link href={secondaryAction.href} className="btn-ghost-light">
-                  {secondaryAction.label}
-                </Link>
-              )}
-            </div>
-          )}
-        </motion.div>
-
-        {hasMetrics && metrics && (
-          <motion.div
-            className="industries-hero-metrics"
-            style={reduceMotion ? undefined : { y: metricsY }}
-            initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.48, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {metrics.map((stat, idx) => (
-              <motion.div
-                key={stat.label}
-                className="industries-hero-metric"
-                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.34, delay: 0.12 + idx * 0.05 }}
-              >
-                <span className="industries-hero-metric-value" aria-label={`${stat.value}${stat.suffix ?? ""}`}>
-                  {stat.padZero && stat.value < 10 ? "0" : ""}
-                  <NumberTicker value={stat.value} />
-                  {stat.suffix ?? ""}
-                </span>
-                <strong>{stat.label}</strong>
-                <span>{stat.detail}</span>
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
+    <section className="ink intro">
+      <Image
+        fill
+        src={photo}
+        alt=""
+        sizes="(max-width: 760px) 100vw,60vw"
+        preload
+      />
+      <div className="wrap">
+        <div className="enter">
+          <div className="tag">{label}</div>
+          <h1>
+            {title}
+            <em>.</em>
+          </h1>
+          <p>{description}</p>
+        </div>
       </div>
     </section>
+  );
+}
+export function Location() {
+  return (
+    <section className="tint">
+      <div className="wrap location split pad">
+        <div>
+          <div className="tag">Dubai office</div>
+          <h2>Visit AINMEX</h2>
+          <p>
+            FZ LLC, Union Co-op, 1st Floor
+            <br />
+            Al Twar 1, Dubai, United Arab Emirates
+          </p>
+          <a
+            href={maps}
+            className="lineLink"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get directions <ArrowUpRight />
+          </a>
+        </div>
+        <iframe
+          src={"https://www.google.com/maps?q=" + mapQuery + "&output=embed"}
+          title="Union Co-op in Al Twar 1, Dubai"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
+    </section>
+  );
+}
+export function SectionTitle({
+  label,
+  title,
+  href,
+  action,
+}: {
+  label: string;
+  title: string;
+  href?: string;
+  action?: string;
+}) {
+  return (
+    <div className="row spread sectionHead">
+      <div>
+        <div className="tag">{label}</div>
+        <h2>{title}</h2>
+      </div>
+      {href && (
+        <Link href={href} className="lineLink">
+          {action}
+          <ArrowUpRight />
+        </Link>
+      )}
+    </div>
   );
 }

@@ -1,109 +1,60 @@
 "use client";
-
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Plus } from "lucide-react";
-
-const faqs = [
-  {
-    q: "What details help speed up a sourcing quote?",
-    a: "Share the manufacturer name, exact model or part number, required quantity, and delivery city or port. If you have a target schedule or shutdown date, include that as well.",
-  },
-  {
-    q: "How quickly does AINMEX respond to enquiries?",
-    a: "Our Dubai sourcing desk reviews incoming enquiries and typically responds within one business day with stock status, pricing, and confirmed lead times.",
-  },
-  {
-    q: "Are supplied parts sourced from authorised OEM channels?",
-    a: "Yes. We source genuine industrial components across 19+ global manufacturers including Schneider Electric, ABB, Siemens, Allen-Bradley, Omron, and Danfoss.",
-  },
-  {
-    q: "Can you suggest technical alternatives for discontinued items?",
-    a: "Yes. Share the nameplate details along with voltage, enclosure rating, or application context, and our team will review verified cross-reference options before you order.",
-  },
-  {
-    q: "Do you handle single urgent spares as well as project orders?",
-    a: "Yes. We support single emergency replacement items for maintenance teams alongside scheduled multi-category supply for new installations across UAE and international destinations.",
-  },
+import { Plus, ArrowUpRight } from "lucide-react";
+const questions = [
+  [
+    "What should I include in a quote request?",
+    "Start with the part number, manufacturer, quantity and delivery city or port. Include the date you need it and any restrictions on alternatives.",
+  ],
+  [
+    "What if I can’t read the part number?",
+    "Send a photo of the nameplate, the machine model and any visible markings by email or WhatsApp. Include a description of what the component does.",
+  ],
+  [
+    "Can you help with discontinued equipment?",
+    "Share the original model and revision, mounting details and application. We can look for a replacement and flag differences for your technical team to review.",
+  ],
+  [
+    "Can I request a single spare or a full project list?",
+    "Yes. For a list, include one item per line with its quantity and mark the parts that need to arrive first. Attach the full list in your email app.",
+  ],
+  [
+    "How do I check availability and delivery time?",
+    "Choose Availability Check on the contact page. Include the part reference, quantity and destination so the sourcing team can check current options for that order.",
+  ],
 ];
-
 export default function BuyerFaqSection() {
-  const [openIndex, setOpenIndex] = useState<number>(0);
-  const reduceMotion = useReducedMotion();
-
+  const [open, setOpen] = useState(-1);
   return (
-    <section className="home-faq-section" aria-labelledby="home-faq-title">
-      <div className="site-container home-faq-grid">
-        <motion.div
-          className="home-faq-intro"
-          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="section-accent" />
-          <p className="home-section-eyebrow">Procurement answers</p>
-          <h2 id="home-faq-title" className="section-title">
-            Common questions from buying teams
-          </h2>
-          <p className="home-faq-subtitle">
-            Clear answers on part numbers, manufacturer verification, lead times, and delivery coverage.
-          </p>
-          <Link href="/services" className="home-faq-link">
-            See full procurement lifecycle <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </motion.div>
-
-        <div className="home-faq-list" role="region" aria-label="Frequently asked questions">
-          {faqs.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <motion.div
-                key={item.q}
-                className={`home-faq-item ${isOpen ? "is-open" : ""}`}
-                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.34, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+    <section className="wrap split pad faq">
+      <div>
+        <div className="tag">Buyer FAQ</div>
+        <h2>Before you enquire</h2>
+        <Link href="/contact" className="lineLink">
+          Ask another question <ArrowUpRight />
+        </Link>
+      </div>
+      <div>
+        {questions.map(([q, a], i) => (
+          <div className="answer" key={q}>
+            <h3>
+              <button
+                aria-expanded={open === i}
+                aria-controls={"answer-" + i}
+                onClick={() => setOpen(i === open ? -1 : i)}
               >
-                <button
-                  type="button"
-                  className="home-faq-trigger"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenIndex((prev) => (prev === idx ? -1 : idx))}
-                >
-                  <span>{item.q}</span>
-                  <motion.span
-                    className="home-faq-icon"
-                    aria-hidden="true"
-                    animate={reduceMotion ? undefined : { rotate: isOpen ? 45 : 0 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <Plus size={16} />
-                  </motion.span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      key="content"
-                      initial={reduceMotion ? false : { height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ overflow: "hidden" }}
-                    >
-                      <div className="home-faq-answer">
-                        <p>{item.a}</p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
-        </div>
+                {q}
+                <Plus />
+              </button>
+            </h3>
+            <div className="fold" id={"answer-" + i} aria-hidden={open !== i}>
+              <div>
+                <p>{a}</p>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

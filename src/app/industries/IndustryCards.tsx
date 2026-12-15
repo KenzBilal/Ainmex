@@ -1,10 +1,7 @@
 "use client";
-
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
-  ArrowRight,
   ArrowUpRight,
   Flame,
   Factory,
@@ -14,14 +11,12 @@ import {
   HardHat,
   Anchor,
   Building2,
-  RotateCcw,
 } from "lucide-react";
-import MobileScrollStack from "@/components/ui/MobileScrollStack";
-import { categories } from "@/data/categories";
-
-type Icon = React.ComponentType<{ size?: number }>;
-
-const iconMap: Record<string, Icon> = {
+import CategoryFilter from "@/components/ui/CategoryFilter";
+import { getCategoryBySlug } from "@/data/categories";
+import { industries } from "@/data/industries";
+import { enquiry } from "@/lib/links";
+const icons = {
   Flame,
   Factory,
   Zap,
@@ -31,196 +26,50 @@ const iconMap: Record<string, Icon> = {
   Anchor,
   Building2,
 };
-
-type Industry = {
-  id: string;
-  slug: string;
-  name: string;
-  icon: string;
-  description: string;
-  details: string;
-  relatedCategories: string[];
-};
-
-const shortCategoryNames: Record<string, string> = {
-  "electrical-solutions": "Electrical",
-  "mechanical-components": "Mechanical",
-  "automation-control": "Automation",
-  construction: "Construction",
-  "oil-gas": "Oil & Gas",
-  "fire-safety": "Fire & Safety",
-};
-
-export default function IndustryCards({ industries }: { industries: Industry[] }) {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const explorerRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: explorerRef,
-    offset: ["start 75%", "end 85%"],
-  });
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
-
-  const filteredIndustries =
-    selectedCategory === "all"
-      ? industries
-      : industries.filter((ind) => ind.relatedCategories.includes(selectedCategory));
-
+export default function IndustryCards() {
+  const [category, select] = useState("");
+  const visible = industries.filter(
+    (i) => !category || i.relatedCategories.includes(category),
+  );
   return (
-    <div ref={explorerRef} className="industries-explorer">
-      {/* Toolbar: Scroll progress rail + Clean wrapped Category filter */}
-      <div className="industries-toolbar">
-        <div className="industries-progress-track" aria-hidden="true">
-          <motion.div
-            className="industries-progress-fill"
-            style={reduceMotion ? { scaleX: 1 } : { scaleX }}
-          />
-        </div>
-
-        <div className="industries-toolbar-header">
-          <div>
-            <span className="section-accent" />
-            <h2 className="section-title">Sectors we support</h2>
-            <p className="section-subtitle">
-              Filter by supply category or scroll through each sector below.
-            </p>
-          </div>
-          <div className="industries-count-row">
-            <p className="industries-count" aria-live="polite">
-              Showing <strong>{filteredIndustries.length}</strong> of {industries.length} sectors
-            </p>
-            {selectedCategory !== "all" && (
-              <button
-                type="button"
-                className="industries-reset-btn"
-                onClick={() => setSelectedCategory("all")}
-              >
-                <RotateCcw size={12} aria-hidden="true" /> Reset
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div className="industries-filter-bar" role="tablist" aria-label="Filter industries by supply category">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedCategory === "all"}
-            className={`industries-filter-pill ${selectedCategory === "all" ? "is-active" : ""}`}
-            onClick={() => setSelectedCategory("all")}
-          >
-            {selectedCategory === "all" && (
-              <motion.span
-                layoutId="industry-filter-pill-bg"
-                className="industries-filter-pill-bg"
-                transition={
-                  reduceMotion
-                    ? { duration: 0 }
-                    : { type: "spring", stiffness: 380, damping: 32 }
-                }
-              />
-            )}
-            <span className="industries-filter-pill-label">All ({industries.length})</span>
-          </button>
-
-          {categories.map((cat) => {
-            const count = industries.filter((ind) => ind.relatedCategories.includes(cat.slug)).length;
-            const active = selectedCategory === cat.slug;
-            return (
-              <button
-                key={cat.slug}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                className={`industries-filter-pill ${active ? "is-active" : ""}`}
-                onClick={() => setSelectedCategory(cat.slug)}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="industry-filter-pill-bg"
-                    className="industries-filter-pill-bg"
-                    transition={
-                      reduceMotion
-                        ? { duration: 0 }
-                        : { type: "spring", stiffness: 380, damping: 32 }
-                    }
-                  />
-                )}
-                <span className="industries-filter-pill-label">
-                  {shortCategoryNames[cat.slug] ?? cat.name} ({count})
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Vertical Scroll Stack on Mobile, Clean Rows on Desktop */}
-      <MobileScrollStack key={selectedCategory} className="industries-list" label="Industries list">
-        {filteredIndustries.map((industry) => {
-          const Icon = iconMap[industry.icon] ?? Factory;
-          const sectorIndex = industries.findIndex((item) => item.slug === industry.slug) + 1;
-          const relatedCats = industry.relatedCategories
-            .map((slug) => categories.find((c) => c.slug === slug))
-            .filter((cat): cat is NonNullable<typeof cat> => Boolean(cat));
-          const equipmentItems = Array.from(new Set(relatedCats.flatMap((cat) => cat.items))).slice(0, 6);
-
-          return (
-            <article key={industry.slug} id={industry.slug} className="industries-grid">
-              <div className="industry-summary">
-                <div className="industry-summary-top">
-                  <div className="icon-badge-lg industry-summary-icon" style={{ marginBottom: 0 }}>
-                    <Icon size={22} />
-                  </div>
-                  <span className="industry-index">{String(sectorIndex).padStart(2, "0")}</span>
-                </div>
-                <h3>{industry.name}</h3>
-                <p>{industry.description}</p>
+    <section className="wrap pad">
+      <div className="tag">Filter by product family</div>
+      <CategoryFilter value={category} change={select} />
+      <p className="status" role="status">
+        {visible.length} of {industries.length} sectors
+      </p>
+      {visible.map((i) => {
+        const Icon = icons[i.icon as keyof typeof icons];
+        const choice = getCategoryBySlug(category);
+        return (
+          <article id={i.slug} key={i.id} className="industry">
+            <div>
+              <Icon size={31} />
+              <h2>{i.name}</h2>
+            </div>
+            <div>
+              <h3>{i.description}</h3>
+              <p>{i.details}</p>
+              <div className="chips">
+                {i.relatedCategories.map((slug) => (
+                  <Link key={slug} href={"/products/" + slug}>
+                    {getCategoryBySlug(slug)?.name} <ArrowUpRight size={14} />
+                  </Link>
+                ))}
               </div>
-
-              <div className="industry-details">
-                <p className="industry-details-copy">{industry.details}</p>
-
-                {equipmentItems.length > 0 && (
-                  <div className="industry-equipment-block">
-                    <p className="industry-related-label">Typical Equipment Supplied</p>
-                    <ul className="industry-equipment-list">
-                      {equipmentItems.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                <div className="industry-details-footer">
-                  {relatedCats.length > 0 && (
-                    <div>
-                      <p className="industry-related-label">Catalog Categories</p>
-                      <div className="industry-chips">
-                        {relatedCats.map((cat) => (
-                          <Link key={cat.slug} href={`/products#${cat.slug}`} className="industry-chip">
-                            {cat.name} <ArrowRight size={11} aria-hidden="true" />
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="industry-enquire-wrap">
-                    <Link
-                      href={`/contact?subject=Request%20a%20Quote&sector=${encodeURIComponent(industry.name)}`}
-                      className="industry-enquire-link"
-                    >
-                      Enquire for {industry.name} <ArrowUpRight size={15} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </MobileScrollStack>
-    </div>
+              <Link
+                className="lineLink"
+                href={enquiry({
+                  sector: i.name,
+                  ...(choice ? { category: choice.name } : {}),
+                })}
+              >
+                Request a quote <ArrowUpRight />
+              </Link>
+            </div>
+          </article>
+        );
+      })}
+    </section>
   );
 }
