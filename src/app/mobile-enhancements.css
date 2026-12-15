@@ -176,7 +176,7 @@
     border: 1.5px solid var(--brand);
     background: var(--bg-card);
     color: var(--brand);
-    box-shadow: 0 0 0 4px var(--bg), var(--shadow-sm);
+    box-shadow: 0 0 0 4px var(--bg-2), var(--shadow-sm);
   }
   .sourcing-mobile-step-body {
     padding-top: 2px;
@@ -273,13 +273,15 @@
   .home-catalog-section,
   .home-sourcing-section,
   .home-feedback-section,
+  .home-faq-section,
+  .home-enquiry-section,
   .catalog-overview,
   .footer-content {
     padding-top: 38px;
     padding-bottom: 38px;
   }
 
-  .home-about-industries-section { padding-bottom: 42px; }
+  .home-about-industries-section { padding: 38px 0 42px; }
   .home-about-card-content { padding: 26px 22px; }
   .home-industries-card { padding: 24px 20px; }
 

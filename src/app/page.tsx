@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import CategoryGrid from "@/components/home/CategoryGrid";
-import AboutIndustries from "@/components/home/AboutIndustries";
 import BrandsStrip from "@/components/home/BrandsStrip";
+import AboutIndustries from "@/components/home/AboutIndustries";
+import BuyerFaqSection from "@/components/home/BuyerFaqSection";
+import QuickEnquirySection from "@/components/home/QuickEnquirySection";
 import {
   CustomerFeedbackSection,
   LocationSection,
@@ -20,10 +22,12 @@ export default function HomePage() {
     <>
       <Hero />
       <CategoryGrid />
-      <AboutIndustries />
       <BrandsStrip />
-      <CustomerFeedbackSection />
+      <AboutIndustries />
       <SourcingProcess />
+      <CustomerFeedbackSection />
+      <BuyerFaqSection />
+      <QuickEnquirySection />
       <LocationSection />
     </>
   );
