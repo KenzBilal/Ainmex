@@ -2,7 +2,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowUpRight,
   Flame,
   Factory,
   Zap,
@@ -67,7 +66,7 @@ export default function IndustryCards() {
               <div className="chips">
                 {i.relatedCategories.map((slug) => (
                   <Link key={slug} href={"/products/" + slug}>
-                    {getCategoryBySlug(slug)?.name} <ArrowUpRight size={14} />
+                    {getCategoryBySlug(slug)?.name}
                   </Link>
                 ))}
               </div>
@@ -78,7 +77,7 @@ export default function IndustryCards() {
                   ...(choice ? { category: choice.name } : {}),
                 })}
               >
-                Request a quote <ArrowUpRight />
+                Request a quote
               </Link>
             </div>
           </article>

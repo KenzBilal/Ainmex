@@ -88,7 +88,7 @@ svg {
   stroke-width: 1.8;
 }
 :focus-visible {
-  outline: 3px solid #248ce8;
+  outline: 3px solid var(--blue);
   outline-offset: 4px;
 }
 main:focus {
@@ -237,7 +237,6 @@ dt,
   font-size: 15px;
   font-weight: 760;
   padding-bottom: 4px;
-  border-bottom: 1px solid currentColor;
 }
 .lineLink:hover,
 .industry a:hover,
@@ -304,15 +303,10 @@ dialog .spread {
   position: relative;
   height: 100%;
 }
-.desktop [aria-current]:after,
-.desktop .current:after {
-  content: "";
-  position: absolute;
-  bottom: 19%;
-  height: 3px;
-  background: var(--blue);
-  left: 0;
-  right: 0;
+nav [aria-current],
+.desktop .current {
+  color: var(--blue);
+  font-weight: 700;
 }
 .desktop a:hover,
 .mode:hover,
@@ -364,31 +358,12 @@ dialog button {
   height: auto;
 }
 .hamburger,
-.mode svg + svg,
-.dark .mode svg:first-child,
 .logo img + img,
 .dark .logo img:first-child {
   display: none;
 }
-.dark .logo img + img,
-.dark .mode svg + svg {
+.dark .logo img + img {
   display: block;
-}
-.reading {
-  height: 2px;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: var(--blue);
-  transform-origin: left;
-  transform: scaleX(0);
-}
-@supports (animation-timeline: scroll()) {
-  .reading {
-    animation: progress linear both;
-    animation-timeline: scroll();
-  }
 }
 dialog {
   padding: 0;
@@ -531,10 +506,6 @@ dialog nav a {
   min-width: 0;
   outline: 0;
 }
-.search:focus-within {
-  border-color: var(--blue);
-  outline: 2px solid var(--blue);
-}
 .filters {
   margin: 25px 0 18px;
   gap: 8px;
@@ -593,7 +564,7 @@ select {
 .specs a {
   display: grid;
   align-items: center;
-  grid-template-columns: 40% 1fr auto;
+  grid-template-columns: 40% 1fr;
   border-top: 1px solid var(--line);
   margin: 0;
   gap: 16px;
@@ -628,7 +599,7 @@ select {
   margin-top: 32px;
 }
 .specs a {
-  grid-template-columns: 6% 27% 1fr auto;
+  grid-template-columns: 6% 27% 1fr;
   padding: 30px 0;
 }
 .specs strong {
@@ -643,9 +614,6 @@ select {
 }
 .related p {
   margin-bottom: 18px;
-}
-.related svg {
-  width: 18px;
 }
 .industry {
   display: grid;
@@ -723,10 +691,6 @@ select {
   font-weight: 570;
   line-height: 1.15;
   margin-bottom: 10px;
-}
-.figures svg {
-  margin-left: 10px;
-  width: 19px;
 }
 .commitments,
 .capabilities {
@@ -938,11 +902,6 @@ footer .endLead {
     transform: translateX(100%);
   }
 }
-@keyframes progress {
-  to {
-    transform: scaleX(1);
-  }
-}
 @keyframes trace {
   from {
     stroke-dasharray: 0 320;
@@ -1014,9 +973,7 @@ footer .endLead {
   color: var(--blue);
   font-weight: 630;
 }
-.lineLink:hover {
-  border-color: transparent;
-}
+
 .bar .partsButton {
   position: relative;
   width: 36px;
@@ -1133,10 +1090,6 @@ footer .endLead {
   border-radius: 14px;
   gap: 12px;
 }
-.finder form:focus-within,
-.addLine:focus-within {
-  outline: 2px solid var(--blue);
-}
 .finder input,
 .addLine input {
   width: 100%;
@@ -1148,9 +1101,6 @@ footer .endLead {
 .addLine input::placeholder {
   color: var(--muted);
   opacity: 0.9;
-}
-.finder form > svg {
-  color: var(--blue);
 }
 .finder .btn {
   min-height: 46px;
@@ -1220,16 +1170,6 @@ footer .endLead {
 }
 .pitchLinks a + a {
   color: var(--muted);
-}
-.pitchLinks svg,
-.scope svg {
-  width: 17px;
-  height: 17px;
-}
-.pitchLinks a:hover svg,
-.scope a:hover svg,
-.sectorChoices button:hover svg {
-  transform: translateX(4px);
 }
 .scenes,
 .introFrame {
@@ -1318,7 +1258,6 @@ footer .endLead {
 .sceneNav > div {
   gap: 10px;
 }
-.sceneNav button,
 .supplierRail button {
   height: 44px;
   width: 44px;
@@ -1326,11 +1265,6 @@ footer .endLead {
   border: 1px solid #fffa;
   justify-content: center;
 }
-.sceneNav button:hover {
-  background: white;
-  color: #0a254d;
-}
-.sceneNav button svg,
 .supplierRail button svg {
   width: 19px;
 }
@@ -1402,9 +1336,6 @@ footer .endLead {
   font-variant-numeric: tabular-nums;
   font-weight: 750;
 }
-.scope svg {
-  color: var(--muted);
-}
 .scope a:hover {
   color: var(--blue);
 }
@@ -1446,12 +1377,6 @@ footer .endLead {
 .cardText {
   padding: 27px 28px 6px;
   position: relative;
-}
-.cardText > svg {
-  position: absolute;
-  right: 24px;
-  top: 25px;
-  color: var(--blue);
 }
 .cardText small {
   font-weight: 660;
@@ -1649,10 +1574,6 @@ footer .endLead {
   font:
     550 12px "Inter Variable",
     sans-serif;
-}
-.sectorChoices svg {
-  width: 20px;
-  margin-left: auto;
 }
 .sectorChoices button[aria-pressed="true"],
 .sectorChoices button:hover {
@@ -2090,9 +2011,6 @@ footer .endLead:after {
   .scope a {
     flex-direction: column;
   }
-  .scope svg {
-    display: none;
-  }
   .scope .wrap {
     padding-block: 24px;
   }
@@ -2142,9 +2060,6 @@ footer .endLead:after {
   }
   .pitch .tag {
     font-size: 11px;
-  }
-  .finder form > svg {
-    display: none;
   }
 }
 @media (max-width: 800px) {
@@ -2201,9 +2116,6 @@ footer .endLead:after {
   .finder {
     width: 100%;
   }
-  .finder form > svg {
-    display: block;
-  }
   .finder input {
     font-size: 16px;
   }
@@ -2239,7 +2151,6 @@ footer .endLead:after {
     margin-right: 5px;
     padding-right: 12px;
   }
-  .sceneNav button,
   .supplierRail button {
     width: 38px;
     height: 38px;
@@ -2281,10 +2192,6 @@ footer .endLead:after {
   .sectorChoices small {
     display: none;
   }
-  .sectorChoices svg {
-    width: 15px;
-    flex: none;
-  }
   .sectorView > .enter {
     min-height: 360px;
   }
@@ -2307,9 +2214,6 @@ footer .endLead:after {
     margin: 0;
     font-size: 36px;
   }
-  .figures svg {
-    margin-left: auto;
-  }
   .specRow {
     grid-template-columns: 1fr;
     gap: 0;
@@ -2319,14 +2223,11 @@ footer .endLead:after {
     justify-self: start;
   }
   .specs a {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
     padding: 20px 0 12px;
   }
   .specs span {
-    grid-column: 2/4;
-  }
-  .specs svg {
-    grid-area: 1/3;
+    grid-column: 2/-1;
   }
   .industry {
     gap: 18px;
@@ -2384,16 +2285,13 @@ footer .endLead:after {
     gap: 6px;
     margin-left: 0;
   }
-  .bar .small svg {
-    display: none;
-  }
   .navTools {
     gap: 4px;
   }
   .mode,
   .hamburger,
   .bar .partsButton {
-    width: 30px;
+    width: 36px;
   }
   .scope .wrap {
     grid-template-columns: 1fr 1fr;
@@ -2428,11 +2326,6 @@ footer .endLead:after {
   }
   .cardText small {
     display: none;
-  }
-  .cardText > svg {
-    top: 23px;
-    right: 17px;
-    width: 19px;
   }
   .cardText p {
     margin-bottom: 8px;
@@ -2482,9 +2375,6 @@ footer .endLead:after {
     min-height: 42px;
     width: 43px;
   }
-  .finder form > svg {
-    display: none;
-  }
   .finder input::placeholder {
     font-size: 13px;
   }
@@ -2514,7 +2404,7 @@ footer .endLead:after {
   .mode,
   .hamburger,
   .bar .partsButton {
-    width: 26px;
+    width: clamp(26px, calc(20vw - 38px), 36px);
   }
   .pitch h1 {
     font-size: 10vw;
@@ -2537,9 +2427,6 @@ footer .endLead:after {
   }
   .sectorChoices button {
     font-size: 14px;
-  }
-  .sectorChoices svg {
-    display: none;
   }
 }
 
@@ -2644,5 +2531,655 @@ footer .endLead:after {
   }
   .bar .small {
     font-size: 11px;
+  }
+}
+
+/* ── Site Preloader ──────────────────────────────────────── */
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+  background: #0a0a0a;
+  color: #edebe3;
+  overflow: hidden;
+}
+.site-preloader-inner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 420px;
+  min-height: 280px;
+}
+.site-preloader-loader-wrap {
+  display: grid;
+  place-items: center;
+}
+.site-preloader-metaball {
+  width: min(62vw, 260px) !important;
+  height: min(62vw, 260px) !important;
+}
+.site-preloader-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+.site-preloader-pulse {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(99, 164, 255, 0.22) 0%,
+    rgba(237, 235, 227, 0.06) 42%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+.site-preloader-logo {
+  position: relative;
+  z-index: 1;
+  width: min(58vw, 220px);
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+.site-preloader-line {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 72px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #63a4ff, #edebe3);
+  transform-origin: center;
+}
+.site-preloader-tagline {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: "Manrope Variable", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(237, 235, 227, 0.72);
+}
+
+/* ── View Transitions — circular theme wipe ──────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+[data-vt-dark="1"]::view-transition-new(root) {
+  animation: vt-circle-in 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+[data-vt-dark="0"]::view-transition-old(root) {
+  z-index: 1;
+  animation: vt-circle-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes vt-circle-in {
+  from {
+    clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+@keyframes vt-circle-out {
+  from {
+    clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+/* Match the original ring, wordmark and curtain timings on a full page load. */
+.site-preloader {
+  animation: liftIntro 0.56s 2.6s cubic-bezier(0.76, 0, 0.24, 1) both;
+  touch-action: none;
+  cursor: pointer;
+}
+.site-preloader-inner > * {
+  grid-area: 1/1;
+}
+.site-preloader-loader-wrap {
+  animation: gatherRing 0.48s 1.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.site-preloader-brand {
+  animation: focusBrand 0.52s 1.93s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.site-preloader-line {
+  animation: drawRule 0.55s 2.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.site-preloader-tagline {
+  animation: enter 0.4s 2.15s both;
+}
+@keyframes waitForIntro {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes gatherRing {
+  to {
+    opacity: 0;
+    transform: scale(0.24);
+    filter: blur(10px);
+  }
+}
+@keyframes focusBrand {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+    filter: blur(8px);
+  }
+}
+@keyframes drawRule {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes liftIntro {
+  from {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  to {
+    opacity: 0;
+    clip-path: inset(0 0 100%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .site-preloader {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .site-preloader:not(.revealing)
+    ~ main
+    :is(
+      .pitch > *,
+      .intro .enter,
+      .callout,
+      .callout span,
+      .detail .enter,
+      .example
+    ) {
+    /* If JS is delayed, the content still appears as the curtain lifts. */
+    animation: waitForIntro 2.6s step-end backwards;
+  }
+}
+
+/* Pointer, touch and keyboard feedback */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: #dceafb;
+  color: #0a254d;
+}
+button,
+.btn,
+.logo,
+.mode,
+.tag,
+.steps,
+.filters,
+.navTools,
+.sceneNav,
+.callout {
+  user-select: none;
+  -webkit-user-select: none;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+:is(a, button, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+:where(input, textarea, select) {
+  caret-color: var(--blue);
+}
+:is(
+  .finder form,
+  .search,
+  .addLine,
+  .formBox input,
+  .formBox textarea,
+  .formBox select,
+  .lineItem input,
+  .directoryList select
+) {
+  transition:
+    box-shadow 0.22s,
+    border-color 0.22s,
+    background-color 0.22s;
+}
+:is(.finder form, .search, .addLine):focus-within,
+:is(
+  .formBox input,
+  .formBox textarea,
+  .formBox select,
+  .lineItem input,
+  .directoryList select
+):focus {
+  border-color: color-mix(in srgb, var(--muted) 65%, var(--paper));
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--muted) 11%, transparent),
+    0 6px 20px #0a254d09;
+}
+@media (forced-colors: active) {
+  :is(input, textarea, select):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+header {
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 1px 0 var(--line),
+    0 4px 22px #0a254d06;
+}
+.navTools button,
+.picker button,
+dialog .spread button,
+.lineItem button {
+  border-radius: 10px;
+}
+.navTools button:hover,
+.picker button:hover,
+.lineItem button:hover,
+dialog .spread button:hover {
+  background: var(--tint);
+  color: var(--blue);
+}
+.drop {
+  max-height: calc(100dvh - var(--nav) - 10px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.drop a:last-child {
+  justify-content: center;
+}
+.drop span {
+  min-width: 0;
+}
+.desktop > a,
+.picker > a {
+  transition: color 0.2s;
+}
+.mode svg {
+  animation: turnOn 0.36s ease-out;
+}
+button:active,
+.btn:active,
+.card > a:first-child:active .productArt {
+  scale: 0.97;
+}
+button,
+.btn {
+  transition:
+    scale 0.16s ease-out,
+    transform 0.25s,
+    background-color 0.24s,
+    color 0.22s,
+    box-shadow 0.22s,
+    border-color 0.24s;
+}
+.btn:hover {
+  box-shadow: 0 8px 18px #10499926;
+}
+.btn:active {
+  transform: none;
+  box-shadow: 0 1px 3px #10499924;
+}
+.lineLink,
+.pitchLinks a,
+.supplierRail > .row > a {
+  line-height: 1.55;
+  transition:
+    color 0.22s,
+    opacity 0.2s;
+}
+.lineLink:hover,
+.pitchLinks a:hover,
+.supplierRail > .row > a:hover {
+  color: var(--text);
+}
+.ink .lineLink:hover {
+  color: #fff;
+}
+.pitchLinks {
+  gap: 0;
+}
+.pitchLinks a + a:before {
+  content: "";
+  height: 15px;
+  width: 1px;
+  background: var(--line);
+  margin: 0 12px 0 21px;
+}
+.sceneNav > div {
+  gap: 0;
+}
+.sceneNav button {
+  justify-content: center;
+  width: 32px;
+  height: 44px;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 8px;
+}
+.sceneNav button:focus-visible,
+.callout:focus-visible,
+.sceneNav a:focus-visible {
+  outline-color: white;
+}
+.sceneNav button[aria-pressed="true"] {
+  width: 55px;
+}
+.sceneNav button span {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: #ffffff94;
+  transition:
+    width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.23s;
+}
+.sceneNav button:hover span,
+.sceneNav button[aria-pressed="true"] span {
+  background: white;
+}
+.sceneNav button[aria-pressed="true"] span {
+  width: 38px;
+}
+.sceneNav a span {
+  animation: enter 0.42s both;
+}
+.callout:hover b {
+  transform: translateY(-2px);
+}
+.callout b {
+  transition: transform 0.3s;
+}
+.callout:hover svg {
+  transform: rotate(90deg);
+}
+.pitch .finder {
+  z-index: 2;
+}
+.suggestions,
+.preview,
+.lineItem,
+.partsButton span,
+.formBox .context,
+.listStatus:not(:empty) {
+  animation: appear 0.26s both;
+}
+.suggestions {
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.suggestions a:focus-visible,
+.suggestions a:hover,
+.drop a:focus-visible {
+  background: var(--tint);
+}
+.suggestions small {
+  text-align: right;
+}
+.scope strong,
+.figures strong {
+  transition: transform 0.28s;
+}
+.scope a:hover strong,
+.figures a:hover strong {
+  transform: translateY(-3px);
+}
+.card h3,
+.industry h2,
+.lineItem strong {
+  transition: color 0.25s;
+}
+.card:hover h3,
+.card:focus-within h3 {
+  color: var(--blue);
+}
+.cardAction {
+  justify-content: center;
+  min-height: 52px;
+}
+.card:hover {
+  box-shadow: 0 12px 34px #0a254d10;
+  border-color: color-mix(in srgb, var(--blue) 38%, var(--line));
+}
+.sectorChoices button[aria-pressed="true"],
+.sectorChoices button:hover {
+  border-color: var(--line);
+}
+.sectorChoices button[aria-pressed="true"]::after {
+  content: "";
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: appear 0.3s both;
+}
+.sectorChoices [aria-pressed="true"] small {
+  color: var(--blue);
+}
+.sectorView .enter {
+  animation: appear 0.48s both;
+}
+.sectorView .enter > div {
+  animation: enter 0.48s 0.05s backwards;
+}
+.brands a:hover,
+.related a:hover,
+.specRow:hover {
+  background: var(--tint);
+}
+.related a:hover {
+  background: var(--paper);
+}
+.specRow,
+.brands a,
+.related a {
+  transition:
+    background 0.26s,
+    color 0.26s;
+}
+.brands a,
+.related a,
+.specRow {
+  padding-inline: 10px;
+}
+.specRow .addPart {
+  white-space: nowrap;
+}
+.specRow .addPart[aria-label^="View"] {
+  background: var(--text);
+  color: var(--paper);
+}
+.filters button,
+.chips a {
+  border-radius: 9px;
+}
+.chips a:hover,
+.filters button[aria-pressed="false"]:hover {
+  background: var(--paper);
+  color: var(--blue);
+}
+.stage .nextStage:hover svg {
+  transform: translateX(4px);
+}
+.capabilities article {
+  transition:
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.capabilities article:hover {
+  box-shadow: 0 12px 24px #0a254d0a;
+  border-color: color-mix(in srgb, var(--blue) 35%, var(--line));
+}
+.capabilities article:hover svg {
+  transform: translateY(-3px);
+}
+.answer button:hover,
+.answer button[aria-expanded="true"] {
+  color: var(--blue);
+}
+.back-to-top-btn {
+  z-index: 4;
+  transition:
+    opacity 0.24s,
+    visibility 0.24s,
+    transform 0.25s,
+    box-shadow 0.25s;
+  transform: translateY(9px);
+}
+.back-to-top-btn.is-visible {
+  transform: none;
+}
+.back-to-top-btn:hover {
+  box-shadow: 0 6px 24px #0a254d38;
+  transform: translateY(-2px);
+}
+.lineItem strong {
+  min-width: 0;
+}
+dialog {
+  overscroll-behavior: contain;
+}
+dialog[open]::backdrop {
+  animation: shade 0.28s;
+}
+dialog[open] nav a {
+  animation: enter 0.32s backwards;
+}
+dialog[open] nav a:nth-child(2) {
+  animation-delay: 0.035s;
+}
+dialog[open] nav a:nth-child(3) {
+  animation-delay: 0.07s;
+}
+dialog[open] nav a:nth-child(4) {
+  animation-delay: 0.105s;
+}
+dialog[open] nav a:nth-child(5) {
+  animation-delay: 0.14s;
+}
+dialog[open] nav a:nth-child(6) {
+  animation-delay: 0.175s;
+}
+@keyframes turnOn {
+  from {
+    transform: rotate(-38deg) scale(0.75);
+    opacity: 0.3;
+  }
+}
+@keyframes shade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@media (max-width: 800px) {
+  .finder input,
+  .addLine input,
+  .search input {
+    font-size: 16px;
+  }
+
+  .scenes .sceneNav > div {
+    gap: 0;
+  }
+  .sectorChoices button[aria-pressed="true"]::after {
+    width: 6px;
+    height: 6px;
+    flex: none;
+  }
+  .brands a,
+  .related a,
+  .specRow {
+    padding-inline: 0;
+  }
+  .navTools button {
+    min-height: 44px;
+  }
+  .lineItem {
+    gap: 8px;
+  }
+}
+@media (max-width: 580px) {
+  .sectorChoices button {
+    font-size: 14px;
+  }
+  .sceneNav button {
+    width: 28px;
+  }
+  .sceneNav button[aria-pressed="true"] {
+    width: 46px;
+  }
+  .sceneNav button[aria-pressed="true"] span {
+    width: 30px;
+  }
+  .sceneNav small {
+    display: none;
+  }
+  .pitchLinks a + a:before {
+    margin: 0 8px 0 16px;
+  }
+  .supplierRail button {
+    width: 38px;
+    height: 38px;
+  }
+  .supplierRail .row {
+    gap: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+  button:active,
+  .btn:active,
+  .card > a:first-child:active .productArt {
+    scale: 1;
   }
 }

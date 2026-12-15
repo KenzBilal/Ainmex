@@ -84,7 +84,6 @@ export function SectionTitle({
       {href && (
         <Link href={href} className="lineLink">
           {action}
-          <ArrowUpRight />
         </Link>
       )}
     </div>

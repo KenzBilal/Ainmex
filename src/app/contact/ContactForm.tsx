@@ -1,7 +1,7 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
-import { ArrowRight, Copy, Mail, MessageCircle } from "lucide-react";
+import { Copy, Mail, MessageCircle } from "lucide-react";
 import { useParts, ListSummary } from "@/components/QuoteList";
 import { email, whatsapp } from "@/lib/links";
 
@@ -142,7 +142,7 @@ function Draft({ subject, context }: { subject: string; context: string[] }) {
           />
         </label>
         <button className="btn" type="submit">
-          Review draft <ArrowRight />
+          Review draft
         </button>
       </form>
       {draft.body && draft.parts === parts && (

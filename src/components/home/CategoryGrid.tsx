@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+
 import { categories, type Category } from "@/data/categories";
 import { number, enquiry } from "@/lib/links";
 export function ProductArt({ slug }: { slug: string }) {
@@ -34,7 +34,7 @@ export default function CategoryGrid({
                 )}
               </small>
               <h3>{c.name}</h3>
-              <ArrowUpRight />
+
               <p>{c.items.join(" · ")}</p>
             </div>
             <div className="drawing">
@@ -46,7 +46,7 @@ export default function CategoryGrid({
               href={enquiry({ category: c.name, subject: "Catalog Enquiry" })}
               className="cardAction"
             >
-              Enquire about {c.name.toLowerCase()} <ArrowUpRight size={16} />
+              Enquire about {c.name.toLowerCase()}
             </Link>
           )}
         </article>

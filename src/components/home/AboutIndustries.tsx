@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { industries } from "@/data/industries";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+
 import { getCategoryBySlug } from "@/data/categories";
 import { sectorPhotos } from "@/data/sectors";
 import { SectionTitle } from "@/components/layout/PageHero";
@@ -23,15 +23,15 @@ export default function AboutIndustries() {
             <button
               key={i.slug}
               aria-pressed={current === i}
+              aria-controls="sector-panel"
               onClick={() => choose(i)}
             >
               <small aria-hidden="true">{i.id.slice(-2)}</small>
               {i.name}
-              <ArrowRight />
             </button>
           ))}
         </div>
-        <div aria-live="polite" className="sectorView ink">
+        <div aria-live="polite" id="sector-panel" className="sectorView ink">
           <div className="enter" key={current.id}>
             <Image
               src={sectorPhotos[current.slug]}
@@ -50,7 +50,7 @@ export default function AboutIndustries() {
                 ))}
               </div>
               <Link className="lineLink" href={"/industries#" + current.slug}>
-                Explore sector <ArrowUpRight />
+                Explore sector
               </Link>
             </div>
           </div>

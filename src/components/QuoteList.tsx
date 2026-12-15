@@ -7,14 +7,7 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
-import {
-  ClipboardList,
-  Plus,
-  Trash2,
-  X,
-  Check,
-  ArrowRight,
-} from "lucide-react";
+import { ClipboardList, Plus, Trash2, X, Check } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { quote } from "@/lib/links";
@@ -151,8 +144,13 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
                   type="number"
                   min={1}
                   max={999999}
-                  value={l.qty}
+                  inputMode="numeric"
+                  defaultValue={l.qty}
+                  onBlur={(e) => {
+                    e.target.value = String(l.qty);
+                  }}
                   onChange={(e) => {
+                    if (!e.target.value) return;
                     const qty = Math.max(
                       1,
                       Math.min(999999, Math.floor(Number(e.target.value))),
@@ -181,7 +179,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
                   href="#enquiry"
                   onClick={() => ref.current?.close()}
                 >
-                  Return to enquiry <ArrowRight />
+                  Return to enquiry
                 </a>
               ) : (
                 <Link
@@ -189,7 +187,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
                   href={quote}
                   onClick={() => ref.current?.close()}
                 >
-                  Prepare quote request <ArrowRight />
+                  Prepare quote request
                 </Link>
               ))}
             <Link
@@ -197,7 +195,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
               className="lineLink"
               onClick={() => ref.current?.close()}
             >
-              Browse products <ArrowRight />
+              Browse products
             </Link>
           </div>
         </div>

@@ -2,7 +2,6 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
-  ArrowUpRight,
   ArrowRight,
   FileSearch,
   PackageSearch,
@@ -185,7 +184,7 @@ export function Readiness() {
           <div className="tag">Enquiry checklist</div>
           <h2>Ready for a quote?</h2>
           <Link className="lineLink" href={quote}>
-            Prepare an enquiry <ArrowUpRight />
+            Prepare an enquiry
           </Link>
         </div>
         <ul>

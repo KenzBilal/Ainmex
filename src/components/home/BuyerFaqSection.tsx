@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Plus, ArrowUpRight } from "lucide-react";
+import { Plus } from "lucide-react";
 const questions = [
   [
     "What should I include in a quote request?",
@@ -32,7 +32,7 @@ export default function BuyerFaqSection() {
         <div className="tag">Buyer FAQ</div>
         <h2>Before you enquire</h2>
         <Link href="/contact" className="lineLink">
-          Ask another question <ArrowUpRight />
+          Ask another question
         </Link>
       </div>
       <div>

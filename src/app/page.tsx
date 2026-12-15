@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+
 import Hero from "@/components/home/Hero";
 import Scope from "@/components/home/Scope";
 import CategoryGrid from "@/components/home/CategoryGrid";
@@ -37,7 +37,7 @@ export default function HomePage() {
               entire project schedule.
             </p>
             <Link href="/about" className="lineLink">
-              Meet AINMEX <ArrowRight />
+              Meet AINMEX
             </Link>
           </div>
           <div className="companyImage">

@@ -2,7 +2,7 @@
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, Search, ArrowUpRight } from "lucide-react";
+import { Search } from "lucide-react";
 import { categories } from "@/data/categories";
 import { brands } from "@/data/brands";
 import { enquiry } from "@/lib/links";
@@ -38,10 +38,31 @@ export default function PartFinder() {
         if (!e.currentTarget.contains(e.relatedTarget)) show(false);
       }}
       onKeyDown={(e) => {
-        if (e.key === "Escape") {
+        if (e.key === "Escape" && open && q) {
+          e.preventDefault();
           field.current?.focus();
           show(false);
+          return;
         }
+        if (!q || (e.key !== "ArrowDown" && e.key !== "ArrowUp")) return;
+        e.preventDefault();
+        if (!open) {
+          show(true);
+          return;
+        }
+        const options = Array.from(
+          e.currentTarget.querySelectorAll<HTMLElement>(
+            ".suggestions a, .suggestions button",
+          ),
+        );
+        const current = options.indexOf(e.target as HTMLElement);
+        const next =
+          e.key === "ArrowDown"
+            ? current + 1
+            : current < 0
+              ? options.length - 1
+              : current - 1;
+        (options[next] ?? field.current)?.focus();
       }}
     >
       <form
@@ -51,7 +72,6 @@ export default function PartFinder() {
           router.push(!q ? "/products" : (matches[0]?.url ?? fallback));
         }}
       >
-        <Search size={21} />
         <input
           ref={field}
           type="search"
@@ -66,11 +86,17 @@ export default function PartFinder() {
           onFocus={() => show(true)}
         />
         <button aria-label="Open best match" className="btn">
-          <ArrowRight />
+          <Search />
         </button>
       </form>
       {open && q && (
-        <div className="suggestions">
+        <div
+          className="suggestions"
+          onMouseDown={(e) => {
+            // Keep focus inside the finder while pressing a suggestion in Safari.
+            if (e.button === 0) e.preventDefault();
+          }}
+        >
           <span role="status">
             {matches.length
               ? "Suggested matches"
@@ -82,9 +108,7 @@ export default function PartFinder() {
               <small>{item.detail}</small>
             </Link>
           ))}
-          <Link href={fallback}>
-            Enquire about “{q}” <ArrowUpRight size={17} />
-          </Link>
+          <Link href={fallback}>Enquire about “{q}”</Link>
           <AddPart item={q} />
         </div>
       )}

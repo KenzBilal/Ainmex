@@ -2,13 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  ArrowDown,
-  Plus,
-} from "lucide-react";
+import { Plus } from "lucide-react";
 import { number } from "@/lib/links";
 import PartFinder from "./PartFinder";
 
@@ -16,7 +10,7 @@ const scenes = [
   {
     photo: "/industrial-supply.webp",
     label: "Oil & Gas",
-    alt: "Illustration of a pipeline valve against the Dubai skyline",
+    alt: "Blue pipeline valve in front of an illuminated industrial plant",
     slug: "oil-gas",
     spot: "Valves",
     category: "mechanical-components",
@@ -67,12 +61,8 @@ export default function Hero() {
           </p>
           <PartFinder />
           <div className="pitchLinks">
-            <Link href="/products">
-              Browse catalogue <ArrowRight />
-            </Link>
-            <a href="#process">
-              How it works <ArrowDown />
-            </a>
+            <Link href="/products">Browse catalogue</Link>
+            <a href="#process">How it works</a>
           </div>
         </div>
       </div>
@@ -114,24 +104,24 @@ export default function Hero() {
             <span>
               <Plus size={17} />
             </span>
-            <b>
-              {scene.spot}
-              <ArrowUpRight size={15} />
-            </b>
+            <b>{scene.spot}</b>
           </Link>
           <div className="sceneNav">
             <Link aria-live="polite" href={"/industries#" + scene.slug}>
               <small>{number(index + 1)} / 03</small>
-              {scene.label}
-              <ArrowUpRight size={18} />
+              <span key={scene.slug}>{scene.label}</span>
             </Link>
             <div>
-              <button aria-label="Previous slide" onClick={() => move(-1)}>
-                <ArrowLeft />
-              </button>
-              <button aria-label="Next slide" onClick={() => move(1)}>
-                <ArrowRight />
-              </button>
+              {scenes.map((s, i) => (
+                <button
+                  key={s.slug}
+                  aria-pressed={i === index}
+                  aria-label={"Show " + s.label}
+                  onClick={() => select(i)}
+                >
+                  <span />
+                </button>
+              ))}
             </div>
           </div>
         </div>

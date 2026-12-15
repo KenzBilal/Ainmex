@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { categories } from "@/data/categories";
 import { brands } from "@/data/brands";
 import { categoryBrandMap } from "@/data/specifications";
@@ -63,7 +63,7 @@ export default function ProductCatalogue() {
             />
           </label>
           <a className="lineLink" href="#brands-directory">
-            Manufacturer directory <ArrowUpRight />
+            Manufacturer directory
           </a>
         </div>
         <CategoryFilter value={category} change={select} />
@@ -92,7 +92,7 @@ export default function ProductCatalogue() {
                 className="lineLink"
                 href={enquiry({ item: query.trim().slice(0, 90) })}
               >
-                Request a part lookup <ArrowUpRight />
+                Request a part lookup
               </Link>
             </div>
           )}
@@ -137,7 +137,6 @@ export default function ProductCatalogue() {
                   <small>{b.country}</small>
                 </span>
                 <span>{b.specialty}</span>
-                <ArrowUpRight size={19} />
               </Link>
             ))}
           </div>

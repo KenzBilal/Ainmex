@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import { QuoteProvider } from "@/components/QuoteList";
 import { ThemeProvider } from "next-themes";
+import SitePreloader from "@/components/layout/SitePreloader";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
@@ -93,6 +94,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange={false}
         >
+          <SitePreloader />
           <QuoteProvider>
             <Navbar />
             <main id="main-content" tabIndex={-1}>

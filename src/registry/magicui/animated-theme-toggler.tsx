@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 
@@ -15,7 +16,9 @@ export function AnimatedThemeToggler() {
 
   const handleToggle = (event: React.MouseEvent<HTMLButtonElement>) => {
     const nextTheme = isDark ? "light" : "dark";
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     if (!("startViewTransition" in document) || reduceMotion) {
       setTheme(nextTheme);
@@ -30,20 +33,27 @@ export function AnimatedThemeToggler() {
     document.documentElement.style.setProperty("--vt-y", `${y}px`);
     document.documentElement.dataset.vtDark = nextTheme === "dark" ? "1" : "0";
 
-    (document as Document & { startViewTransition: (callback: () => void) => void })
-      .startViewTransition(() => setTheme(nextTheme));
+    (
+      document as Document & {
+        startViewTransition: (callback: () => void) => void;
+      }
+    ).startViewTransition(() => flushSync(() => setTheme(nextTheme)));
   };
 
   return (
     <button
       type="button"
-      className="animated-theme-toggler"
+      className="mode"
       onClick={handleToggle}
-      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      aria-label="Toggle light and dark theme"
       aria-pressed={isDark}
       disabled={!isReady}
     >
-      {isDark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+      {isDark ? (
+        <Sun size={19} aria-hidden="true" />
+      ) : (
+        <Moon size={19} aria-hidden="true" />
+      )}
     </button>
   );
 }

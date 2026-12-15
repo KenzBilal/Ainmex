@@ -280,19 +280,18 @@ export function MetaballLoader({
 }: MetaballLoaderProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
-  const [fallback, setFallback] = React.useState(false)
+  const [ready, setReady] = React.useState(false)
 
   React.useEffect(() => {
     const canvas = canvasRef.current
     const root = rootRef.current
-    if (!canvas || !root) return
+    if (!canvas || !root || matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const gl = canvas.getContext("webgl", {
       premultipliedAlpha: true,
       alpha: true,
       antialias: false,
     })
     if (!gl) {
-      setFallback(true)
       return
     }
 
@@ -304,7 +303,6 @@ export function MetaballLoader({
     gl.attachShader(prog, fs)
     gl.linkProgram(prog)
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      setFallback(true)
       return
     }
     gl.useProgram(prog)
@@ -336,6 +334,7 @@ export function MetaballLoader({
     const readColor = colorReader()
 
     let raf = 0
+    let painted = false
     let visible = true
     const start = performance.now()
     const io = new IntersectionObserver(([e]) => {
@@ -356,6 +355,7 @@ export function MetaballLoader({
       gl!.uniform1fv(uNeck, neck)
       gl!.uniform4f(uColor, r, g, b, a)
       gl!.drawArrays(gl!.TRIANGLES, 0, 3)
+      if (!painted) { painted = true; setReady(true) }
       if (visible) raf = requestAnimationFrame(frame)
     }
     raf = requestAnimationFrame(frame)
@@ -379,7 +379,8 @@ export function MetaballLoader({
       style={{ width: size, height: size, position: "relative", ...style, ...(color !== "currentColor" ? { color } : null) }}
       {...props}
     >
-      {fallback ? <StaticBeads /> : <canvas ref={canvasRef} style={{ width: "100%", height: "100%", display: "block" }} />}
+      {!ready && <StaticBeads />}
+      <canvas ref={canvasRef} style={{ position:"absolute", inset:0, width: "100%", height: "100%", visibility:ready?"visible":"hidden" }} />
     </div>
   )
 }

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRef } from "react";
-import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { brands } from "@/data/brands";
 import { enquiry } from "@/lib/links";
 export default function BrandsStrip() {
@@ -27,14 +27,14 @@ export default function BrandsStrip() {
     <section className="wrap supplierRail" aria-label="Manufacturers">
       <div className="row spread">
         <Link href="/products#brands-directory" className="row">
-          Explore all {brands.length} manufacturers <ArrowUpRight size={18} />
+          Explore all {brands.length} manufacturers
         </Link>
         <div className="row">
           <button aria-label="Previous manufacturers" onClick={() => move(-1)}>
-            <ArrowLeft />
+            <ChevronLeft />
           </button>
           <button aria-label="Next manufacturers" onClick={() => move(1)}>
-            <ArrowRight />
+            <ChevronRight />
           </button>
         </div>
       </div>

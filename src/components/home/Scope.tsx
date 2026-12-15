@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+
 import { brands } from "@/data/brands";
 import { categories } from "@/data/categories";
 import { industries } from "@/data/industries";
@@ -34,9 +34,21 @@ export default function Scope() {
       }
       frame = requestAnimationFrame(update);
     });
-    observer.observe(ref.current);
+    const section = ref.current;
+    const intro = document.querySelector(".site-preloader");
+    function begin() {
+      if (!intro?.isConnected) {
+        watch.disconnect();
+        observer.observe(section);
+      }
+    }
+    const watch = new MutationObserver(begin);
+    if (intro?.parentElement)
+      watch.observe(intro.parentElement, { childList: true });
+    begin();
     return () => {
       observer.disconnect();
+      watch.disconnect();
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -47,7 +59,6 @@ export default function Scope() {
           <Link key={f.label} href={f.href} aria-label={f.n + " " + f.label}>
             <strong>{number(Math.round(f.n * ratio))}</strong>
             <span>{f.label}</span>
-            <ArrowUpRight />
           </Link>
         ))}
       </div>

@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { categories } from "@/data/categories";
 import { pages, email, maps, whatsapp, quote, enquiry } from "@/lib/links";
 export default function Footer() {
@@ -18,7 +18,7 @@ export default function Footer() {
               className="btn"
               href={category ? enquiry({ category: category.name }) : quote}
             >
-              Request a quote <ArrowUpRight />
+              Request a quote
             </Link>
           </div>
         )}
@@ -37,7 +37,6 @@ export default function Footer() {
             <a className="row" href={whatsapp}>
               <MessageCircle size={18} />
               WhatsApp
-              <ArrowUpRight size={15} />
             </a>
           </div>
           <div>
@@ -64,7 +63,7 @@ export default function Footer() {
             <a href={maps}>
               FZ LLC, Union Co-op, 1st Floor
               <br />
-              Al Twar 1, Dubai, UAE <ArrowUpRight size={15} />
+              Al Twar 1, Dubai, UAE
             </a>
           </div>
         </div>

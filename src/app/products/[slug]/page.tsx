@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { categories, getCategoryBySlug } from "@/data/categories";
 import { industries } from "@/data/industries";
 import { categoryBrandMap, specifications } from "@/data/specifications";
@@ -42,7 +42,7 @@ export default async function CategoryPage({ params }: Props) {
             </h1>
             <p>{c.description}</p>
             <Link href={enquiry({ category })} className="btn">
-              Request a quote <ArrowUpRight />
+              Request a quote
             </Link>
           </div>
           <ProductView slug={slug} />
@@ -60,7 +60,6 @@ export default async function CategoryPage({ params }: Props) {
                 <small>{number(i + 1)}</small>
                 <strong>{item}</strong>
                 <span>{specifications[slug][i]}</span>
-                <ArrowUpRight />
               </Link>
               <AddPart item={item} />
             </div>
@@ -75,7 +74,6 @@ export default async function CategoryPage({ params }: Props) {
             {categoryBrandMap[slug].map((brand) => (
               <Link key={brand} href={enquiry({ category, brand })}>
                 {brand}
-                <ArrowUpRight />
               </Link>
             ))}
           </div>
@@ -87,7 +85,6 @@ export default async function CategoryPage({ params }: Props) {
               .map((i) => (
                 <Link key={i.id} href={"/industries#" + i.slug}>
                   {i.name}
-                  <ArrowUpRight />
                 </Link>
               ))}
           </div>

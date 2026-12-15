@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+
 import PageHero, { Location, SectionTitle } from "@/components/layout/PageHero";
 import { brands } from "@/data/brands";
 import { categories } from "@/data/categories";
@@ -56,7 +56,7 @@ export default function About() {
               help you compare options and organise supply.
             </p>
             <Link className="lineLink" href="/services">
-              How sourcing works <ArrowUpRight />
+              How sourcing works
             </Link>
           </div>
         </div>
@@ -65,7 +65,6 @@ export default function About() {
             <Link key={f.label} href={f.href}>
               <strong>{number(f.n)}</strong>
               {f.label}
-              <ArrowUpRight />
             </Link>
           ))}
         </div>
