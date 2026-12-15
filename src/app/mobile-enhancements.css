@@ -1,6 +1,7 @@
 /* ── Mobile Vertical Sticky Scroll Stack (< 768px) ──────────── */
 @media (min-width: 768px) {
-  .testimonials-mobile-list {
+  .testimonials-mobile-list,
+  .sourcing-mobile-timeline {
     display: none !important;
   }
 }
@@ -133,6 +134,82 @@
     text-decoration: underline;
   }
 
+  /* ── Scroll-animated vertical process timeline on mobile (< 768px) ── */
+  .sourcing-mobile-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 4px 0 6px;
+  }
+  .sourcing-mobile-rail {
+    position: absolute;
+    left: 21px;
+    top: 24px;
+    bottom: 78px;
+    width: 2px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .sourcing-mobile-rail-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--brand);
+    transform-origin: top center;
+  }
+  .sourcing-mobile-step {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .sourcing-mobile-node {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid var(--brand);
+    background: var(--bg-card);
+    color: var(--brand);
+    box-shadow: 0 0 0 4px var(--bg), var(--shadow-sm);
+  }
+  .sourcing-mobile-step-body {
+    padding-top: 2px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sourcing-mobile-step:last-child .sourcing-mobile-step-body {
+    padding-bottom: 4px;
+    border-bottom: 0;
+  }
+  .sourcing-mobile-step-body h3 {
+    margin: 0 0 6px;
+    font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-1);
+    line-height: 1.25;
+  }
+  .sourcing-mobile-step-body p {
+    margin: 0 0 8px;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+  .sourcing-mobile-detail {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 0.01em;
+  }
+
   .mobile-scroll-stack {
     display: flex !important;
     flex-direction: column !important;
@@ -140,10 +217,11 @@
     position: relative;
   }
 
-  /* Higher-specificity override after .mobile-scroll-stack so old 9-card stack stays hidden on mobile */
+  /* Higher-specificity override after .mobile-scroll-stack so old layouts stay hidden on mobile */
   .testimonials-desktop-only,
   .mobile-scroll-stack.testimonials-grid,
-  .testimonials-grid {
+  .testimonials-grid,
+  .sourcing-steps-shell {
     display: none !important;
   }
 
